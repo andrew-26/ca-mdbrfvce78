@@ -2462,7 +2462,7 @@ body::before{will-change:transform;transform:translateZ(0);backface-visibility:h
 body.in-battle{overflow:hidden!important;overscroll-behavior:none}
 body.in-battle .topbar,body.in-battle .nav{display:none!important}
 .battle-screen{position:fixed!important;inset:0;height:100vh;height:100dvh;display:flex!important;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);margin:0!important;max-width:none!important;box-sizing:border-box;background:#0d1522}
-.battle-screen .arena{flex:1 1 auto!important;height:auto!important;min-height:30dvh!important;max-height:56dvh;border-bottom-width:2px}
+.battle-screen .arena{flex:1 1 auto!important;height:auto!important;min-height:30dvh!important;max-height:none;border-bottom-width:2px}
 .battle-screen .battle-bottom{flex:0 0 auto;padding:8px 12px!important;margin:0!important}
 .battle-screen .btx{font-size:clamp(14px,3.9vw,16px)!important;line-height:1.35!important;min-height:0!important;padding:8px 12px!important}
 .battle-screen .bq{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 8px!important;margin:0!important}
@@ -3022,7 +3022,7 @@ ch4=(function(old){return function(o){return o&&o.__v5?ch5(o):old(o)}})(ch4);
 Object.keys(CH5).forEach(k=>{CH5[k].__v5=1;CH4[k]=CH5[k]});HERO5.forEach(h=>h.__v5=1);
 /* ===== SPRITES DE ANDRÉS (carpeta assets/) ===== */
 const ASSET_BOSS={consti:'boss_g1',defen:'boss_g2',magis:'boss_g3',rey:'boss_g4',letrado:'boss_g5',dir:'boss_e1',afil:'boss_e2',jefa:'boss_e3',inspe:'boss_e4',recau:'boss_e5'};
-const EVO_IMG=['evo1','evo2','evo3','evo4','evo4','evo4','evo4','evo4','evo4','evo4','evo5'];
+const EVO_IMG=['evo_1','evo_2','evo_3','evo_4','evo_5','evo_6','evo_7','evo_8','evo_9','evo_10','evo_11'];
 const _img7=img;img=function(n,s,f,t,c){let a=null;
  if(n==='hero'){a=EVO_IMG[typeof S!=='undefined'?rankOf(S.xp).i:0]}else if(/^hero_\d+$/.test(n))a=EVO_IMG[+n.split('_')[1]];else if(n==='heroBack')a=(typeof S!=='undefined'&&rankOf(S.xp).i>=10)?'back2':'back1';else if(ASSET_BOSS[n])a=ASSET_BOSS[n];
  if(!a)return _img7(n,s,f,t,c);return `<img class="spr art ${c||''}" src="assets/${a}.png" alt="" style="height:${Math.round(s*20)}px;width:auto;${f?'transform:scaleX(-1)':''}">`};
@@ -3033,7 +3033,7 @@ const _img8=img;img=function(n,s,f,t,c){if(n==='chest'||n==='chestOpen'||n==='he
 EVO_IMG.splice(0,EVO_IMG.length,...Array.from({length:11},(_,i)=>'evo_'+(i+1)));
 /* Sprites de espaldas por puesto (índice = rango 0-10). Si falta uno, se usa el anterior más cercano. */
 const BACK_BY_AV={chica:[],nb:[]};
-const BACK_IMG=['back_1','back_2','back_3','back_4','back_4','back_4','back_4','back_4','back_4','back_4','back_5'];
+const BACK_IMG=['back_1','back_2','back_3','back_4','back_5','back_6','back_7','back_8','back_9','back_10','back_11'];
 const _img9=img;img=function(n,s,f,t,c){
  if(n==='heroBack'){const i=typeof S!=='undefined'?rankOf(S.xp).i:0;let src;const av=typeof S!=='undefined'&&S.av;if(av&&av!=='chico'){src=(BACK_BY_AV[av]||[]).slice(0,i+1).reverse().find(Boolean)||('av_'+av)}else{src=BACK_IMG.slice(0,i+1).reverse().find(Boolean)||'back_1'}return `<img class="spr art hero-back ${c||''}" src="assets/${src}.png" alt="" style="height:${Math.round(s*20)}px;width:auto">`}
  if(n==='chest'||n==='chestOpen')return `<img class="spr art chestpx ${n==='chestOpen'?'looted':''} ${c||''}" src="assets/${n==='chestOpen'?'chest_px':'chest_closed'}.png" alt="" style="height:${Math.round(s*12)}px;width:auto">`;
@@ -4352,9 +4352,9 @@ const CIRC={g0:[[65,67],[30,88]],g1:[[68,64],[28,85]],g2:[[78,64],[25,85]],g3:[[
 function placeFighters(){const ar=document.querySelector('.arena');if(!ar||!B)return;const c=CIRC[B.l.tk]||CIRC.g1;const W=ar.clientWidth,H=ar.clientHeight;const sc=Math.max(W/960,H/540),dw=960*sc,dh=540*sc,ox=(W-dw)/2,oy=H-dh;
  const P=([x,y])=>[ox+x/100*dw,oy+y/100*dh];const [fx,fy]=P(c[0]),[mx,my]=P(c[1]);
  const f=document.getElementById('sf'),m=document.getElementById('sm');
- const fh=Math.round(H*.42),mh=Math.round(H*.6);
+ const fh=Math.round(Math.min(H*.42,W*.5)),mh=Math.round(Math.min(H*.56,W*.66));
  if(f){const im=f.querySelector('img');if(im)im.style.setProperty('height',fh+'px','important');Object.assign(f.style,{position:'absolute',left:'0',top:'0',right:'auto',bottom:'auto'});requestAnimationFrame(()=>{f.style.setProperty('left',(fx-f.offsetWidth/2)+'px','important');f.style.setProperty('top',(fy-fh+fh*.04)+'px','important');f.style.setProperty('right','auto','important');f.style.setProperty('bottom','auto','important')})}
- if(m){const im=m.querySelector('img');if(im)im.style.setProperty('height',mh+'px','important');requestAnimationFrame(()=>{const mw=m.offsetWidth;m.style.setProperty('left',Math.max(6,Math.min(W-mw-6,mx-mw/2))+'px','important');m.style.setProperty('top',(H-mh+2)+'px','important');m.style.setProperty('right','auto','important');m.style.setProperty('bottom','auto','important')})}}
+ if(m){const im=m.querySelector('img');if(im)im.style.setProperty('height',mh+'px','important');requestAnimationFrame(()=>{const mw=m.offsetWidth;m.style.setProperty('left',Math.max(6,Math.min(W-mw-6,mx-mw/2))+'px','important');m.style.setProperty('top',Math.max(H*.22,Math.min(H-mh+2,my-mh*.97))+'px','important');m.style.setProperty('right','auto','important');m.style.setProperty('bottom','auto','important')})}}
 window.addEventListener('resize',()=>{if(B&&document.querySelector('.arena'))placeFighters()});
 function fitBattle(){const sc=document.querySelector('.battle-screen'),ar=document.querySelector('.arena'),bq=document.querySelector('.bq');if(!sc||!ar)return;sc.classList.toggle('qmode',B.phase==='q');ar.style.minHeight='';if(!bq)return;let mh=30;while(bq.scrollHeight>bq.clientHeight+1&&mh>18){mh-=2;ar.style.setProperty('min-height',mh+'dvh','important');ar.style.setProperty('max-height',mh+'dvh','important')}}
 let _aro=null;function watchArena(){const ar=document.querySelector('.arena');if(!ar||!window.ResizeObserver)return;if(_aro)_aro.disconnect();let raf=0;_aro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(placeFighters)});_aro.observe(ar)}
