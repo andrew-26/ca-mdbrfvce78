@@ -2487,6 +2487,27 @@ body.in-battle .topbar,body.in-battle .nav{display:none!important}
 .path .nd,.mascot,.excl,.bob{will-change:transform}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .battle-screen.qmode .battle-bottom{display:none!important}
+
+/* ===== FONDO VERTICAL PROPIO POR TEMA (756x1344, 9:16) ===== */
+html body::before{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;height:100lvh!important;min-height:0!important;bottom:auto!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;transition:opacity .35s,background-image .45s ease!important}
+html body[data-bg]:not([data-bg=home])[data-tema=g0]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_rgen.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=g1]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_patio.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=g2]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_claustro.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=g3]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_galeria.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=g4]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_trono.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=g5]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_hemi.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=e1]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_minis.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=e2]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_resp.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=e3]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_caiss.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=e4]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_biblio.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=e5]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_recau.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=s1]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_rsup.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=s2]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_juntas.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=s3]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_archivo.jpg)!important}
+html body[data-bg]:not([data-bg=home])[data-tema=s4]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_tribunal.jpg)!important}
+html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_rgen.jpg)!important}html body[data-bg=esp]:not([data-tema])::before{background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_resp.jpg)!important}html body[data-bg=sup]:not([data-tema])::before{background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_rsup.jpg)!important}
+html body[data-bg=home]::before{opacity:1!important;height:100%!important;background-image:linear-gradient(180deg,rgba(10,16,26,.15) 0%,rgba(10,16,26,.35) 45%,rgba(10,16,26,.75) 100%),url(assets/tm_plaza.jpg)!important}
+@media (min-aspect-ratio:4/5){html body::before{background-size:auto 100%!important;background-color:#0b121b!important;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,0)}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121a26"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
