@@ -2539,6 +2539,24 @@ html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient
 .splash.ttl.go{animation:ttout .65s ease forwards}
 @keyframes ttout{to{opacity:0;transform:scale(1.06)}}
 .splash.ttl .sp-bg,.splash.ttl .sp-in{display:none!important}
+
+/* ===== PANTALLA DE CARGA (estudiante) ===== */
+.splash.ldg{position:fixed;inset:0;z-index:6100;background:#2a1a10;overflow:hidden;transition:opacity .5s}
+.splash.ldg.out{opacity:0}
+.splash.ldg .ld-img{position:absolute;inset:0;background:url(assets/loading.jpg) center center/cover no-repeat}
+.ld-panel{position:absolute;box-sizing:border-box;padding:.9em 1.1em;border-radius:.7em;background:linear-gradient(180deg,#183f35,#10302a);border:2px solid #D4AF37;box-shadow:inset 0 0 0 3px #10302a,inset 0 0 0 4px rgba(232,201,135,.55),0 8px 24px rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:space-between;color:#F6EBD3;font-family:Inter,system-ui,sans-serif}
+.ld-t{text-align:center;font-weight:700;letter-spacing:.06em;color:#E8C987;font-size:1.15em}
+.ld-dots::after{content:'';animation:lddots 1.2s steps(4) infinite}
+@keyframes lddots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.ld-bar{position:relative;height:1.05em;border-radius:1em;background:#0b211c;border:1px solid rgba(232,201,135,.7);overflow:visible;margin:.4em .3em}
+.ld-bar i{display:block;height:100%;width:0;border-radius:1em;background:linear-gradient(90deg,#2f8f6f,#6fd0a6 70%,#d8f7c8);box-shadow:0 0 10px rgba(132,198,57,.6);transition:width .3s ease}
+.ld-bar b{position:absolute;top:50%;left:-12px;transform:translateY(-50%);font-size:1.35em;filter:drop-shadow(0 0 6px #ffd36a);transition:left .3s ease}
+.ld-tiph{text-align:center;font-size:.78em;font-weight:700;letter-spacing:.08em;color:#E8C987}
+.ld-tip{display:flex;gap:.6em;align-items:center;background:rgba(0,0,0,.18);border:1px solid rgba(232,201,135,.35);border-radius:.5em;padding:.5em .7em;font-size:.95em;line-height:1.35;min-height:2.9em}
+.ld-tip #spt{transition:opacity .25s}
+.ld-ic{font-size:1.5em}
+.ld-foot{position:absolute;left:0;right:0;text-align:center;font-size:12px;color:rgba(246,235,211,.8);text-shadow:0 1px 3px #000}
+.splash.ttl{z-index:6000}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121a26"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -4239,14 +4257,23 @@ function onboard(){const m=document.createElement('div');m.className='modal onb'
   m.querySelectorAll('.avc').forEach(b=>b.onclick=()=>{av=b.dataset.a;g=av;const i=m.querySelector('#nmin');if(!i.value.trim()||AV.some(x=>x[1]===i.value.trim()))i.value=AV.find(x=>x[0]===av)[1];draw()});
   m.querySelector('#onok').onclick=()=>{const n=m.querySelector('#nmin').value.trim();if(!av){toastLater('Elige un personaje');return}if(!g){toastLater('Elige una opción');return}if(!n){toastLater('Escribe un nombre');return}S.gender=g;S.av=av;S.name=n;save();m.remove();render()}};
  draw();document.body.appendChild(m)}
-function splash(cb){const d=document.createElement('div');d.className='splash ttl';d.innerHTML=`<div class="tt-img"></div><div class="tt-btn" id="ttb"><span>PULSA PARA ENTRAR</span></div><div class="tt-load" id="ttl"><div class="sp-bar"><i id="spb"></i></div><div class="sp-tip" id="spt">Cargando expedientes…</div></div>`;document.body.appendChild(d);
- const IW=1449,IH=2576,BX=[725,1335],BY=[1795,1905];
- const lay=()=>{const W=innerWidth,H=innerHeight,sc=Math.max(W/IW,H/IH),ox=(W-IW*sc)*.72,oy=(H-IH*sc)/2,b=d.querySelector('#ttb');Object.assign(b.style,{left:(ox+BX[0]*sc)+'px',top:(oy+BY[0]*sc)+'px',width:((BX[1]-BX[0])*sc)+'px',height:((BY[1]-BY[0])*sc)+'px'});const l=d.querySelector('#ttl');if(l)l.style.top=(oy+BY[1]*sc+14)+'px'};lay();addEventListener('resize',lay);
- const list=['title.jpg','tm_plaza.jpg','av_chico.png','chest_closed.png','evo_1.png','backw_1.png','tg_0.jpg','tg_1.jpg','tm_resp.jpg','tm_rsup.jpg','ico_experto.png','ico_simulacro.png'];let n=0,ready=false;const tips=['Cargando expedientes…','Ordenando el BOE…','Sellando altas y bajas…','Preparando el examen…'];
- const enter=()=>{if(!ready)return;try{SFX.lvl()}catch(e){}d.classList.add('go');try{MUS.start()}catch(e){}setTimeout(()=>{removeEventListener('resize',lay);d.remove();cb&&cb()},650)};
- const done=()=>{if(ready)return;ready=true;d.classList.add('ready');d.addEventListener('click',enter);d.addEventListener('keydown',enter)};
- const step=()=>{n++;const p=document.getElementById('spb');if(p)p.style.width=(n/list.length*100)+'%';const t=document.getElementById('spt');if(t)t.textContent=tips[Math.min(3,Math.floor(n/list.length*4))];if(n>=list.length)setTimeout(done,400)};
- list.forEach(f=>{const i=new Image();i.onload=i.onerror=step;i.src='assets/'+f});setTimeout(done,7000)}
+function splash(cb){
+ /* 1) Pantalla de carga (estudiante) con barra y consejo reales  2) Pantalla de título: PULSA PARA ENTRAR */
+ const L=document.createElement('div');L.className='splash ldg';L.innerHTML=`<div class="ld-img"></div><div class="ld-panel" id="ldp"><div class="ld-t">CARGANDO<span class="ld-dots"></span></div><div class="ld-bar"><i id="spb"></i><b id="ldbk">📖</b></div><div class="ld-tiph">✦ 💡 CONSEJO DE ESTUDIO ✦</div><div class="ld-tip"><span class="ld-ic">💡</span><span id="spt">Repasa el Título I y organiza tu temario paso a paso.</span></div></div><div class="ld-foot" id="ldf">Cargando recursos…</div>`;document.body.appendChild(L);
+ const LW=576,LH=1024,PX=[40,537],PY=[770,995];
+ const lay1=()=>{const W=innerWidth,H=innerHeight,sc=Math.max(W/LW,H/LH),ox=(W-LW*sc)/2,oy=(H-LH*sc)/2,p=L.querySelector('#ldp');const x0=Math.max(8,ox+PX[0]*sc),x1=Math.min(W-8,ox+PX[1]*sc);Object.assign(p.style,{left:x0+'px',width:(x1-x0)+'px',top:(oy+PY[0]*sc)+'px',height:((PY[1]-PY[0])*sc)+'px',fontSize:Math.max(11,Math.min(17,14*sc*1.75))+'px'});L.querySelector('#ldf').style.top=(oy+PY[1]*sc+4)+'px'};lay1();addEventListener('resize',lay1);
+ const TIPS=['Repasa el Título I y organiza tu temario paso a paso.','Los plazos se aprenden mejor en voz alta y con ejemplos.','Haz un simulacro a la semana con el tiempo real del examen.','Lo que falles hoy vuelve antes: no te saltes el repaso.','En el RETA las bajas se comunican en 6 días naturales.','Estudia en bloques de 25 minutos con 5 de descanso.'];let ti=Math.random()*TIPS.length|0;
+ const tipT=setInterval(()=>{ti=(ti+1)%TIPS.length;const t=document.getElementById('spt');if(t){t.style.opacity=0;setTimeout(()=>{t.textContent=TIPS[ti];t.style.opacity=1},250)}},2600);document.getElementById('spt').textContent=TIPS[ti];
+ const list=['title.jpg','loading.jpg','tm_plaza.jpg','av_chico.png','chest_closed.png','evo_1.png','backw_1.png','tg_0.jpg','tg_1.jpg','tm_resp.jpg','tm_rsup.jpg','ico_experto.png','ico_simulacro.png'];let n=0,fin=false;const t0=Date.now();
+ const step=()=>{n++;const p=n/list.length*100;const bar=document.getElementById('spb');if(bar)bar.style.width=p+'%';const bk=document.getElementById('ldbk');if(bk)bk.style.left=`calc(${p}% - 12px)`;if(n>=list.length)finish()};
+ const finish=()=>{if(fin)return;fin=true;setTimeout(()=>{clearInterval(tipT);L.classList.add('out');setTimeout(()=>{removeEventListener('resize',lay1);L.remove()},500);title()},Math.max(500,2600-(Date.now()-t0)))};
+ list.forEach(f=>{const i=new Image();i.onload=i.onerror=step;i.src='assets/'+f});setTimeout(finish,8000);
+ function title(){const d=document.createElement('div');d.className='splash ttl';d.innerHTML=`<div class="tt-img"></div><div class="tt-btn" id="ttb"><span>PULSA PARA ENTRAR</span></div>`;document.body.insertBefore(d,L);
+  const IW=1449,IH=2576,BX=[725,1335],BY=[1795,1905];
+  const lay=()=>{const W=innerWidth,H=innerHeight,sc=Math.max(W/IW,H/IH),ox=(W-IW*sc)*.72,oy=(H-IH*sc)/2,b=d.querySelector('#ttb');Object.assign(b.style,{left:(ox+BX[0]*sc)+'px',top:(oy+BY[0]*sc)+'px',width:((BX[1]-BX[0])*sc)+'px',height:((BY[1]-BY[0])*sc)+'px'})};lay();addEventListener('resize',lay);
+  setTimeout(()=>d.classList.add('ready'),500);
+  const enter=()=>{if(!d.classList.contains('ready'))return;try{SFX.lvl()}catch(e){}d.classList.add('go');try{MUS.start()}catch(e){}setTimeout(()=>{removeEventListener('resize',lay);d.remove();cb&&cb()},650)};d.addEventListener('click',enter)}
+}
 function openCard(id){const x=QQ.find(q=>q.id===id);if(!x)return;const lv=S.cards[id]||0;const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox wide apunte"><div class="ap-tag">${temaOf(x).lab}</div><h3>${esc(x.card?x.card[1]:'Apunte')}</h3><div class="ap-q">${x.q}</div><div class="ap-a">→ ${x.o[x.a]}</div><div class="ap-e">${x.e}</div><div class="ap-src">${x.pg==='clase'?'Dato de clase':'Libro, pág. '+x.pg}${x.prof?' · lo remarca el profesor':''}</div><div class="ap-lv">${lv>=2?'★ Dominada':'Conseguida · acierta otra vez para dorarla'}</div><div class="battle-actions-2"><button class="btn-responder">Repasar este tema</button><button class="btn-huir">Cerrar</button></div></div>`;document.body.appendChild(m);
  m.querySelector('.btn-huir').onclick=()=>m.remove();m.querySelector('.btn-responder').onclick=()=>{m.remove();const k=temaOf(x).k;startLevel({id:'alb_'+k,type:'quiz',ids:QQ.filter(q=>temaOf(q).k===k&&S.cards[q.id]&&S.cards[q.id]<2).map(q=>q.id).concat([id]),n:10,name:'Repaso del álbum'})}}
 function go(v,b){if(b)cur=b;view=v;try{SFX.tap()}catch(e){}render()}
