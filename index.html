@@ -2508,6 +2508,10 @@ html body[data-bg]:not([data-bg=home])[data-tema=s4]::before{opacity:1!important
 html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_rgen.jpg)!important}html body[data-bg=esp]:not([data-tema])::before{background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_resp.jpg)!important}html body[data-bg=sup]:not([data-tema])::before{background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_rsup.jpg)!important}
 html body[data-bg=home]::before{opacity:1!important;height:100%!important;background-image:linear-gradient(180deg,rgba(10,16,26,.15) 0%,rgba(10,16,26,.35) 45%,rgba(10,16,26,.75) 100%),url(assets/tm_plaza.jpg)!important}
 @media (min-aspect-ratio:4/5){html body::before{background-size:auto 100%!important;background-color:#0b121b!important;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,0)}}
+
+.battle-screen details.bcase{max-height:none!important;overflow:visible!important;padding:6px 10px!important}
+.battle-screen details.bcase summary{cursor:pointer;font-weight:700;color:#f2d38a;font-size:13px;list-style:none}
+.battle-screen details.bcase[open]{max-height:34dvh!important;overflow:auto!important}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121a26"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -4305,7 +4309,7 @@ function openChest(id,lock,done){window.RET=id;if(lock){SFX.ko();modal('🔒','C
 let L=null;
 
 /* ===== COMBATE EXTRA estilo batalla ===== */
-function trapQ(x,pool){const others=shuffle(pool.filter(y=>y.id!==x.id&&y.o.length>2)).slice(0,3);if(others.length<3)return null;
+function trapQ(x,pool){if(!stmtOK(x))return null;const others=shuffle(pool.filter(y=>y.id!==x.id&&stmtOK(y))).slice(0,3);if(others.length<3)return null;
  const wrong=x.o.filter((_,i)=>i!==x.a);const w=wrong[Math.random()*wrong.length|0];
  const st=y=>y.q.replace(/[:…?¿]+\s*$/,'').replace(/^¿/,'')+' → '+y.o[y.a];
  const opts=shuffle([{t:x.q.replace(/[:…?¿]+\s*$/,'').replace(/^¿/,'')+' → '+w,f:1},...others.map(y=>({t:st(y)}))]);
@@ -4343,17 +4347,17 @@ function bRender(){const x=B.list[B.i],tt=TT[B.l.tk].slice();if(B.l.rival)tt[3]=
  ${B.phase==='intro'?`<div class="battle-actions-2"><button class="btn-responder" onclick="bAsk()">¡Luchar!</button><button class="btn-huir" onclick="go('path')">Huir</button></div>`:''}
  ${B.phase==='end'?`<div class="battle-actions-2"><button class="btn-responder" onclick="go('path')">Volver al camino</button><button class="btn-huir" onclick="startBattle(B.l)">Revancha</button></div>`:''}
  </div>
- ${B.phase==='q'?`<div class="bq">${CASES[x.m]?`<div class="case">${CASES[x.m]}</div>`:''}<div class="bqq">${x.q}</div><div class="tim" id="tim" style="width:100%"></div><div class="ans">${B.ord.map((o,j)=>`<button class="ansb" onclick="bPick(${j})"><b>${'ABCD'[j]}</b>${x.o[o]}</button>`).join('')}</div></div>`:''}
+ ${B.phase==='q'?`<div class="bq">${CASES[x.m]?`<details class="case bcase" ontoggle="fitBattle();placeFighters()"><summary>📄 Ver el caso práctico</summary>${CASES[x.m]}</details>`:''}<div class="bqq">${x.q}</div><div class="tim" id="tim" style="width:100%"></div><div class="ans">${B.ord.map((o,j)=>`<button class="ansb" onclick="bPick(${j})"><b>${'ABCD'[j]}</b>${x.o[o]}</button>`).join('')}</div></div>`:''}
  ${B.phase==='fb'?`<div class="bq"><div class="exp ${B.last?'ok':'ko'}"><h4>${x.trap?'LA AFIRMACIÓN FALSA ERA':'RESPUESTA CORRECTA'}: ${x.o[x.a]}</h4>${x.e}<div class="src">${x.pg==='clase'?'Dato de clase':'Libro, pág. '+x.pg}</div></div><div class="battle-actions-2"><button class="btn-responder full" onclick="bNext()">Continuar</button></div></div>`:''}
  </div>`;B.hitF=B.hitM=0;document.body.classList.add('in-battle');placeFighters();watchArena();fitBattle();document.querySelectorAll('.arena img').forEach(i=>i.complete||i.addEventListener('load',placeFighters,{once:true}));
- setTimeout(()=>{const a=document.getElementById('hpm'),f=document.getElementById('hpf');if(a)a.style.width=B.me+'%';if(f)f.style.width=B.foe+'%';[a,f].forEach(e=>{if(e){const v=parseFloat(e.style.width);e.style.filter=v>50?'':v>20?'hue-rotate(-60deg) saturate(1.4)':'hue-rotate(-110deg) saturate(1.6)'}});if(B.flash){const ar=document.querySelector('.arena');ar&&ar.classList.add('redfl')}B.pm=B.me;B.pf=B.foe;B.dmgM=0;B.flash=0},60);
+ setTimeout(()=>{const a=document.getElementById('hpm'),f=document.getElementById('hpf');if(a)a.style.width=B.me+'%';if(f)f.style.width=B.foe+'%';[a,f].forEach(e=>{if(e){const v=parseFloat(e.style.width);e.style.filter=v>50?'':v>20?'hue-rotate(-60deg) saturate(1.4)':'hue-rotate(-110deg) saturate(1.6)'}});if(B.flash){const ar=document.querySelector('.arena');if(ar){ar.classList.add('redfl');setTimeout(()=>ar.classList.remove('redfl'),650)}}B.pm=B.me;B.pf=B.foe;B.dmgM=0;B.flash=0},60);
  if(B.phase==='q'){let t=30;B.tm=setInterval(()=>{t--;const b=document.getElementById('tim');if(b)b.style.width=(t/30*100)+'%';if(t<=0){clearInterval(B.tm);bPick(-1)}},1000)}}
 const CIRC={g0:[[65,67],[30,88]],g1:[[68,64],[28,85]],g2:[[78,64],[25,85]],g3:[[73,72],[28,85]],g4:[[68,64],[27,87]],g5:[[68,70],[23,88]],e1:[[76,64],[30,88]],e2:[[73,61],[31,81]],e3:[[77,62],[29,83]],e4:[[68,70],[26,90]],e5:[[80,77],[25,90]],s1:[[77,62],[29,83]],s2:[[68,70],[26,90]],s3:[[80,77],[25,90]],s4:[[68,70],[23,88]]};
 function placeFighters(){const ar=document.querySelector('.arena');if(!ar||!B)return;const c=CIRC[B.l.tk]||CIRC.g1;const W=ar.clientWidth,H=ar.clientHeight;const sc=Math.max(W/960,H/540),dw=960*sc,dh=540*sc,ox=(W-dw)/2,oy=H-dh;
  const P=([x,y])=>[ox+x/100*dw,oy+y/100*dh];const [fx,fy]=P(c[0]),[mx,my]=P(c[1]);
  const f=document.getElementById('sf'),m=document.getElementById('sm');
  const fh=Math.round(Math.min(H*.42,W*.5)),mh=Math.round(Math.min(H*.56,W*.66));
- if(f){const im=f.querySelector('img');if(im)im.style.setProperty('height',fh+'px','important');Object.assign(f.style,{position:'absolute',left:'0',top:'0',right:'auto',bottom:'auto'});requestAnimationFrame(()=>{f.style.setProperty('left',(fx-f.offsetWidth/2)+'px','important');f.style.setProperty('top',(fy-fh+fh*.04)+'px','important');f.style.setProperty('right','auto','important');f.style.setProperty('bottom','auto','important')})}
+ if(f){const im=f.querySelector('img');if(im)im.style.setProperty('height',fh+'px','important');Object.assign(f.style,{position:'absolute',left:'0',top:'0',right:'auto',bottom:'auto'});requestAnimationFrame(()=>{const fw=f.offsetWidth,he=document.querySelector('.hud-enemy'),hb=he?he.offsetTop+he.offsetHeight:0;f.style.setProperty('left',Math.max(6,Math.min(W-fw-6,fx-fw/2))+'px','important');f.style.setProperty('top',Math.min(H*.5,Math.max(hb+2,fy-fh+fh*.04))+'px','important');f.style.setProperty('right','auto','important');f.style.setProperty('bottom','auto','important')})}
  if(m){const im=m.querySelector('img');if(im)im.style.setProperty('height',mh+'px','important');requestAnimationFrame(()=>{const mw=m.offsetWidth;m.style.setProperty('left',Math.max(6,Math.min(W-mw-6,mx-mw/2))+'px','important');m.style.setProperty('top',Math.max(H*.22,Math.min(H-mh+2,my-mh*.97))+'px','important');m.style.setProperty('right','auto','important');m.style.setProperty('bottom','auto','important')})}}
 window.addEventListener('resize',()=>{if(B&&document.querySelector('.arena'))placeFighters()});
 function fitBattle(){const sc=document.querySelector('.battle-screen'),ar=document.querySelector('.arena'),bq=document.querySelector('.bq');if(!sc||!ar)return;sc.classList.toggle('qmode',B.phase==='q');ar.style.minHeight='';if(!bq)return;let mh=30;while(bq.scrollHeight>bq.clientHeight+1&&mh>18){mh-=2;ar.style.setProperty('min-height',mh+'dvh','important');ar.style.setProperty('max-height',mh+'dvh','important')}}
@@ -4394,7 +4398,7 @@ function useItem(k){const I=inv();if(!L||L.locked||!I[k])return;const q=app.quer
  I[k]--;save();SFX.tap();const hud=app.querySelector('.invh');if(hud)hud.outerHTML=invHUD(L.tl!=null)}
 /* ===== Preguntas estilo examen de oposición ===== */
 const stmt=(y,o)=>{let q=y.q.replace(/^¿/,'').replace(/[?:…]+\s*$/,'').trim();q=q.charAt(0).toUpperCase()+q.slice(1);return q+': '+String(o).replace(/\.$/,'')+'.'};
-function examQ(x,pool,kind){const same=pool.filter(y=>y.id!==x.id&&y.o.length>2&&!y.trap&&temaOf(y).k===temaOf(x).k);if(same.length<3||x.o.length<3)return null;
+function examQ(x,pool,kind){if(!stmtOK(x))return null;const same=pool.filter(y=>y.id!==x.id&&stmtOK(y)&&temaOf(y).k===temaOf(x).k);if(same.length<3)return null;
  const oth=shuffle(same).slice(0,3);const wr=(y)=>{const w=y.o.filter((_,i)=>i!==y.a);return w[Math.random()*w.length|0]};let opts,ans,q,e;
  if(kind==='inc'){const f=x;const fo=wr(f);opts=shuffle([{t:stmt(f,fo),k:1},...oth.map(y=>({t:stmt(y,y.o[y.a])}))]);ans=opts.findIndex(o=>o.k);q='Señale la respuesta INCORRECTA:';e='Es incorrecta porque lo correcto es: '+stmt(f,f.o[f.a])+' '+f.e}
  else if(kind==='cor'){opts=shuffle([{t:stmt(x,x.o[x.a]),k:1},...oth.map(y=>({t:stmt(y,wr(y)),y}))]);ans=opts.findIndex(o=>o.k);q='Señale la respuesta CORRECTA:';e=x.e+' Las demás son falsas: '+opts.filter(o=>!o.k).map(o=>'«'+o.t+'» (lo correcto: '+o.y.o[o.y.a]+')').join('; ')+'.'}
@@ -4402,6 +4406,7 @@ function examQ(x,pool,kind){const same=pool.filter(y=>y.id!==x.id&&y.o.length>2&
   if(allTrue){ans=3;e='Las tres afirmaciones son ciertas. '+x.e}else{ans=opts.findIndex(o=>o.bad);e='Esa es la única falsa: lo correcto es '+x.o[x.a]+'. '+x.e;q='Señale la respuesta INCORRECTA:'}
   q=q||'Señale la respuesta correcta:';if(allTrue)q='Señale la respuesta correcta:'}
  return {id:x.id,m:x.m,pg:x.pg,prof:x.prof,imp:x.imp,card:x.card,trap:1,num:0,fix:kind==='all'?1:0,q,o:opts.map(o=>o.t),a:ans,e}}
+const STMT_BAD=/\b(NO|FALS[AO]|INCORRECT[AO]|excepto|salvo una|menos una|Señala|señala|Señale|¿cuál|¿Cuál|Cuál de)\b|¿[^?]*\?\s*\S/;const stmtOK=y=>y&&y.o&&y.o.length>2&&!y.trap&&!STMT_BAD.test(y.q)&&y.q.length<150&&y.o.every(o=>String(o).length<140);
 let _AIX=null;const nrmA=t=>String(t).toLowerCase().replace(/[«»"'.,;:()]/g,'').replace(/\s+/g,' ').trim();
 function whyOthers(x){if(x.trap||x.o.length<3)return '';if(!_AIX){_AIX={};QQ.forEach(y=>{const k=nrmA(y.o[y.a]);(_AIX[k]=_AIX[k]||[]).push(y)})}
  const out=[];x.o.forEach((o,i)=>{if(i===x.a)return;const m=(_AIX[nrmA(o)]||[]).filter(y=>y.id!==x.id&&y.q!==x.q);if(m.length){const y=m[0];out.push(`<li><b>${o}</b> → no es esto: es la respuesta a «${y.q.replace(/^¿|[?:…]+\s*$/g,'')}».</li>`)}});
