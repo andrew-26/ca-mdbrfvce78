@@ -3037,7 +3037,7 @@ const _img8=img;img=function(n,s,f,t,c){if(n==='chest'||n==='chestOpen'||n==='he
 EVO_IMG.splice(0,EVO_IMG.length,...Array.from({length:11},(_,i)=>'evo_'+(i+1)));
 /* Sprites de espaldas por puesto (índice = rango 0-10). Si falta uno, se usa el anterior más cercano. */
 const BACK_BY_AV={chica:[],nb:[]};
-const BACK_IMG=['back_1','back_2','back_3','back_4','back_5','back_6','back_7','back_8','back_9','back_10','back_11'];
+const BACK_IMG=['backw_1','backw_2','backw_3','backw_4','backw_5','backw_6','backw_7','backw_8','backw_9','backw_10','backw_11'];
 const _img9=img;img=function(n,s,f,t,c){
  if(n==='heroBack'){const i=typeof S!=='undefined'?rankOf(S.xp).i:0;let src;const av=typeof S!=='undefined'&&S.av;if(av&&av!=='chico'){src=(BACK_BY_AV[av]||[]).slice(0,i+1).reverse().find(Boolean)||('av_'+av)}else{src=BACK_IMG.slice(0,i+1).reverse().find(Boolean)||'back_1'}return `<img class="spr art hero-back ${c||''}" src="assets/${src}.png" alt="" style="height:${Math.round(s*20)}px;width:auto">`}
  if(n==='chest'||n==='chestOpen')return `<img class="spr art chestpx ${n==='chestOpen'?'looted':''} ${c||''}" src="assets/${n==='chestOpen'?'chest_px':'chest_closed'}.png" alt="" style="height:${Math.round(s*12)}px;width:auto">`;
@@ -4356,9 +4356,9 @@ const CIRC={g0:[[65,67],[30,88]],g1:[[68,64],[28,85]],g2:[[78,64],[25,85]],g3:[[
 function placeFighters(){const ar=document.querySelector('.arena');if(!ar||!B)return;const c=CIRC[B.l.tk]||CIRC.g1;const W=ar.clientWidth,H=ar.clientHeight;const sc=Math.max(W/960,H/540),dw=960*sc,dh=540*sc,ox=(W-dw)/2,oy=H-dh;
  const P=([x,y])=>[ox+x/100*dw,oy+y/100*dh];const [fx,fy]=P(c[0]),[mx,my]=P(c[1]);
  const f=document.getElementById('sf'),m=document.getElementById('sm');
- const fh=Math.round(Math.min(H*.42,W*.5)),mh=Math.round(Math.min(H*.56,W*.66));
+ const fh=Math.round(Math.min(H*.42,W*.5)),mh=Math.round(Math.min(H*.66,W*.78));
  if(f){const im=f.querySelector('img');if(im)im.style.setProperty('height',fh+'px','important');Object.assign(f.style,{position:'absolute',left:'0',top:'0',right:'auto',bottom:'auto'});requestAnimationFrame(()=>{const fw=f.offsetWidth,he=document.querySelector('.hud-enemy'),hb=he?he.offsetTop+he.offsetHeight:0;f.style.setProperty('left',Math.max(6,Math.min(W-fw-6,fx-fw/2))+'px','important');f.style.setProperty('top',Math.min(H*.5,Math.max(hb+2,fy-fh+fh*.04))+'px','important');f.style.setProperty('right','auto','important');f.style.setProperty('bottom','auto','important')})}
- if(m){const im=m.querySelector('img');if(im)im.style.setProperty('height',mh+'px','important');requestAnimationFrame(()=>{const mw=m.offsetWidth;m.style.setProperty('left',Math.max(6,Math.min(W-mw-6,mx-mw/2))+'px','important');m.style.setProperty('top',Math.max(H*.22,Math.min(H-mh+2,my-mh*.97))+'px','important');m.style.setProperty('right','auto','important');m.style.setProperty('bottom','auto','important')})}}
+ if(m){const im=m.querySelector('img');if(im)im.style.setProperty('height',mh+'px','important');requestAnimationFrame(()=>{const mw=m.offsetWidth;m.style.setProperty('left',Math.max(-mw*.06,Math.min(W*.5-mw*.5,mx-mw*.55))+'px','important');m.style.setProperty('top',(H-mh+1)+'px','important');m.style.setProperty('right','auto','important');m.style.setProperty('bottom','auto','important')})}}
 window.addEventListener('resize',()=>{if(B&&document.querySelector('.arena'))placeFighters()});
 function fitBattle(){const sc=document.querySelector('.battle-screen'),ar=document.querySelector('.arena'),bq=document.querySelector('.bq');if(!sc||!ar)return;sc.classList.toggle('qmode',B.phase==='q');ar.style.minHeight='';if(!bq)return;let mh=30;while(bq.scrollHeight>bq.clientHeight+1&&mh>18){mh-=2;ar.style.setProperty('min-height',mh+'dvh','important');ar.style.setProperty('max-height',mh+'dvh','important')}}
 let _aro=null;function watchArena(){const ar=document.querySelector('.arena');if(!ar||!window.ResizeObserver)return;if(_aro)_aro.disconnect();let raf=0;_aro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(placeFighters)});_aro.observe(ar)}
