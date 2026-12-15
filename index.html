@@ -2569,6 +2569,33 @@ html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient
 .stage.bcard h2{font-size:clamp(20px,6vw,26px)!important;line-height:1.15}
 .stage.bcard{min-height:0!important}
 .b3.ghost{background:rgba(12,23,48,.82)!important;color:#f2d38a!important;border:1px solid rgba(214,177,90,.7)!important;text-shadow:none!important}
+
+/* perfil: sprite según puesto */
+.pcav.pcev{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 70%,rgba(214,177,90,.35),rgba(12,23,48,.2) 70%)!important}
+.pcav.pcev img{height:100%!important;width:auto!important;object-fit:contain!important;object-position:bottom center!important}
+.rkimg{width:38px;height:44px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.rkimg img{height:44px;width:auto}
+.rkimg.lk img{filter:brightness(0) opacity(.55)}
+/* título: más estético */
+.splash.ttl .tt-rays{position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 200deg at 12% 38%,rgba(255,236,180,.10) 0 4deg,transparent 4deg 13deg);mask-image:radial-gradient(ellipse 80% 60% at 20% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 20% 45%,#000 20%,transparent 75%);animation:ttray 9s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes ttray{from{opacity:.55}to{opacity:1}}
+.splash.ttl .tt-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.splash.ttl .tt-dust i{position:absolute;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#ffe7a6;box-shadow:0 0 6px 2px rgba(255,220,140,.7);opacity:0;animation:ttdust linear infinite}
+@keyframes ttdust{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}90%{opacity:.6}100%{transform:translate(30px,-105vh);opacity:0}}
+.splash.ttl .tt-shine{position:absolute;pointer-events:none;overflow:hidden;border-radius:12px;mix-blend-mode:screen}
+.splash.ttl .tt-shine::after{content:'';position:absolute;top:-20%;bottom:-20%;width:28%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.55),transparent);transform:skewX(-18deg);animation:ttsh 4.5s ease-in-out infinite 1s}
+@keyframes ttsh{0%{left:-40%}45%,100%{left:130%}}
+.splash.ttl .tt-btn{position:absolute;opacity:0;pointer-events:none;border-radius:999px;border:2px solid #E8C987;background:linear-gradient(180deg,#1f5a48,#11381F);box-shadow:inset 0 0 0 2px rgba(17,56,31,.9),inset 0 0 0 3px rgba(232,201,135,.45),0 6px 18px rgba(0,0,0,.45);color:#F6EBD3;font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.08em;overflow:hidden;transition:opacity .6s,transform .2s;padding:0;cursor:pointer}
+.splash.ttl .tt-btn .tt-lbl{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.splash.ttl .tt-btn::before{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.45),transparent);transform:skewX(-20deg);animation:ttsh 2.8s ease-in-out infinite}
+.splash.ttl.ready .tt-btn{opacity:1;pointer-events:auto;animation:ttpulse 1.8s ease-in-out infinite}
+@keyframes ttpulse{0%,100%{transform:scale(1);box-shadow:inset 0 0 0 2px rgba(17,56,31,.9),inset 0 0 0 3px rgba(232,201,135,.45),0 0 0 0 rgba(212,175,55,.0),0 6px 18px rgba(0,0,0,.45)}50%{transform:scale(1.04);box-shadow:inset 0 0 0 2px rgba(17,56,31,.9),inset 0 0 0 3px rgba(232,201,135,.7),0 0 22px 6px rgba(212,175,55,.55),0 6px 18px rgba(0,0,0,.45)}}
+.splash.ttl .tt-btn:active{transform:scale(.97)!important}
+.splash.ttl .tt-hint{position:absolute;text-align:center;font-size:12px;color:rgba(246,235,211,.85);letter-spacing:.06em;text-shadow:0 1px 3px #000;opacity:0;transition:opacity .8s .6s}
+.splash.ttl.ready .tt-hint{opacity:1;animation:tthint 2.4s ease-in-out infinite 1.4s}
+@keyframes tthint{50%{opacity:.45}}
+.splash.ttl.go .tt-btn{transform:scale(1.12)!important;box-shadow:0 0 40px 14px rgba(232,201,135,.8)!important}
+@media (prefers-reduced-motion:reduce){.splash.ttl .tt-dust,.splash.ttl .tt-rays{display:none}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121a26"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -4280,9 +4307,9 @@ function splash(cb){
  const step=()=>{n++;const p=n/list.length*100;const bar=document.getElementById('spb');if(bar)bar.style.width=p+'%';const bk=document.getElementById('ldbk');if(bk)bk.style.left=`calc(${p}% - 12px)`;if(n>=list.length)finish()};
  const finish=()=>{if(fin)return;fin=true;setTimeout(()=>{clearInterval(tipT);L.classList.add('out');setTimeout(()=>{removeEventListener('resize',lay1);L.remove()},500);title()},Math.max(500,2600-(Date.now()-t0)))};
  list.forEach(f=>{const i=new Image();i.onload=i.onerror=step;i.src='assets/'+f});setTimeout(finish,8000);
- function title(){const d=document.createElement('div');d.className='splash ttl';d.innerHTML=`<div class="tt-img"></div><div class="tt-btn" id="ttb"><span>PULSA PARA ENTRAR</span></div>`;document.body.insertBefore(d,L.parentNode?L:null);
+ function title(){const d=document.createElement('div');d.className='splash ttl';d.innerHTML=`<div class="tt-img"></div><div class="tt-rays"></div><div class="tt-dust">${Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;animation-delay:-${(i*0.7)%9}s;animation-duration:${8+(i%5)*2}s;--s:${2+(i%3)}px"></i>`).join("")}</div><div class="tt-shine" id="tts"></div><button class="tt-btn" id="ttb" aria-label="Pulsa para entrar"><span class="tt-lbl">PULSA PARA ENTRAR</span></button><div class="tt-hint" id="tth">toca en cualquier parte</div>`;document.body.insertBefore(d,L.parentNode?L:null);
   const IW=1449,IH=2576,BX=[725,1335],BY=[1795,1905];
-  const lay=()=>{const W=innerWidth,H=innerHeight,sc=Math.max(W/IW,H/IH),ox=(W-IW*sc)*.72,oy=(H-IH*sc)/2,b=d.querySelector('#ttb');Object.assign(b.style,{left:(ox+BX[0]*sc)+'px',top:(oy+BY[0]*sc)+'px',width:((BX[1]-BX[0])*sc)+'px',height:((BY[1]-BY[0])*sc)+'px'})};lay();addEventListener('resize',lay);
+  const lay=()=>{const W=innerWidth,H=innerHeight,sc=Math.max(W/IW,H/IH),ox=(W-IW*sc)*.72,oy=(H-IH*sc)/2,b=d.querySelector('#ttb');Object.assign(b.style,{left:(ox+BX[0]*sc-3)+'px',top:(oy+BY[0]*sc-3)+'px',width:((BX[1]-BX[0])*sc+6)+'px',height:((BY[1]-BY[0])*sc+6)+'px',fontSize:Math.max(12,(BY[1]-BY[0])*sc*.36)+'px'});const sh=d.querySelector('#tts');Object.assign(sh.style,{left:(ox+330*sc)+'px',top:(oy+430*sc)+'px',width:(790*sc)+'px',height:(560*sc)+'px'});const h=d.querySelector('#tth');h.style.top=(oy+BY[1]*sc+12)+'px';h.style.left=(ox+BX[0]*sc)+'px';h.style.width=((BX[1]-BX[0])*sc)+'px'};lay();addEventListener('resize',lay);
   setTimeout(()=>d.classList.add('ready'),500);
   const enter=()=>{if(!d.classList.contains('ready'))return;try{SFX.lvl()}catch(e){}d.classList.add('go');try{MUS.start()}catch(e){}setTimeout(()=>{removeEventListener('resize',lay);d.remove();cb&&cb()},650)};d.addEventListener('click',enter)}
 }
@@ -4567,9 +4594,9 @@ function loadBox(){const m=document.createElement('div');m.className='modal';m.i
 function loadJSON(t){try{const j=JSON.parse(t);if(!j.S||j.juego!=='carrera-administracion')throw 0;if(!confirm('¿Cargar esta partida? Sustituirá tu progreso actual.'))return;S=Object.assign(fresh(),j.S);save();toastLater('Partida cargada');go('perfil')}catch(e){alert('Ese código o archivo no es una partida válida.')}}
 function importSave(f){if(!f)return;const r=new FileReader();r.onload=()=>loadJSON(r.result);r.readAsText(f)}
 function perfil(){document.body.dataset.bg='';const c=rankOf(S.xp).i;const R=rankOf(S.xp);const nx=R.n;const more=RANKS.length-(nx?2:1);
- chrome(`<div class="wrap"><div class="pcard"><div class="pcav">${S.av?`<img src="assets/av_${S.av}.png" alt="">`:img('hero',8)}</div><div class="pcinfo"><div class="pn">${esc(S.name||'Andrés')}</div><div class="prk"><span class="rkbadge">${RANKS[c][2]}</span> ${gtitle(RANKS[c][1])}</div><button class="pcchg" onclick="onboard()">Cambiar personaje</button></div><div class="pst"><div><b>⚡ ${S.xp}</b><span>XP</span></div><div><b>🔥 ${S.streak}</b><span>RACHA</span></div><div><b>💎 ${S.coins}</b><span>DIAMANTES</span></div><div><b>🃏 ${S.joker}</b><span>COMODINES</span></div></div></div>
+ chrome(`<div class="wrap"><div class="pcard"><div class="pcav pcev">${(!S.av||S.av==='chico')?`<img src="assets/${EVO_IMG[c]||EVO_IMG[0]}.png" alt="">`:`<img src="assets/av_${S.av}.png" alt="">`}</div><div class="pcinfo"><div class="pn">${esc(S.name||'Andrés')}</div><div class="prk"><span class="rkbadge">${RANKS[c][2]}</span> ${gtitle(RANKS[c][1])}</div><button class="pcchg" onclick="onboard()">Cambiar personaje</button></div><div class="pst"><div><b>⚡ ${S.xp}</b><span>XP</span></div><div><b>🔥 ${S.streak}</b><span>RACHA</span></div><div><b>💎 ${S.coins}</b><span>DIAMANTES</span></div><div><b>🃏 ${S.joker}</b><span>COMODINES</span></div></div></div>
  ${nx?`<div class="nextp"><div class="sub">PRÓXIMO PUESTO</div><div class="nt">${nx[2]} ${gtitle(nx[1])}</div><div class="gbar"><i style="width:${(S.xp-R.r[0])/(nx[0]-R.r[0])*100}%"></i></div><div class="sub2">${S.xp.toLocaleString('es-ES')} / ${nx[0].toLocaleString('es-ES')} XP · te faltan ${(nx[0]-S.xp).toLocaleString('es-ES')}</div></div>`:''}<div class="h2">Escalafón de la Seguridad Social</div>
- <div class="ladder">${RANKS.map((r,i)=>`<div class="rk ${i>c?'off':''} ${i===c?'cur':''} ${i<c?'past':''} ${(i===c||i===c+1)?'':'xtra'}" ${(i===c||i===c+1)||S.ladOpen?'':'style="display:none"'}><span class="rki">${i>c?'🔒':r[2]}</span><span class="t">${i===c?'<b class="tg">ACTUAL</b> ':i===c+1?'<b class="tg tg2">SIGUIENTE</b> ':''}${gtitle(r[1])}</span><span style="color:var(--mute)">${r[0].toLocaleString('es-ES')} XP</span></div>`).join('')}</div>
+ <div class="ladder">${RANKS.map((r,i)=>`<div class="rk ${i>c?'off':''} ${i===c?'cur':''} ${i<c?'past':''} ${(i===c||i===c+1)?'':'xtra'}" ${(i===c||i===c+1)||S.ladOpen?'':'style="display:none"'}><span class="rki rkimg ${i>c?'lk':''}">${(!S.av||S.av==='chico')?`<img src="assets/${EVO_IMG[i]}.png" alt="" loading="lazy">`:(i>c?'🔒':r[2])}</span><span class="t">${i===c?'<b class="tg">ACTUAL</b> ':i===c+1?'<b class="tg tg2">SIGUIENTE</b> ':''}${gtitle(r[1])}</span><span style="color:var(--mute)">${r[0].toLocaleString('es-ES')} XP</span></div>`).join('')}</div>
  <button class="ladbtn" onclick="S.ladOpen=!S.ladOpen;save();render()">${S.ladOpen?'OCULTAR ESCALAFÓN ⌃':`VER TODO EL ESCALAFÓN (${more} puestos más) ⌄`}</button>
  <p class="note">Racha: haz una lección al día. Si un día no puedes, se gasta un comodín solo; cada 7 días seguidos ganas otro (máx. 3). Aquí no se pierden vidas: los fallos vuelven en el repaso con XP doble.</p>
  <div class="savebox"><div class="h2" style="margin-top:0">Partida</div><p class="note" style="margin:0 0 10px">Tu progreso se guarda solo en este dispositivo cada vez que respondes. Para no perderlo (cambio de móvil, borrar datos del navegador) o pasarlo al ordenador, guarda una copia.</p><div class="battle-actions-2"><button class="btn-responder" onclick="exportSave()">Guardar partida</button><button class="btn-huir" onclick="loadBox()">Cargar partida</button></div><input type="file" id="impf" accept=".json,application/json" style="display:none" onchange="importSave(this.files[0])"><p class="note" style="margin:8px 0 0">Último guardado: ${S.savedAt?new Date(S.savedAt).toLocaleString('es-ES'):'—'}</p></div>
