@@ -2596,6 +2596,7 @@ html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient
 @keyframes tthint{50%{opacity:.45}}
 .splash.ttl.go .tt-btn{transform:scale(1.12)!important;box-shadow:0 0 40px 14px rgba(232,201,135,.8)!important}
 @media (prefers-reduced-motion:reduce){.splash.ttl .tt-dust,.splash.ttl .tt-rays{display:none}}
+.ft.pz th{text-align:left;font-size:13px;padding:6px 8px;border-bottom:2px solid #ddd;position:sticky;top:0;background:#1d2b33;color:#cfd8dc}.ft.pz td{padding:7px 8px;font-size:14px;vertical-align:top;border-bottom:1px solid #eee}.ft.pz td:nth-child(2){font-variant-numeric:tabular-nums;color:#9be15d;}.ft.pz td:nth-child(3){white-space:nowrap;color:#b0bec5}.ft.pz td:first-child{color:#eceff1}.sect.ub{padding-bottom:62px!important}.sect.ub .guide.gpz{right:112px}.sect.ub .guide.gpz:only-of-type{right:14px}.ft.pz{width:100%;table-layout:fixed}.ft.pz th:nth-child(1){width:46%}.ft.pz th:nth-child(3){width:15%}.ft.pz td:nth-child(3){white-space:normal;font-size:11px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121a26"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -4297,8 +4298,6 @@ e5:`<div class="sch"><h4>PLAZOS DE INGRESO</h4><table><tr><td>Regla general</td>
 function buildUnit(t){const [tt,n,foe,boss]=TT[t];const qs=BQ.filter(x=>x.m===t);const lv=[];let k=0;
  if(SCHEMES[t])lv.push({id:t+'_ESQ',type:'ficha',scheme:t,name:'Esquema del tema'});
  for(let i=0;i<qs.length;i+=10){k++;const part=qs.slice(i,i+10);lv.push({id:t+'_F'+k,type:'ficha',ids:part.map(x=>x.id),name:'Ficha de la lección '+k});const pgs=part.map(x=>x.pg).filter(p=>p!=='clase');lv.push({id:t+'_L'+k,type:'quiz',ids:part.map(x=>x.id),name:'Lección '+k+(pgs.length?' · pág. '+pgs[0]+(pgs[0]!==pgs[pgs.length-1]?' a '+pgs[pgs.length-1]:''):'')});if(k%3===0)lv.push({id:'chest_'+t+k,type:'chest'})}
- {const _i=qs.filter(x=>x.num).map(x=>x.id);if(_i.length)lv.push({id:t+'_FN',type:'ficha',ids:qs.filter(x=>x.num).map(x=>x.id),name:'Ficha · todos los plazos y cifras'});}
- lv.push({id:t+'_num',type:'quiz',ids:qs.filter(x=>x.num).map(x=>x.id),n:15,name:'Plazos y cifras'});
  {const _i=qs.filter(x=>x.prof).map(x=>x.id);if(_i.length)lv.push({id:t+'_FP',type:'ficha',ids:qs.filter(x=>x.prof).map(x=>x.id),name:'Ficha · lo que recalca el profesor'});}
  lv.push({id:t+'_prof',type:'quiz',ids:qs.filter(x=>x.prof||x.imp).map(x=>x.id),n:15,name:'Lo que más cae'});
  if(t==='e1')lv.splice(lv.length,0,{id:'e_pares',type:'pairs',ref:'pe1',name:'Materias CE'},{id:'e_orden',type:'order',ref:'oe1',name:'Estructura TRLGSS'});
@@ -4307,6 +4306,7 @@ function buildUnit(t){const [tt,n,foe,boss]=TT[t];const qs=BQ.filter(x=>x.m===t)
  lv.push({id:t+'_exp',type:'quiz',expert:1,ids:qs.map(x=>x.id),n:20,name:'Nivel EXPERTO · 20 preguntas, 25 s, cifras a mano, 90 %'});
  lv.push({id:t+'_exam',type:'quiz',exam:1,ids:qs.map(x=>x.id),n:30,name:'Simulacro del tema · 30 preguntas con penalización'});
  lv.push({id:t+'_bat',type:'battle',tk:t,ids:qs.map(x=>x.id),name:'EXTRA · Combate final',foe});
+ {const _n=qs.filter(x=>x.num).map(x=>x.id);if(_n.length){lv.push({id:t+'_FN',type:'ficha',plazos:1,ids:_n,name:'Tabla de plazos y cifras del tema'});lv.push({id:t+'_num',type:'quiz',ids:_n,n:Math.min(25,_n.length),name:'ÚLTIMA LECCIÓN · Repaso de plazos (como dice Paco)'})}}
  return {t:tt,n:n+' · '+qs.length+' preguntas',id:t,guide:t==='g5'?'tema5':t==='e1'?'esp1':null,levels:lv}}
 const BLOCKS={
  gen:{name:'Bloque General',cls:'gen',C:'#58cc02',C2:'#58a700',mascots:['jefa','ujier'],units:['g0','g1','g2','g3','g4','g5'].map(buildUnit)},
@@ -4404,7 +4404,7 @@ function path(){document.body.dataset.bg=cur;
  html+=`<div class="seg" style="flex-wrap:wrap;margin-bottom:20px">${B.units.filter(u=>!u.lock).map(u=>`<button onclick="document.getElementById('u_${u.id}').scrollIntoView({behavior:'smooth',block:'start'})">${u.t.replace('SUPUESTO','SUP.')}<i class="tp"><i style="width:${(([a,b])=>a/b*100)(uProg(u))}%"></i></i></button>`).join('')}</div>`;
  B.units.forEach((u,ui)=>{
   if(u.lock){html+=`<div class="sect lock"><div><div class="t1">${u.t}</div><div class="t2">${u.n}</div></div><div style="margin-left:auto">🔒</div></div><p class="note" style="margin:-14px 0 24px">Se añadirá cuando lo trabajemos con el libro y las clases.</p>`;return}
-  const [ud,ut]=uProg(u);html+=`<div class="sect ub ${B.cls}" id="u_${u.id}" style="scroll-margin-top:70px"><div class="ubtx"><div class="t1" onclick="go('home')">← ${B.name.toUpperCase()} · ${u.t}</div><div class="t2">${u.n}</div><div class="ubp"><div class="ubbar"><i style="width:${ud/ut*100}%"></i></div><span>${ud}/${ut}</span></div></div><div class="ubimg">${img(TT[u.id]?TT[u.id][2]:'hero',7.5)}</div>${u.guide?`<button class="guide" onclick="guide('${u.guide}')">📋 GUÍA</button>`:''}</div>`;
+  const [ud,ut]=uProg(u);html+=`<div class="sect ub ${B.cls}" id="u_${u.id}" style="scroll-margin-top:70px"><div class="ubtx"><div class="t1" onclick="go('home')">← ${B.name.toUpperCase()} · ${u.t}</div><div class="t2">${u.n}</div><div class="ubp"><div class="ubbar"><i style="width:${ud/ut*100}%"></i></div><span>${ud}/${ut}</span></div></div><div class="ubimg">${img(TT[u.id]?TT[u.id][2]:'hero',7.5)}</div>${u.guide?`<button class="guide" onclick="guide('${u.guide}')">📋 GUÍA</button>`:''}${findLevel(u.id+'_FN')?`<button class="guide gpz" onclick="openFicha('${u.id}_FN')">⏱️ PLAZOS</button>`:''}</div>`;
   if(nWrong)html+=`<button class="b3 ghost" style="margin:-8px 0 26px" onclick="startLevel({id:'repaso',type:'quiz',pool:'repaso',name:'Repaso de fallos'})">👻 Repasar ${nWrong} fallo${nWrong>1?'s':''} · XP doble</button>`;
   const curIdx=u.levels.findIndex(l=>!isDone(l));
   html+='<div class="path pathbg '+B.cls+'">';
@@ -4436,6 +4436,7 @@ function guide(k){const m=document.createElement('div');m.className='modal';m.in
 function findLevel(id){for(const b in BLOCKS)for(const u of BLOCKS[b].units)if(u.levels)for(const l of u.levels)if(l.id===id)return l}
 function openFicha(id){window.RET=id;const l=findLevel(id);let body;
  if(l.scheme)body=SCHEMES[l.scheme];
+ else if(l.plazos){const qs=l.ids.map(i=>QQ.find(x=>x.id===i)).filter(Boolean);body=`<p class="note" style="margin:0 0 10px">${qs.length} plazos y cifras. Repásalos aquí antes de la última lección.</p><table class="ft pz"><tr><th>Dato</th><th>Plazo / cifra</th><th>Fuente</th></tr>${qs.map(x=>`<tr><td>${x.q.replace(/[:…?¿]+\s*$/,'').replace(/^¿/,'')}</td><td><b>${x.o[x.a]}</b></td><td><small>${x.pg==='clase'?'clase':x.pg?'pág. '+x.pg:''}${x.prof?' ★':''}</small></td></tr>`).join('')}</table><p class="note">★ = lo recalca el profesor.</p>`}
  else{const qs=l.ids.map(i=>QQ.find(x=>x.id===i));body=`<table class="ft">${qs.map(x=>`<tr><td><b>${x.card[1]||'·'}</b></td><td>${x.q.replace(/[:…]+$/,'')}<div class="fa">→ ${x.o[x.a]}</div><div class="fe">${x.e}${x.pg?` <i>(${x.pg==='clase'?'clase':'pág. '+x.pg})</i>`:''}</div></td></tr>`).join('')}</table>`}
  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox wide"><h3>${l.scheme?'🗺️':'📘'} ${l.name}</h3><div class="fbody">${body}</div><button class="b3 blue">Lo tengo · +5 XP</button></div>`;document.body.appendChild(m);
  m.querySelector('button').onclick=()=>{if(!S.fichas[id]){S.fichas[id]=1;S.xp+=5;mis('ficha');save()}m.remove();render()}}
