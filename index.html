@@ -2652,6 +2652,8 @@ html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient
 .guide.gap{background:#1cb0f6;border-color:#8fd6ff}
 .guide.gap~.guide.gpz{right:146px}
 </style>
+<link rel="stylesheet" href="apuntes.css">
+<script src="apuntes.js"></script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121a26"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 
 <style>/* Historias */
@@ -4302,6 +4304,7 @@ BANK.push(
 /* ===== APUNTES: teoría estructurada por apartados (se lee antes de cada bloque de lecciones) ===== */
 const APUNTES={};
 const SEC_FIX={};
+Object.assign(APUNTES,window.APX||{});Object.assign(SEC_FIX,window.APX_FIX||{});
 
 /* ===== APUNTES · ESPECÍFICO TEMA 5 · Gestión recaudatoria (libro Adams + clases 10 y 11 de Paco) ===== */
 APUNTES.e5={prof:'Paco',intro:'Norma reina: <b>RGRSS = RD 1415/2004</b>, de 11 de junio (Reglamento General de Recaudación) + TRLGSS (RDLeg 8/2015) + Orden TAS/1562/2005. Paco: «tema plagado de plazos; plazo que aparezca, aunque yo no lo remarque, es importante».',secs:[
