@@ -2597,6 +2597,60 @@ html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient
 .splash.ttl.go .tt-btn{transform:scale(1.12)!important;box-shadow:0 0 40px 14px rgba(232,201,135,.8)!important}
 @media (prefers-reduced-motion:reduce){.splash.ttl .tt-dust,.splash.ttl .tt-rays{display:none}}
 .ft.pz th{text-align:left;font-size:13px;padding:6px 8px;border-bottom:2px solid #ddd;position:sticky;top:0;background:#1d2b33;color:#cfd8dc}.ft.pz td{padding:7px 8px;font-size:14px;vertical-align:top;border-bottom:1px solid #eee}.ft.pz td:nth-child(2){font-variant-numeric:tabular-nums;color:#9be15d;}.ft.pz td:nth-child(3){white-space:nowrap;color:#b0bec5}.ft.pz td:first-child{color:#eceff1}.sect.ub{padding-bottom:62px!important}.sect.ub .guide.gpz{right:112px}.sect.ub .guide.gpz:only-of-type{right:14px}.ft.pz{width:100%;table-layout:fixed}.ft.pz th:nth-child(1){width:46%}.ft.pz th:nth-child(3){width:15%}.ft.pz td:nth-child(3){white-space:normal;font-size:11px}
+/* ===== APUNTES (teoría estructurada por apartados) ===== */
+.apv{position:fixed;inset:0;z-index:70;background:#0f1820;display:flex;flex-direction:column}
+.apv-top{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;background:#14212a;border-bottom:1px solid #2b3b44}
+.apv-top h3{margin:0;font-size:15px;flex:1;line-height:1.25;color:#fff}
+.apv-top h3 small{display:block;font-size:11px;color:#8aa0ab;letter-spacing:1px;font-weight:800}
+.apv-x{background:#23333b;border:none;color:#fff;font-size:18px;width:38px;height:38px;border-radius:12px;cursor:pointer}
+.apv-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#14212a;scrollbar-width:none}
+.apv-tabs::-webkit-scrollbar{display:none}
+.apv-tabs button{flex:none;border:2px solid #37464f;background:#1a2830;color:#cfd8dc;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.apv-tabs button.on{background:var(--sc,#1cb0f6);border-color:var(--sc,#1cb0f6);color:#fff}
+.apv-tabs button.rd::after{content:' ✓';color:#58cc02}
+.apv-tabs button.on.rd::after{color:#fff}
+.apv-body{flex:1;overflow-y:auto;padding:14px 14px 24px;-webkit-overflow-scrolling:touch}
+.apv-foot{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#14212a;border-top:1px solid #2b3b44}
+.apv-foot .b3{padding:12px;font-size:13px}
+.ap{text-align:left;font-size:15px;line-height:1.5;color:#e8ecf3;max-width:720px;margin:0 auto;font-weight:400}
+.ap p,.ap li,.ap td,.ap-c,.ap-lead,.ap-prof,.ap-trap,.ap-mn,.ap-ex,.ap-fl>div{font-weight:400}.ap th{font-weight:800}
+.ap p,.mbox .ap p{margin:6px 0;font-size:15px!important;max-width:none}
+.ap ul{margin:4px 0 8px;padding-left:20px}.ap li{margin:3px 0}
+.ap b{color:#fff;font-weight:800}.ap .n{color:#9be15d;font-weight:900;white-space:nowrap}
+.ap h5{font-size:13px;color:#ffc800;margin:16px 0 6px;letter-spacing:.6px;text-transform:uppercase;font-weight:900}
+.ap-hd{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--sc,#1cb0f6),rgba(0,0,0,0));border-radius:14px;padding:10px 12px;margin:0 0 10px;font-weight:900;font-size:18px;color:#fff;line-height:1.2}
+.ap-hd .no{background:rgba(0,0,0,.28);border-radius:9px;padding:3px 9px;font-size:13px}
+.ap-hd .ic{font-size:24px}
+.ap-lead{background:#1a2830;border-radius:12px;padding:10px 12px;margin:0 0 10px;color:#dbe4ee;font-size:15px}
+.ap-lead::before{content:'💡 EN UNA FRASE';display:block;font-size:11px;letter-spacing:1.2px;color:#8aa0ab;font-weight:900;margin-bottom:2px}
+.ap-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:8px 0}
+.ap-k>div{background:#16232b;border:2px solid #37464f;border-radius:14px;padding:9px 8px;text-align:center}
+.ap-k b{display:block;font-size:22px;color:#9be15d;line-height:1.1;font-weight:900}
+.ap-k span{font-size:12.5px;color:#b9c3d4;line-height:1.3;display:block;margin-top:4px}
+.ap-c{background:#1a2830;border:1px solid #2f4049;border-left:4px solid var(--sc,#1cb0f6);border-radius:12px;padding:8px 12px;margin:8px 0}
+.ap-c>h6{margin:0 0 4px;font-size:14px;color:#fff;font-weight:900}
+.ap-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.ap-2>.ap-c{margin:0}
+@media(max-width:360px){.ap-2{grid-template-columns:1fr}}
+.ap table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 10px}
+.ap th{background:#23333b;text-align:left;padding:6px 7px;font-size:12.5px;color:#cfd8dc;border:1px solid #37464f}
+.ap td{border:1px solid #2f4049;padding:6px 7px;vertical-align:top}
+
+.ap-fl{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:8px 0}
+.ap-fl>div{background:#1a2830;border:2px solid #37464f;border-radius:12px;padding:7px 10px;font-size:14px}
+.ap-fl>i{align-self:center;font-style:normal;color:#ffc800;font-weight:900;font-size:12.5px;padding:2px 0}
+.ap-fl>i::before{content:'▼ '}
+.ap-prof,.ap-trap,.ap-mn,.ap-ex{border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14.5px}
+.ap-prof::before,.ap-trap::before,.ap-mn::before,.ap-ex::before{display:block;font-size:11px;letter-spacing:1.2px;font-weight:900;margin-bottom:3px}
+.ap-prof{background:#3a1d24;border:2px solid #ff4b4b}.ap-prof::before{content:'⭐ LO QUE REMARCA ' attr(data-p);text-transform:uppercase;color:#ff8a8a}
+.ap-trap{background:#3a3212;border-left:5px solid #ffc800}.ap-trap::before{content:'⚠️ TRAMPA DE EXAMEN';color:#ffd84d}
+.ap-mn{background:#24213f;border-left:5px solid #ce82ff}.ap-mn::before{content:'🧠 TRUCO PARA ACORDARTE';color:#dcb3ff}
+.ap-ex{background:#14302a;border-left:5px solid #00c896}.ap-ex::before{content:'✏️ EJEMPLO';color:#6ff0c8}
+.ap-cif{margin-top:16px;border-top:2px dashed #37464f;padding-top:8px}
+.ap-cif h5{color:#9be15d}
+.ap-pill{display:inline-block;background:#23333b;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;color:#cfd8dc;margin:0 2px}
+.apbtn{display:inline-block;margin-top:8px;background:#1a2830;border:2px solid #1cb0f6;color:#8fd6ff;border-radius:12px;padding:6px 10px;font-weight:800;font-size:13px;cursor:pointer}
+.guide.gap{background:#1cb0f6;border-color:#8fd6ff}
+.guide.gap~.guide.gpz{right:146px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121a26"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -4210,6 +4264,375 @@ BANK.push(
 
 
 /* SUPUESTOS PRÁCTICOS. Cada fila: igual que BANK; el caso se muestra desde CASES[tema]. Cifras verificadas con el libro (2026) y con clase. */
+/* ===== APUNTES: teoría estructurada por apartados (se lee antes de cada bloque de lecciones) ===== */
+const APUNTES={};
+const SEC_FIX={};
+
+/* ===== APUNTES · ESPECÍFICO TEMA 5 · Gestión recaudatoria (libro Adams + clases 10 y 11 de Paco) ===== */
+APUNTES.e5={prof:'Paco',intro:'Norma reina: <b>RGRSS = RD 1415/2004</b>, de 11 de junio (Reglamento General de Recaudación) + TRLGSS (RDLeg 8/2015) + Orden TAS/1562/2005. Paco: «tema plagado de plazos; plazo que aparezca, aunque yo no lo remarque, es importante».',secs:[
+{id:'e5a',ico:'🏛️',t:'Concepto, objeto y competencia',pg:[1,7],c:'#1cb0f6',h:`
+<div class="ap-lead">La gestión recaudatoria es la actividad administrativa para <b>cobrar los créditos y derechos de la SS</b>. La hace en exclusiva la <b>TGSS</b> (caja única), en periodo voluntario y en vía ejecutiva.</div>
+<h5>¿Qué se recauda? (art. 1 RGRSS)</h5>
+<div class="ap-2"><div class="ap-c"><h6>💶 Cuotas</h6>de la Seguridad Social y, de forma conjunta, <b>desempleo, FOGASA y FP</b>.</div>
+<div class="ap-c"><h6>🤝 Aportaciones</h6>por conciertos · de Mutuas a servicios comunes · reaseguro · ayudas equivalentes a jubilación anticipada · integración de entidades sustitutorias.</div>
+<div class="ap-c"><h6>⚖️ Sanciones y recargos</h6>sanciones · recargo de prestaciones por falta de medidas de seguridad · contraprestaciones de contratos.</div>
+<div class="ap-c"><h6>↩️ Reintegros y otros</h6>prestaciones indebidas · préstamos de inversión social · premios de cobranza · capitales coste · costas procesales · recargos e intereses.</div></div>
+<h5>¿Quién es competente? (art. 21 TRLGSS y 2 RGRSS)</h5>
+<div class="ap-fl"><div><b>Ministerio de SS</b>: dirección, vigilancia y tutela</div><i>dirige</i><div><b>TGSS</b> = caja única, competencia <b>exclusiva</b> (voluntaria y ejecutiva), a través de sus Direcciones Provinciales</div><i>se apoya en</i><div><b>URE</b> (Unidades de Recaudación Ejecutiva): ejecutan aunque los bienes estén fuera de su demarcación · su personal es <b>agente de la autoridad</b> · <b>URE estatal</b> con sede en Madrid para las grandes empresas que fije el DG</div></div>
+<h5>Conciertos de recaudación: quién autoriza antes</h5>
+<table><tr><th>Concierto con…</th><th>Autoriza</th></tr><tr><td>Una Administración pública</td><td>Ministro de SS</td></tr><tr><td>Una asociación profesional</td><td>Ministro de SS</td></tr><tr><td>Una <b>entidad particular</b></td><td><span class="n">Consejo de Ministros</span></td></tr></table>
+<div class="ap-mn">«Cuanto más privado, más arriba»: si el socio es un <b>particular</b>, hace falta el <b>Consejo de Ministros</b>; si es público o profesional, basta el <b>Ministro</b>.</div>
+<div class="ap-prof">Conciertos: «muy de pregunta y de caso práctico». Y el <b>Director General de la TGSS</b> es «el todopoderoso»: autoriza medios de pago distintos, varios medios a la vez para una deuda y plazos especiales.</div>
+<h5>Reservado a los órganos centrales de la TGSS</h5>
+<p>Aportaciones y reaseguro de Mutuas · derramas · capitales coste de Mutuas · reservas de estabilización · préstamos de inversión social · premios de cobranza · ayudas de jubilación anticipada.</p>`},
+{id:'e5b',ico:'⚙️',t:'Normas generales del procedimiento',pg:[8,9],c:'#7c8cff',h:`
+<div class="ap-lead">Los actos de la TGSS son <b>inmediatamente ejecutivos</b> y se presumen legales. El procedimiento se impulsa <b>de oficio</b> y solo se suspende en los casos previstos.</div>
+<div class="ap-k"><div><b>HÁBILES</b><span>plazo «en días» sin más: fuera sábados, domingos y festivos</span></div><div><b>Día ANTERIOR</b><span>plazo en días naturales, meses o años que acaba en inhábil</span></div><div><b>10 días</b><span>notificación electrónica sin abrir o rechazada → hecha</span></div><div><b>4 años</b><span>prescripción, desde que acaba el plazo reglamentario de ingreso</span></div></div>
+<div class="ap-trap">En recaudación, si un plazo en días naturales, meses o años acaba en inhábil, termina el <b>día hábil ANTERIOR</b> (no el siguiente, como en el procedimiento administrativo común).</div>
+<h5>📩 Notificaciones</h5>
+<ul><li><b>Electrónicas</b> (sede de la Secretaría de Estado de SS): obligados del Sistema RED, voluntarios y Mutuas. Se practica al acceder; a los <span class="n">10 días</span> sin acceder, se tiene por hecha.</li><li>Resto: en el domicilio que indicaron o el que conste.</li><li>Desconocidos o notificación fallida: <b>anuncio gratuito en el BOE</b>.</li></ul>
+<h5>🏁 Cómo termina el procedimiento</h5>
+<ul><li>Anulación · extinción del débito (pago).</li><li><b>Prescripción</b>: <span class="n">4 años</span>.</li><li><b>Compensación</b>: solo deudas <b>distintas de cuotas</b>, con créditos reconocidos al deudor.</li><li><b>Deducción</b> a entidades públicas de lo que el Estado deba transferirles.</li></ul>
+<div class="ap-c">🤝 <b>Transacción y arbitraje</b> sobre derechos de la SS: solo por <b>Real Decreto en Consejo de Ministros</b>, con dictamen del Consejo de Estado (salvo convenios concursales).</div>`},
+{id:'e5c',ico:'👥',t:'Responsables del pago',pg:[10,14],c:'#ff9600',h:`
+<div class="ap-lead">Además del obligado principal pueden responder <b>solidarios</b>, <b>subsidiarios</b> y <b>sucesores mortis causa</b>. La diferencia clave: <b>de cuánto responden</b>.</div>
+<div class="ap-2"><div class="ap-c" style="--sc:#ff4b4b"><h6>🔗 SOLIDARIO</h6>Sucesión de empresa, contratas, cesión ilegal de trabajadores…<br>Se puede ir contra <b>todos o cualquiera</b>; ir contra uno no impide ir contra otro.<br><span class="n">Responde de TODO</span>: principal + recargos + intereses + costas.</div>
+<div class="ap-c" style="--sc:#1cb0f6"><h6>🪜 SUBSIDIARIO</h6>Solo <b>tras la insolvencia</b> del deudor principal (bienes insuficientes, insolvencia declarada o concurso en liquidación). Ej.: empresa usuaria de una ETT.<br><span class="n">Responde SOLO del principal</span>.</div></div>
+<div class="ap-mn"><b>S</b>olidario = <b>S</b>uma todo · <b>Sub</b>sidiario = <b>sub</b>e solo el principal.</div>
+<h5>Procedimiento de derivación</h5>
+<div class="ap-fl"><div>Acuerdo de iniciación</div><i>15 días</i><div>Audiencia del interesado</div><i>máximo 6 meses desde el acuerdo</i><div>Notificar la <b>reclamación de deuda por derivación</b> (o acta de liquidación)</div></div>
+<div class="ap-k"><div><b>15 días</b><span>audiencia (solidario y subsidiario)</span></div><div><b>6 meses</b><span>máximo para notificar la reclamación por derivación</span></div></div>
+<p>No hace falta acuerdo ni audiencia si la reclamación se basa en los mismos hechos que otra anterior al mismo responsable.</p>
+<h5>⚰️ Sucesores mortis causa</h5>
+<p>Los herederos responden <b>solidariamente entre sí</b> desde que aceptan (a beneficio de inventario: solo con lo heredado). Si renuncian o no hay herederos: contra los bienes de la herencia y aviso a Hacienda.</p>
+<div class="ap-trap">No se derivan (salvo ley): las <b>sanciones</b> ni el <b>recargo de prestaciones</b> por falta de medidas de seguridad. Y el subsidiario que señala bienes del principal solo <b>suspende</b> la ejecución.</div>
+<div class="ap-prof">«Solidario responde de TODO; subsidiario SOLO del principal». Los plazos de 15 días y 6 meses son «pequeños pero preguntables».</div>`},
+{id:'e5d',ico:'💶',t:'Requisitos y medios de pago',pg:[15,19],c:'#00b386',h:`
+<div class="ap-lead">Puede pagar <b>cualquiera</b>, pero solo se cobra a través de la <b>TGSS o sus colaboradores</b>. El pago solo extingue la deuda si es <b>total</b>.</div>
+<div class="ap-2"><div class="ap-c"><h6>¿Quién paga?</h6>El responsable, administradores judiciales y <b>cualquier persona</b>. El tercero que paga no adquiere los derechos de la TGSS (solo acción civil).</div><div class="ap-c"><h6>¿A quién?</h6>Órganos de la TGSS o colaboradores autorizados. <b>Pagar a otro no libera</b>.</div></div>
+<p>🧩 <b>Integridad</b>: las cuotas de <b>AT y EP no se ingresan separadas</b> de las comunes. En vía ejecutiva sí valen los pagos parciales.</p>
+<h5>Medios de pago</h5>
+<table><tr><th>Medio</th><th>Clave</th></tr><tr><td>Dinero de curso legal</td><td>—</td></tr><tr><td>Tarjeta</td><td>Resolución TGSS <span class="n">26-12-2014</span></td></tr><tr><td>Transferencia</td><td>se entiende pagado el día en que el dinero <b>entra en la cuenta de la TGSS</b></td></tr><tr><td>Consignación</td><td>si se rechaza el pago indebidamente o por fuerza mayor; retrotrae efectos</td></tr><tr><td>Otros medios</td><td>la TGSS resuelve en <span class="n">3 meses</span> · silencio <b>negativo</b></td></tr></table>
+<h5>🧾 El cheque</h5>
+<div class="ap-k"><div><b>≤ 2 días</b><span>fechado el mismo día o los 2 anteriores</span></div><div><b>≥ 30 días</b><span>la entidad que lo conforma retiene el importe</span></div><div><b>4 años</b><span>conservar los justificantes de pago</span></div></div>
+<p>A favor de la TGSS y <b>cruzado</b>, contra una entidad en territorio nacional, con nombre y NIF del librador.</p>
+<div class="ap-ex">Vence el día 15 y haces la transferencia el 15, pero el dinero llega a la cuenta de la TGSS el 16 → <b>fuera de plazo</b>.</div>
+<div class="ap-prof">Transferencia: cuenta el día en que el dinero entra en la TGSS. Cheque: mismo día o 2 anteriores, «de memoria».</div>`},
+{id:'e5e',ico:'📨',t:'Control: reclamaciones de deuda',pg:[20,23],c:'#ff4b4b',h:`
+<div class="ap-lead">Si vence el plazo sin pagar, la TGSS reclama con una <b>reclamación de deuda</b> (o la Inspección con un <b>acta de liquidación</b>). Si sigue sin pagarse → <b>providencia de apremio</b> (vía ejecutiva, Tema 6).</div>
+<div class="ap-fl"><div>Vence el plazo reglamentario sin pagar</div><i>TGSS o ITSS</i><div><b>Reclamación de deuda</b> (TGSS) o <b>acta de liquidación</b> (ITSS)</div><i>sin pago</i><div><b>Providencia de apremio</b> = vía ejecutiva</div></div>
+<h5>¿Cuándo hay reclamación? (art. 33 TRLGSS)</h5>
+<ul><li>No liquidó en plazo o lo hizo con errores.</li><li>Trabajadores de alta sin liquidar · diferencias · <b>derivación de responsabilidad</b>.</li></ul>
+<div class="ap-c">⚡ <b>Apremio directo, sin reclamación</b>: cuotas bien liquidadas en plazo pero <b>no pagadas</b>, y cuotas de liquidación simplificada.</div>
+<p><b>Cuantía</b>: si liquidó, sus bases; si no, la <b>media entre la base mínima y la máxima</b> de su grupo.</p>
+<h5>📅 Plazo de ingreso de la reclamación POR CUOTAS ★★★</h5>
+<div class="ap-k"><div><b>día 5</b><span>del mes siguiente si se notifica del <b>1 al 15</b></span></div><div><b>día 20</b><span>del mes siguiente si se notifica del <b>16 al último</b></span></div></div>
+<p>Si ese día es inhábil, el siguiente hábil. <b>Otros conceptos</b> (no cuotas): último día hábil del mes siguiente.</p>
+<div class="ap-mn">«<b>1-15 → 5</b> y <b>16-fin → 20</b>»: la primera quincena paga a principios de mes; la segunda, a final de la segunda decena.</div>
+<h5>Umbrales y recursos</h5>
+<div class="ap-k"><div><b>&lt; 3 % IPREM</b><span>mensual: no se reclama</span></div><div><b>&lt; 20 % IPREM</b><span>en derivación de responsabilidad: no se reclama</span></div><div><b>15 días</b><span>para pagar tras desestimarse la alzada</span></div></div>
+<p>Recurso de <b>alzada</b>: no suspende salvo <b>aval o consignación</b>. IPREM 2026 según el libro: <span class="n">600 €/mes</span>.</p>
+<div class="ap-prof">«Súper mega importante»: reclamación por cuotas notificada del 1 al 15 → día 5; del 16 al final → día 20 del mes siguiente. Solo para cuotas.</div>`},
+{id:'e5f',ico:'🕵️',t:'Actas de liquidación (Inspección)',pg:[24,28],c:'#ce82ff',h:`
+<div class="ap-lead">El <b>acta de liquidación</b> la levanta la <b>Inspección de Trabajo y SS</b> (Ley 23/2015 y RD 928/1998) y la eleva a definitiva la <b>TGSS</b>.</div>
+<p><b>Proceden</b>: falta de afiliación o alta · diferencias de cotización · derivación de responsabilidad · bonificaciones indebidas de formación.</p>
+<div class="ap-k"><div><b>1 a 4 meses</b><span>requerimiento previo de la ITSS para pagar (si reconoce la deuda)</span></div><div><b>15 días</b><span>alegaciones al acta</span></div><div><b>10 días</b><span>audiencia tras el informe del inspector</span></div><div><b>Último día</b><span>del mes siguiente a la notificación: ingreso</span></div></div>
+<h5>Tramitación paso a paso</h5>
+<div class="ap-fl"><div>Notificación al responsable, derivados y trabajadores</div><i>15 días</i><div>Alegaciones (si paga antes: definitiva)</div><i>informe del inspector</i><div>Audiencia</div><i>10 días</i><div>Propuesta del Jefe de la Unidad de SS de la ITSS (preceptiva, no vinculante)</div><i>resuelve</i><div><b>TGSS</b> eleva el acta a definitiva</div><i>1 mes</i><div>Recurso de <b>alzada</b>; desestimado → pagar en <span class="n">15 días</span> → contencioso</div></div>
+<div class="ap-2"><div class="ap-c"><h6>💰 Cuantía</h6>Remuneraciones reales; si no se conocen, media entre base mínima y máxima. Los hechos tienen <b>presunción de certeza</b>.</div><div class="ap-c"><h6>🤝 Con acta de infracción</h6>Misma fecha y procedimiento. Si se conforma y paga: sanción <span class="n">−50 %</span>.</div></div>
+<div class="ap-trap">No confundas: el <b>requerimiento previo</b> da de <b>1 a 4 meses</b>; el <b>acta</b> se paga hasta el <b>último día del mes siguiente</b> a su notificación.</div>
+<div class="ap-ex">Acta notificada el 13 de octubre → se paga hasta el <b>30 de noviembre</b>.</div>`},
+{id:'e5g',ico:'⚖️',t:'Revisión de los actos',pg:[29,30],c:'#58cc02',h:`
+<div class="ap-lead">Contra los actos de recaudación: <b>recurso de alzada</b> y después <b>contencioso</b>. Recurrir <b>no suspende</b>, salvo con aval o consignación.</div>
+<div class="ap-fl"><div>Acto de gestión recaudatoria</div><i>recurso</i><div><b>Alzada</b>: suspende solo con <b>aval o consignación</b> de deuda + recargos + intereses + costas (el deudor queda al corriente)</div><i>si se desestima</i><div>Pagar en <span class="n">15 días</span> (si va al contencioso pidiendo suspensión, se mantiene)</div></div>
+<ul><li><b>Tercerías</b> → jurisdicción <b>civil</b>.</li><li><b>Administraciones públicas</b>: requerimiento previo, no recurso.</li></ul>
+<h5>Revisión de oficio</h5>
+<table><tr><th>Figura</th><th>Cuándo</th></tr><tr><td>Actos declarativos de derechos</td><td><b>No</b> se revisan de oficio (hay que ir al contencioso), salvo omisiones o inexactitudes del beneficiario</td></tr><tr><td>Revocación</td><td>actos desfavorables, mientras no prescriba</td></tr><tr><td>Rectificación de errores</td><td>materiales, de hecho o aritméticos (CCC, nº de afiliación…), <b>en cualquier momento</b></td></tr></table>
+<p>Revisa el <b>mismo órgano</b> que dictó el acto.</p>`},
+{id:'e5h',ico:'🗓️',t:'Periodo voluntario',pg:[31,35],c:'#1cb0f6',h:`
+<div class="ap-lead">El periodo voluntario va desde que empieza el <b>plazo reglamentario de ingreso</b> hasta la <b>providencia de apremio</b>.</div>
+<div class="ap-k"><div><b>Mes siguiente</b><span>RÉGIMEN GENERAL: hasta su último día</span></div><div><b>Mismo mes</b><span>RETA: dentro del mes al que corresponden</span></div><div><b>Mes siguiente</b><span>REGLA SUBSIDIARIA: último día hábil del mes siguiente a la notificación</span></div></div>
+<div class="ap-ex">Cuotas de abril del Régimen General → hasta el <b>31 de mayo</b>. Cuota de autónomo de abril → en <b>abril</b>.</div>
+<h5>Plazos especiales («carne de pregunta, de hecho ha salido»)</h5>
+<table><tr><th>Caso</th><th>Plazo</th></tr><tr><td>Espectáculos taurinos</td><td><b>antes</b> del espectáculo</td></tr><tr><td>Regularización de artistas y toreros</td><td>mes siguiente a su notificación</td></tr><tr><td>Seguro escolar</td><td>el alumno al pagar la <b>matrícula</b></td></tr><tr><td>Atrasos (convenio, sentencia, salarios de tramitación)</td><td>último día del mes siguiente</td></tr><tr><td>Convenio especial</td><td>su norma; si no, la de su régimen</td></tr><tr><td>Excepcional (clero, trimestre vencido…)</td><td>lo autoriza el <b>DG de la TGSS</b></td></tr></table>
+<h5>Cómo se paga</h5>
+<ul><li>Colaboradores: bancos, cajas y cooperativas autorizados por el <b>Secretario de Estado de SS</b>: resuelve en <span class="n">6 meses</span>, silencio negativo.</li><li><b>Domiciliación obligatoria</b>: RETA, autónomos del Mar, Empleados de Hogar, agrarios por cuenta ajena en inactividad y convenio especial (RD 322/2024, desde el 1-7-2024).</li><li>Si no domicilia: <b>documento electrónico de pago</b> (el único válido).</li></ul>
+<div class="ap-prof">RG: cuotas de abril → 31 de mayo. RETA: mismo mes. Los plazos especiales son «carne de pregunta».</div>`},
+{id:'e5i',ico:'⏰',t:'Recargos e intereses',pg:[36,40],c:'#ff4b4b',h:`
+<div class="ap-lead">Si no pagas en plazo: <b>recargo</b> (fijo) + <b>interés de demora</b> (crece con el tiempo). Paco: «el cuadro de recargos es <b>lo más importante</b> de estos temas».</div>
+<table><tr><th>Deudor</th><th>Paga…</th><th>Recargo</th></tr>
+<tr><td rowspan="2">😇 <b>BUENO</b>: presentó la liquidación en plazo (calculó, no pagó)</td><td>dentro del 1.er mes natural tras el vencimiento</td><td><span class="n">10 %</span></td></tr><tr><td>a partir del 2.º mes</td><td><span class="n">20 %</span></td></tr>
+<tr><td rowspan="2">😈 <b>MALO</b>: no presentó la liquidación</td><td>antes de acabar el plazo de la reclamación o acta</td><td><span class="n">20 %</span></td></tr><tr><td>después de ese plazo</td><td><span class="n">35 %</span></td></tr>
+<tr><td colspan="2">Recursos distintos de cuotas</td><td><span class="n">20 %</span></td></tr></table>
+<div class="ap-mn">El bueno «<b>10 → 20</b>», el malo «<b>20 → 35</b>». El malo empieza donde acaba el bueno.</div>
+<h5>📈 Interés de demora</h5>
+<div class="ap-k"><div><b>legal + 25 %</b><span>tipo, salvo que la LPGE diga otro</span></div><div><b>15 días</b><span>naturales desde la providencia de apremio: desde ahí devenga interés el recargo</span></div></div>
+<p>Sobre el principal corre desde el día siguiente al vencimiento. No hay interés sobre interés y recurrir no lo suspende.</p>
+<div class="ap-trap">Sin recargo sobre recargos e intereses · sin recargo si el retraso es <b>error de la Administración</b> · lo pagado sin recargo es a cuenta · si solo ingresó la aportación del trabajador, recargo sobre lo impagado.</div>
+<h5>Otros efectos de no pagar</h5>
+<ul><li>El deudor malo pierde la <b>compensación del pago delegado</b> (IT…).</li><li>Pierde automáticamente las <b>bonificaciones</b> de los periodos no ingresados.</li><li><b>Infracciones</b> de la LISOS (RDLeg 5/2000): no ingresar, pactar que pague el trabajador, retener su cuota…</li></ul>`},
+{id:'e5j',ico:'📦',t:'Recaudación de otros recursos',pg:[41,46],c:'#ff9600',h:`
+<div class="ap-lead">Además de cuotas, la TGSS cobra otros recursos. Casi todos se pagan <b>hasta el último día hábil del mes siguiente</b> a la notificación, con «plazos escondidos».</div>
+<table><tr><th>Recurso</th><th>Cómo y plazo</th></tr>
+<tr><td>Aportaciones de Mutuas a servicios comunes · reaseguro</td><td>la TGSS las <b>descuenta</b> de las cuotas de sus empresas o compensa</td></tr>
+<tr><td>Sanciones</td><td>ejecutivas cuando son firmes en vía administrativa; la TGSS no revisa la sanción</td></tr>
+<tr><td>Recargo de prestaciones · capital coste · premios · contraprestaciones</td><td>último día hábil del mes siguiente</td></tr>
+<tr><td>Ayudas equivalentes a jubilación anticipada</td><td><span class="n">30 días naturales</span> o por anualidades (máx. <span class="n">5</span>) con garantías</td></tr>
+<tr><td>Reintegro de prestaciones indebidas</td><td>último día hábil del mes siguiente; fraccionable</td></tr>
+<tr><td>Costas procesales</td><td>último día hábil del mes siguiente, una vez firme la tasación</td></tr></table>
+<h5>Fraccionar el reintegro de prestaciones (RD 322/2024)</h5>
+<div class="ap-k"><div><b>5 años</b><span>máximo</span></div><div><b>100 €</b><span>cuota mínima, domiciliada</span></div><div><b>3 plazos</b><span>impagados → incumplido</span></div></div>`},
+{id:'e5k',ico:'🧮',t:'Aplazamientos',pg:[47,52],c:'#00b386',h:`
+<div class="ap-lead">Aplazar = pagar fuera de plazo <b>en mensualidades con interés de demora</b> por dificultades económicas. Es un acto <b>rogado</b> (hay que pedirlo) y no automático.</div>
+<div class="ap-k"><div><b>5 años</b><span>duración máxima (más, por causa extraordinaria: lo resuelve el DG)</span></div><div><b>3 meses</b><span>para resolver · silencio negativo</span></div><div><b>10 días</b><span>para subsanar la solicitud</span></div><div><b>1 mes</b><span>para pagar las cuotas inaplazables</span></div></div>
+<h5>Efectos de concederlo</h5>
+<ul><li><b>Suspende</b> el procedimiento recaudatorio.</li><li>El deudor queda <b>al corriente</b>: subvenciones, bonificaciones, contratación pública, prestaciones.</li><li>Las cuotas aplazadas cuentan para prestaciones si se concedió <b>antes del hecho causante</b>.</li></ul>
+<div class="ap-trap"><b>Pedirlo no suspende</b>: si se deniega, se aplica el recargo. <b>Inaplazables</b>: cuotas de <b>AT y EP</b> y la <b>aportación del trabajador</b>.</div>
+<h5>¿Quién lo concede? (según la deuda)</h5>
+<table><tr><th>Deuda aplazable</th><th>Concede</th></tr><tr><td>Hasta 150.000 €</td><td>Jefe de URE (con apremio) · Director de la Administración (en voluntaria)</td></tr><tr><td>150.001 – 300.000 €</td><td>Subdirector provincial</td></tr><tr><td>300.001 – 1.000.000 €</td><td>Director provincial</td></tr><tr><td>1.000.000 – 2.500.000 €</td><td>Subdirector General de Proc. Ejecutivos y Especiales</td></tr><tr><td>Más de 2.500.000 €</td><td>Director General de la TGSS</td></tr></table>
+<div class="ap-mn">Escalera <b>150 · 300 · 1 M · 2,5 M</b>: URE/Administración → Subdirector prov. → Director prov. → Subdirector General → Director General.</div>
+<h5>🛡️ Garantía</h5>
+<p>Cubre principal, recargos, intereses y costas. Exentos: Administraciones públicas · deuda <b>≤ 150.000 €</b> · deuda <b>&lt; 250.000 €</b> pagando <b>1/3 en 10 días</b> y el resto en <b>2 años</b> · prestaciones indebidas de pensionistas · causa extraordinaria autorizada por el SE de SS (entonces interés <span class="n">+2 puntos</span>).</p>
+<div class="ap-prof">Garantía: el Reglamento dice <b>150.000 / 250.000 €</b>, pero una resolución de la TGSS los rebajó a <b>30.000 / 90.000 €</b>, que es lo que se aplica hoy. «Va a salir en un cuestionario»: lee si preguntan por el Reglamento o por lo vigente.</div>
+<p>🔁 Denegación: incumplimientos reiterados · ya autorizada la venta de bienes embargados · deuda que no supera el doble del SMI. <b>Cambio de cuenta</b>: pedido del 1 al 10 → ese mes; del 11 al final → mes siguiente.</p>`},
+{id:'e5l',ico:'💸',t:'Ingresos indebidos y capital coste',pg:[53,63],c:'#7c8cff',h:`
+<div class="ap-lead">Si pagaste de más o sin deber, la TGSS lo <b>devuelve con interés</b>. Y a quien es responsable de una pensión, le cobra su <b>capital coste</b>.</div>
+<h5>💸 Devolución de ingresos indebidos</h5>
+<p>Por errores, <b>duplicidad</b>, exceso sobre el tope máximo, periodos tras la baja o deudas prescritas. No si fue malicioso. Se devuelve lo ingresado + recargos, intereses y costas (si fue por apremio) + interés de demora.</p>
+<div class="ap-k"><div><b>4 años</b><span>prescribe el derecho a pedirla</span></div><div><b>4 años</b><span>caduca el derecho a cobrar la reconocida</span></div><div><b>6 meses</b><span>para resolver · silencio negativo</span></div><div><b>10 días</b><span>alegaciones si además es deudor (antes de compensar)</span></div></div>
+<table><tr><th>Cantidad</th><th>Resuelve</th></tr><tr><td>≤ 9.000 €</td><td>Director de la Administración</td></tr><tr><td>9.000 – 500.000 €</td><td>Subdirector provincial</td></tr><tr><td>500.000 – 1.000.000 €</td><td>Director provincial</td></tr><tr><td>&gt; 1.000.000 €</td><td>Director General</td></tr></table>
+<h5>🏦 Capital coste de pensiones</h5>
+<p>La TGSS lo cobra a <b>Mutuas y empresarios responsables</b>: valor actual del capital coste + intereses de capitalización + prestaciones a tanto alzado + <span class="n">5 %</span> de recargo por falta de aseguramiento.</p>
+<div class="ap-k"><div><b>25 años</b><span>renta cierta si muere por AT sin familiares con derecho</span></div><div><b>30 %</b><span>del salario: importe de esa renta</span></div><div><b>Mes siguiente</b><span>último día hábil tras la notificación: plazo de ingreso</span></div></div>
+<div class="ap-trap">Si una sentencia anula o reduce: se devuelve con recargo e intereses. Por <b>mejoría o extinción</b> de la pensión: <b>no</b> es ingreso indebido.</div>`}
+]};
+Object.assign(SEC_FIX,{e5_501:'e5a',e5_503:'e5b',e5_505:'e5c',e5_508:'e5d',e5_512:'e5e'});
+
+/* ===== APUNTES · GENERAL TEMA 5 · El Poder Legislativo (libro Adams + clases 7, 8 y 9 de Fran) ===== */
+APUNTES.g5={prof:'Fran',intro:'Título III de la CE (<b>arts. 66-96</b>) · LOREG (LO 5/1985) · Reglamentos del Congreso (1982) y del Senado (1994) · LO 3/1981 del Defensor del Pueblo. El Reglamento de las Cortes aún no se ha aprobado.',secs:[
+{id:'g5a',ico:'🏛️',t:'Las Cortes Generales',pg:[1,3],c:'#1cb0f6',h:`
+<div class="ap-lead">Las Cortes Generales (<b>art. 66 CE</b>) <b>representan al pueblo español</b> y están formadas por <b>Congreso + Senado</b> (sistema bicameral). Representan a través de las dos Cámaras juntas, no de cada una por separado.</div>
+<h5>Funciones generales (art. 66.2)</h5>
+<div class="ap-k"><div><b>R</b><span>Representar al pueblo</span></div><div><b>L</b><span>potestad Legislativa</span></div><div><b>P</b><span>aprobar los Presupuestos</span></div><div><b>C</b><span>Controlar al Gobierno</span></div></div>
+<div class="ap-mn">«<b>R-L-P-C</b>»: Representan, Legislan, Presupuestan y Controlan. Y «Presupuestos» con P mayúscula = Presupuestos Generales del Estado; con minúscula = el presupuesto propio de cada Cámara.</div>
+<h5>Características</h5>
+<table><tr><th>Órgano…</th><th>Qué significa</th></tr>
+<tr><td>Representativo</td><td>sustituyen al pueblo, del que emanan los poderes</td></tr>
+<tr><td>De poder político</td><td>sus actos escapan a los tribunales ordinarios: solo los revisa el <b>TC</b></td></tr>
+<tr><td>Deliberante</td><td>integra la pluralidad política</td></tr>
+<tr><td>Bicameral</td><td>actúan por separado, salvo <b>sesión conjunta</b></td></tr>
+<tr><td>Legislativo</td><td>solo sustituido por urgencia (decreto-ley) o delegación (decreto legislativo)</td></tr>
+<tr><td>De control</td><td>controla al Gobierno: lo que distingue a un Parlamento democrático</td></tr>
+<tr><td>Permanente</td><td>en vacaciones o disolución siguen las <b>Diputaciones Permanentes</b></td></tr>
+<tr><td>Público (art. 80)</td><td>plenos públicos salvo acuerdo por <b>mayoría absoluta</b> o Reglamento</td></tr>
+<tr><td>Inviolable (art. 66.3)</td><td>nadie puede coaccionarlas</td></tr></table>
+<h5>🤝 Sesión conjunta</h5>
+<p>La preside y convoca el <b>Presidente del Congreso</b>. Solo para competencias no legislativas sobre la <b>Corona</b> (Título II): proveer la sucesión (57.3), reconocer la inhabilitación del Rey (59.2), nombrar Regente de <b>1, 3 o 5</b> personas (59.3), nombrar tutor del Rey menor (60.1), recibir el juramento del Rey (61.1)… La autorización para <b>declarar la guerra y hacer la paz</b> es del <b>art. 63.3</b>.</p>
+<div class="ap-prof">Inviolabilidad de las Cortes: «al Congreso no se va a chillar». Quien quiera que algo se trate allí usa el <b>derecho de petición (art. 29)</b>. No se puede entrar sin invitación.</div>`},
+{id:'g5b',ico:'🗳️',t:'Composición: Congreso y Senado',pg:[4,5],c:'#58cc02',h:`
+<div class="ap-lead">El <b>Congreso</b> sigue un criterio <b>proporcional</b> y representa a la <b>población</b>. El <b>Senado</b> es <b>mayoritario</b> y es la <b>Cámara de representación territorial</b>.</div>
+<table><tr><th></th><th>CONGRESO (art. 68)</th><th>SENADO (art. 69)</th></tr>
+<tr><td>Miembros</td><td><b>300-400</b> (CE) · la LOREG fija <span class="n">350</span></td><td>no fijo; depende de la población (libro: 208 + 58 = 266)</td></tr>
+<tr><td>Circunscripción</td><td>provincia: <b>mín. 2</b> + el resto por población · Ceuta 1 · Melilla 1</td><td>provincia peninsular <b>4</b> · Gran Canaria, Mallorca y Tenerife <b>3</b> · islas menores 1 · Ceuta y Melilla <b>2</b></td></tr>
+<tr><td>Sistema</td><td>proporcional · D'Hondt · barrera del <b>3 %</b> en cada circunscripción · listas cerradas y bloqueadas</td><td>mayoritario (directos) + <b>autonómicos</b>: cada CA designa <b>1 + 1 por millón</b> de habitantes (69.5)</td></tr></table>
+<div class="ap-k"><div><b>4 años</b><span>mandato (o hasta la disolución)</span></div><div><b>30-60 días</b><span>elecciones desde el fin del mandato</span></div><div><b>25 días</b><span>siguientes a las elecciones: se convocan las Cámaras</span></div><div><b>1 + 1/M</b><span>senadores por cada CA</span></div></div>
+<div class="ap-trap">«Según la Constitución, ¿cuántos diputados?» → entre <b>300 y 400</b>. El «350» lo dice la <b>LOREG</b>, no la CE. Y la barrera del 3 % es <b>en cada circunscripción</b>, no nacional.</div>
+<h5>Ley D'Hondt en 3 pasos</h5>
+<div class="ap-fl"><div>Votos de cada partido ÷ 1, 2, 3… hasta el nº de escaños</div><i>ordenar</i><div>Se ordenan todos los cocientes de mayor a menor</div><i>repartir</i><div>Los N más altos se llevan los N escaños</div></div>
+<div class="ap-ex">Provincia con 3 escaños: A 600, B 250, C 100. Cocientes: 600, 300, 250, 200, 125… → A se lleva 2 y B 1; C se queda fuera. Por eso «un voto en Madrid es más barato que en Soria».</div>
+<div class="ap-prof">Voto en <b>blanco</b>: cuenta como válido (sube el listón del 3 %) pero no va a ningún partido. Voto nulo o abstención: no cuentan. Desde 2026 (reforma del art. 69.3) Ibiza y Formentera eligen senador por separado: 209 + 58 = 267.</div>`},
+{id:'g5c',ico:'🛡️',t:'Estatuto de los parlamentarios',pg:[6,7],c:'#ff9600',h:`
+<div class="ap-lead">Los parlamentarios tienen tres garantías para ejercer libremente: <b>inviolabilidad</b>, <b>inmunidad</b> y <b>prohibición del mandato imperativo</b>. Protegen la <b>función</b>, no a la persona.</div>
+<div class="ap-2"><div class="ap-c" style="--sc:#58cc02"><h6>Inviolabilidad · 71.1</h6>No responden por las <b>opiniones y votos</b> emitidos en el ejercicio de su función. Ni siquiera después del mandato.</div>
+<div class="ap-c" style="--sc:#1cb0f6"><h6>Inmunidad · 71.2</h6>Solo pueden ser <b>detenidos en flagrante delito</b>. Para inculparlos o procesarlos hace falta permiso de su Cámara: el <b>suplicatorio</b>.</div>
+<div class="ap-c" style="--sc:#ce82ff"><h6>Fuero · 71.3</h6>Les juzga la <b>Sala de lo Penal del Tribunal Supremo</b>.</div>
+<div class="ap-c" style="--sc:#ff9600"><h6>Sin mandato imperativo · 67.2</h6>El acta es del parlamentario: el partido no se la puede quitar. El tránsfuga va al Grupo Mixto.</div></div>
+<div class="ap-mn"><b>71.1 = 1.º lo que dices</b> (inviolabilidad) · <b>71.2 = 2.º lo que haces</b> (inmunidad: detención y proceso) · <b>71.3 = 3.º quién te juzga</b> (TS).</div>
+<h5>Incompatibilidades</h5>
+<ul><li><b>Art. 67</b>: no se puede ser de las dos Cámaras a la vez, ni diputado y miembro de una Asamblea autonómica (un senador sí puede).</li><li><b>Art. 70</b>: magistrados del TC, Defensor del Pueblo, Juntas Electorales, altos cargos (salvo miembros del Gobierno), jueces y fiscales en activo, militares y FCS en activo.</li></ul>
+<p>La validez de actas y credenciales tiene <b>control judicial</b> (70.2). Cobran una asignación que fijan las propias Cámaras (71.4).</p>
+<div class="ap-prof">Las prerrogativas solo cubren «con el traje de superparlamentario puesto»: en reunión válidamente convocada (art. 67.3). Lo que dicen en un plató no está cubierto. La palabra «inmunidad» se usa solo para los parlamentarios. Ser aforado tiene un coste: no hay segunda instancia.</div>`},
+{id:'g5d',ico:'⚙️',t:'Funciones de las Cámaras',pg:[8,10],c:'#ff4b4b',h:`
+<div class="ap-lead">Las Cámaras <b>legislan</b>, <b>controlan al Gobierno</b>, aprueban los <b>Presupuestos</b> y tienen funciones sobre la <b>Corona</b>, los <b>tratados</b> y su propia organización.</div>
+<div class="ap-2"><div class="ap-c"><h6>📜 Normativa</h6>Leyes orgánicas (mayoría <b>absoluta</b> en votación final) y ordinarias. El Pleno puede delegar en Comisiones (75.2).</div>
+<div class="ap-c"><h6>🔍 Control</h6>Interpelaciones y preguntas (111), comparecencias, proposiciones no de ley y mociones (<b>no vinculantes</b>). Pueden pedir información al Gobierno (109).</div>
+<div class="ap-c"><h6>💰 Presupuestaria</h6>Examen, enmienda y aprobación de los PGE (134). Relación con el Tribunal de Cuentas.</div>
+<div class="ap-c"><h6>🏠 Orden interno (72)</h6>Reglamentos propios por <b>mayoría absoluta</b>, sus presupuestos, el Estatuto del Personal y elegir Presidente y Mesa.</div></div>
+<h5>Cuestión de confianza vs moción de censura</h5>
+<table><tr><th></th><th>Cuestión de confianza (112)</th><th>Moción de censura (113)</th></tr>
+<tr><td>Quién</td><td>la plantea el <b>Presidente</b>, previa deliberación del Consejo de Ministros</td><td>la presentan <span class="n">1/10</span> de los diputados (<b>35</b>)</td></tr>
+<tr><td>Mayoría</td><td><b>simple</b></td><td><b>absoluta</b> (176)</td></tr>
+<tr><td>Plazos</td><td>—</td><td>no se vota hasta pasados <span class="n">5 días</span>; alternativas en los <b>2 primeros</b></td></tr>
+<tr><td>Si sale mal</td><td>el Gobierno dimite → nueva investidura</td><td>sus firmantes no pueden presentar otra en el mismo periodo de sesiones</td></tr>
+<tr><td>Rasgo</td><td>—</td><td><b>constructiva</b>: incluye un candidato</td></tr></table>
+<div class="ap-mn">«La confianza <b>la planteas tú</b>; la censura <b>te la plantean</b>». Confianza = simple; censura = absoluta.</div>
+<div class="ap-prof">6 mociones de censura en democracia: Suárez 1980, González 1987, Rajoy 2017 y 2018, Sánchez 2020 y 2023. Solo prosperó la de junio de <b>2018</b> contra Rajoy (180 votos).</div>
+<h5>Solo el Congreso · primero el Senado</h5>
+<p><b>Solo el Congreso</b>: investidura, confianza, censura, convalidación de decretos-leyes, prórroga de la alarma y autorización de excepción. <b>Empiezan por el Senado</b> (74.2): acuerdos de cooperación entre CCAA (145) y Fondo de Compensación Interterritorial (158).</p>`},
+{id:'g5e',ico:'🏢',t:'Órganos de las Cámaras',pg:[11,18],c:'#7c8cff',h:`
+<div class="ap-lead">Cada Cámara se organiza con órganos de gobierno (<b>Presidente, Mesa, Junta de Portavoces</b>), de trabajo (<b>Pleno, Comisiones</b>) y uno para cuando no están reunidas (<b>Diputación Permanente</b>).</div>
+<table><tr><th>Órgano</th><th>Claves</th></tr>
+<tr><td>Presidente</td><td>mayoría absoluta en la 1.ª votación; si no, en la 2.ª gana el más votado de los 2 primeros. El del Congreso preside las Cortes (3.ª autoridad del Estado)</td></tr>
+<tr><td>Mesa</td><td>«el Gobierno del Parlamento». Congreso: <b>1 + 4 + 4 = 9</b>. Senado: <b>1 + 2 + 4 = 7</b></td></tr>
+<tr><td>Junta de Portavoces</td><td>portavoces de los Grupos con el Presidente; <b>voto ponderado</b></td></tr>
+<tr><td>Pleno</td><td>todos los miembros</td></tr>
+<tr><td>Comisiones</td><td>proporcionales a los Grupos</td></tr>
+<tr><td>Diputación Permanente (78)</td><td>mínimo <span class="n">21</span> miembros, la preside el Presidente de la Cámara</td></tr></table>
+<div class="ap-mn">Mesa: el Congreso es «el doble de 4»: <b>1-4-4</b>. El Senado, más pequeño: <b>1-2-4</b>.</div>
+<h5>Grupos Parlamentarios</h5>
+<div class="ap-k"><div><b>15</b><span>diputados para formar Grupo</span></div><div><b>5 + 15 %</b><span>o 5 escaños y 15 % de votos en sus circunscripciones (o 5 % nacional)</span></div><div><b>10</b><span>senadores para formar Grupo</span></div><div><b>5 días</b><span>tras la sesión constitutiva para constituirse</span></div></div>
+<h5>Comisiones</h5>
+<ul><li><b>Legislativas permanentes</b>: suelen seguir a los ministerios; el Pleno puede delegarles leyes.</li><li><b>No legislativas</b>: Reglamento, Estatuto de los Diputados, Peticiones, Pacto de Toledo…</li><li><b>De investigación (76)</b>: conclusiones no vinculantes para los tribunales; pueden ir al Ministerio Fiscal.</li><li><b>Mixtas</b>: mismo nº de diputados y senadores.</li></ul>
+<div class="ap-prof">Comparecer ante una Comisión de investigación es <b>obligatorio</b> (multa si no), pero hablar no. Sesión constitutiva: <b>Mesa de edad</b> (preside el de más edad; los 2 más jóvenes, secretarios). La Diputación Permanente del Congreso tuvo 69 miembros en la XV legislatura (impar: sin empates).</div>`},
+{id:'g5f',ico:'🕰️',t:'Funcionamiento y mayorías',pg:[19,20],c:'#00b386',h:`
+<div class="ap-lead">Las Cámaras se reúnen en <b>dos periodos ordinarios</b> al año y, fuera de ellos, en sesiones <b>extraordinarias</b>. Para adoptar acuerdos hace falta <b>quórum</b> y la mayoría que pida cada caso.</div>
+<div class="ap-k"><div><b>sep-dic</b><span>1.er periodo ordinario</span></div><div><b>feb-jun</b><span>2.º periodo ordinario</span></div></div>
+<p><b>Extraordinarias</b> (con orden del día): a petición del <b>Gobierno</b>, la <b>Diputación Permanente</b> o la <b>mayoría absoluta</b> de una Cámara. Solo con la legislatura viva.</p>
+<p><b>Quórum</b> (79.1): presentes la mayoría de sus miembros. Acuerdos (79.2): mayoría de los presentes. Voto <b>personal e indelegable</b>. Convoca el Presidente; la sesión constitutiva, el <b>Rey</b>.</p>
+<h5>Mayorías del Congreso (350)</h5>
+<table><tr><th>Mayoría</th><th>Número</th><th>Para qué</th></tr>
+<tr><td>Simple</td><td>más síes que noes</td><td>regla general, cuestión de confianza</td></tr>
+<tr><td>Absoluta</td><td><span class="n">176</span></td><td>leyes orgánicas, moción de censura, Reglamentos, veto del Senado</td></tr>
+<tr><td>3/5</td><td><span class="n">210</span></td><td>Defensor del Pueblo, magistrados del TC, vocales del CGPJ, reforma ordinaria de la CE</td></tr>
+<tr><td>2/3</td><td><span class="n">234</span></td><td>reforma agravada de la CE (168)</td></tr>
+<tr><td>1/10</td><td><span class="n">35</span></td><td>firmar una moción de censura</td></tr>
+<tr><td>50 diputados</td><td>50</td><td>recurso de inconstitucionalidad</td></tr></table>
+<div class="ap-mn">Absoluta = <b>mitad + 1 de los miembros de derecho</b>, no de los presentes. 350/2 + 1 = 176.</div>
+<div class="ap-trap">Pleno <b>público</b>; Comisiones <b>no públicas</b>, que no es lo mismo que secretas (asisten los medios acreditados).</div>`},
+{id:'g5g',ico:'📜',t:'Cómo se hace una ley: iniciativa y tramitación',pg:[21,23],c:'#ff4b4b',h:`
+<div class="ap-lead">Una ley pasa por 3 fases: <b>iniciativa</b> → <b>tramitación parlamentaria</b> (Congreso y Senado) → <b>fase integradora de eficacia</b> (sanción, promulgación y publicación).</div>
+<h5>Fase 1 · Iniciativa (art. 87)</h5>
+<table><tr><th>Quién</th><th>Cómo</th><th>Se llama</th></tr>
+<tr><td>Gobierno</td><td>aprobado en Consejo de Ministros, con exposición de motivos; tiene preferencia (89.1)</td><td><b>Proyecto</b> de ley</td></tr>
+<tr><td>Congreso</td><td>1 diputado con la firma de otros 14 (<b>15</b>) o 1 Grupo</td><td rowspan="4"><b>Proposición</b> de ley</td></tr>
+<tr><td>Senado</td><td><b>25</b> senadores o 1 Grupo</td></tr>
+<tr><td>Asambleas CCAA</td><td>piden un proyecto al Gobierno o remiten una proposición al Congreso con hasta <b>3</b> defensores</td></tr>
+<tr><td>Pueblo (ILP)</td><td><span class="n">500.000</span> firmas en <b>9 meses</b> (+3 de prórroga)</td></tr></table>
+<div class="ap-trap">La <b>ILP</b> no cabe en: materias de ley orgánica · tributarias · internacionales · prerrogativa de gracia · planificación económica (131) · Presupuestos · reforma de la CE.</div>
+<h5>Fase 2 · Tramitación</h5>
+<div class="ap-fl"><div>Mesa del Congreso: publica en el Boletín de las Cortes y abre plazo de enmiendas</div><i>15 días</i><div>Enmiendas a la <b>totalidad</b> (debate en Pleno; si prospera, el proyecto vuelve al Gobierno) y <b>parciales</b></div><i>15 días</i><div>Ponencia → informe → debate en Comisión → <b>dictamen</b></div><i>48 h</i><div>Pleno del Congreso: mayoría simple (absoluta si es orgánica)</div><i>2 meses · 20 días naturales si es urgente</i><div><b>Senado</b>: aprueba, enmienda (mayoría simple) o <b>veta</b> (mayoría <b>absoluta</b>)</div><i>vuelve</i><div><b>Congreso</b>: acepta o rechaza enmiendas por mayoría simple; levanta el veto por absoluta <b>ya</b> o por simple <b>pasados 2 meses</b></div></div>
+<div class="ap-mn">Veto del Senado = «<b>absoluta para poner, absoluta para quitar ya, o simple si esperas 2 meses</b>».</div>
+<div class="ap-c">Los <b>proyectos</b> del Gobierno no se «toman en consideración» (tramitarlos es obligatorio). Las <b>proposiciones</b> sí: el Pleno vota la <b>toma en consideración</b>. Las del Senado ya las tomó en consideración su Pleno.</div>
+<div class="ap-prof">En el Senado, las enmiendas fruto de pactos entre grupos se llaman <b>transaccionales</b>. Por cada proyecto llegan muchas proposiciones, pero se aprueban muchas más leyes que vienen de proyectos.</div>`},
+{id:'g5h',ico:'🖋️',t:'Sanción, normas con fuerza de ley y leyes especiales',pg:[24,27],c:'#ce82ff',h:`
+<div class="ap-lead">Aprobada por las Cortes, la ley la <b>sanciona y promulga el Rey en 15 días</b> y entra en vigor a los <b>20 días</b> de su publicación en el BOE. El Gobierno también puede dictar normas con rango de ley: <b>decretos legislativos</b> y <b>decretos-leyes</b>.</div>
+<h5>Fase 3 · Integradora de eficacia (art. 91)</h5>
+<div class="ap-fl"><div><b>Sanción</b> del Rey (acto debido)</div><i>15 días</i><div><b>Promulgación</b> (proclama su fuerza de obligar, con refrendo)</div><i>orden de</i><div><b>Publicación</b> en el BOE</div><i>20 días (vacatio legis)</i><div><b>Entrada en vigor</b>, salvo que la ley diga otra cosa</div></div>
+<h5>Decreto legislativo vs decreto-ley</h5>
+<table><tr><th></th><th>Decreto legislativo (82-85)</th><th>Decreto-ley (86)</th></tr>
+<tr><td>Origen</td><td><b>delegación</b> previa de las Cortes</td><td><b>extraordinaria y urgente necesidad</b></td></tr>
+<tr><td>Cortes</td><td>intervienen <b>antes</b></td><td>intervienen <b>después</b>: el Congreso lo convalida o deroga en <span class="n">30 días</span></td></tr>
+<tr><td>Forma</td><td>ley de bases → <b>texto articulado</b> · ley ordinaria → <b>texto refundido</b></td><td>provisional</td></tr>
+<tr><td>Límites</td><td>no materias de ley orgánica; materia concreta y plazo; sin subdelegación</td><td>no afecta a instituciones básicas, derechos del Título I, régimen de las CCAA ni Derecho electoral</td></tr></table>
+<div class="ap-mn">Decreto <b>L</b>egislativo = <b>L</b>e dan permiso antes (deLegación). Decreto-<b>ley</b> = urgencia, y luego el Congreso dice sí o no en <b>30 días</b>.</div>
+<div class="ap-ex">El TRLGSS es un texto refundido: <b>Real Decreto Legislativo 8/2015</b>.</div>
+<h5>Leyes especiales (art. 150)</h5>
+<table><tr><th>Ley</th><th>Para qué</th><th>Tipo</th></tr><tr><td>Marco (150.1)</td><td>CCAA legislan sobre materias estatales según principios del Estado</td><td>ordinaria</td></tr><tr><td>Transferencia o delegación (150.2)</td><td>el Estado transfiere competencias</td><td><b>orgánica</b></td></tr><tr><td>Armonización (150.3)</td><td>armonizar normas de las CCAA (lo aprecian las Cortes por mayoría absoluta)</td><td>ordinaria</td></tr></table>
+<div class="ap-prof">Los reales decretos «con apellido» (legislativo, ley) tienen rango de ley; los reales decretos «a secas» aprueban reglamentos. Una ley no puede quitar derechos ya adquiridos con efecto hacia atrás: <b>irretroactividad</b>.</div>`},
+{id:'g5i',ico:'🧑‍⚖️',t:'El Defensor del Pueblo',pg:[28,37],c:'#1cb0f6',h:`
+<div class="ap-lead">El Defensor del Pueblo (<b>art. 54 CE</b>, <b>LO 3/1981</b>) es el <b>alto comisionado de las Cortes</b> para defender los derechos del Título I, supervisando a la Administración. Inspirado en el <b>Ombudsman</b> nórdico.</div>
+<div class="ap-k"><div><b>3/5 + 3/5</b><span>Congreso y, en 20 días, ratificación del Senado</span></div><div><b>5 años</b><span>mandato</span></div><div><b>2</b><span>Adjuntos (1.º y 2.º)</span></div><div><b>1 año</b><span>para presentar la queja desde que se conocen los hechos</span></div></div>
+<h5>Elección</h5>
+<div class="ap-fl"><div>Propuesta de la <b>Comisión Mixta</b> Congreso-Senado</div><i>Pleno en no menos de 10 días</i><div>Congreso: <b>3/5</b></div><i>20 días</i><div>Senado: <b>3/5</b> (si falla: nuevas propuestas en 1 mes; con 3/5 del Congreso basta la absoluta del Senado)</div><i>nombran</i><div>Presidentes del Congreso y del Senado · toma posesión ante las Mesas</div></div>
+<div class="ap-2"><div class="ap-c"><h6>Prerrogativas</h6>Sin mandato imperativo · inviolabilidad · solo detenido en flagrante delito · le juzga la Sala de lo Penal del TS.</div><div class="ap-c"><h6>Cese</h6>Renuncia, fin del mandato, muerte o incapacidad · negligencia o condena por delito doloso → <b>3/5</b> de cada Cámara.</div></div>
+<p><b>Incompatibilidades</b>: cualquier cargo político, Administración, partidos, sindicatos, carrera judicial o fiscal y actividad profesional. Debe cesar en <b>10 días</b> o se entiende que no acepta.</p>
+<h5>Procedimiento</h5>
+<div class="ap-fl"><div>Queja: cualquier persona física o jurídica con interés legítimo · diputados y senadores · de oficio. <b>Gratuita</b>, sin abogado. Anónimas: rechazadas</div><i>15 días</i><div>Informe del organismo afectado</div><i>respuesta en 1 mes</i><div>Advertencias, recomendaciones, recordatorios y sugerencias</div></div>
+<p>Puede interponer <b>recurso de inconstitucionalidad y de amparo</b>. Da cuenta a las Cortes en un <b>informe anual</b>. No interrumpe su actividad con las Cortes disueltas ni en estados de excepción o sitio.</p>
+<div class="ap-c">Equivalentes autonómicos: Síndic de Greuges, Valedor do Pobo, Ararteko, Justicia de Aragón, Diputado del Común… (coordinación: <b>Ley 36/1985</b>).</div>`}
+]};
+Object.assign(SEC_FIX,{g5_8:'g5a',g5_9:'g5a',g5_10:'g5a',g5_11:'g5b',g5_12:'g5b',g5_42:'g5d',g5_43:'g5d',g5_45:'g5d',g5_59:'g5e',g5_119:'g5f',g5_529:'g5f',g5_85:'g5g',g5_86:'g5g',g5_87:'g5g',g5_501:'g5g',g5_502:'g5g',g5_503:'g5g',g5_504:'g5g',g5_505:'g5g',g5_508:'g5g',g5_509:'g5g',g5_510:'g5g',g5_511:'g5g',g5_514:'g5c',g5_522:'g5d',g5_524:'g5e',g5_526:'g5e',g5_527:'g5e',g5_530:'g5f',g5_531:'g5f',g5_533:'g5h',g5_534:'g5h',g5_543:'g5g',g5_544:'g5g',g5_554:'g5h'});
+
+/* ===== ESPECÍFICO T5 · preguntas nuevas (libro + clases 10 y 11 de Paco) ===== */
+BANK.push(
+['e5',601,'Reglamento General de Recaudación de la Seguridad Social:',['RD 1415/2004, de 11 de junio','RD 84/1996, de 26 de enero','RD 2064/1995, de 22 de diciembre','RD 928/1998, de 14 de mayo'],0,'RGRSS = RD 1415/2004, de 11 de junio. El RD 928/1998 es el de infracciones y actas de liquidación.','5-1',1,'RD 1415/2004',1,1,'e5a'],
+['e5',602,'¿Quién tiene la competencia exclusiva de la gestión recaudatoria de la SS?',['El INSS','La TGSS','El Ministerio de Hacienda','Las Mutuas'],1,'La TGSS, como caja única, en periodo voluntario y en vía ejecutiva (art. 21 TRLGSS).','5-4',1,'TGSS',0,1,'e5a'],
+['e5',603,'La dirección, vigilancia y tutela de la recaudación corresponde a…',['La TGSS','El Ministerio de Inclusión, Seguridad Social y Migraciones','El Consejo de Ministros','La Intervención General'],1,'El Ministerio de SS dirige, vigila y tutela; la TGSS gestiona.','5-4',0,'Ministerio',0,0,'e5a'],
+['e5',604,'Concierto de recaudación con una Administración pública: autoriza previamente…',['El Consejo de Ministros','El Ministro de SS','El DG de la TGSS','El Secretario de Estado de SS'],1,'Administración pública o asociación profesional → Ministro. Entidad particular → Consejo de Ministros.','5-6',1,'Ministro',0,1,'e5a'],
+['e5',605,'Concierto de recaudación con una asociación profesional: autoriza previamente…',['El Consejo de Ministros','El Director General de la TGSS','El Ministro de SS','Las Cortes'],2,'Asociación profesional → Ministro de SS (igual que con una Administración pública).','5-6',1,'Ministro',0,1,'e5a'],
+['e5',606,'¿Dónde tiene su sede la URE de ámbito estatal?',['Barcelona','Madrid','Sevilla','Valencia'],1,'URE estatal con sede en Madrid y competencia en todo el territorio, para las empresas que determine el DG de la TGSS.','5-8',0,'Madrid',0,0,'e5a'],
+['e5',607,'El personal de las URE en sus actuaciones tiene la consideración de…',['Funcionarios en prácticas','Agentes de la autoridad','Policía judicial','Inspectores de Trabajo'],1,'Agentes de la autoridad. Y la URE puede ejecutar aunque los bienes estén fuera de su demarcación.','5-7',0,'Agentes',0,0,'e5a'],
+['e5',608,'¿Quién autoriza medios de pago distintos de los previstos y el uso de varios medios para una misma deuda?',['El Ministro','El Director General de la TGSS','El Director provincial','El Jefe de URE'],1,'El DG de la TGSS («el todopoderoso», en palabras de Paco).','5-5',1,'DG TGSS',0,1,'e5a'],
+['e5',609,'Junto con las cuotas de SS se recaudan conjuntamente las de…',['IRPF e IVA','Desempleo, FOGASA y Formación Profesional','Solo desempleo','Mutualidades de funcionarios'],1,'Recaudación conjunta: desempleo, FOGASA y FP.','5-3',0,'Conjunta',0,0,'e5a'],
+['e5',610,'¿Cuál de estos NO es un recurso objeto de la gestión recaudatoria de la SS?',['Capitales coste','Costas procesales','Premios de cobranza','El IRPF retenido al trabajador'],3,'El IRPF lo recauda la AEAT. El resto sí están en el art. 1 RGRSS.','5-3',0,'Objeto',0,0,'e5a'],
+['e5',612,'En recaudación, si un plazo fijado en meses termina en día inhábil…',['Se prorroga al siguiente hábil','Finaliza el día hábil anterior','Es válido igualmente','Se amplía 2 días'],1,'Regla propia de recaudación: termina el anterior día hábil.','5-9',1,'Día anterior',0,1,'e5b'],
+['e5',613,'Notificación electrónica puesta a disposición sin que se acceda: se entiende practicada a los…',['5 días','10 días','15 días','1 mes'],1,'10 días naturales sin acceder (o si se rechaza) → se tiene por efectuada.','5-9',1,'10 días',1,0,'e5b'],
+['e5',614,'Interesado desconocido o notificación fallida: se notifica…',['En el tablón del ayuntamiento','Mediante anuncio gratuito en el BOE','Por correo certificado','En la sede de la URE'],1,'Exclusivamente por anuncio gratuito en el BOE.','5-9',0,'BOE',0,0,'e5b'],
+['e5',615,'La compensación como forma de extinción se admite para…',['Las cuotas','Deudas distintas de cuotas','Solo sanciones','Cualquier deuda sin límite'],1,'Deudas por conceptos distintos de cuotas, con créditos reconocidos a favor del deudor.','5-9',0,'No cuotas',0,0,'e5b'],
+['e5',616,'La transacción sobre derechos de la SS solo puede hacerse mediante…',['Resolución del DG de la TGSS','Real Decreto acordado en Consejo de Ministros, con dictamen del Consejo de Estado','Orden ministerial','Acuerdo del Director provincial'],1,'RD en Consejo de Ministros + Consejo de Estado (salvo convenios concursales).','5-9',0,'RD + CE',0,0,'e5b'],
+['e5',618,'Caso típico de responsabilidad subsidiaria:',['Sucesión de empresa','Empresa usuaria de una ETT','Herederos','Cesión ilegal de trabajadores'],1,'Empresa usuaria de ETT → subsidiaria. Sucesión de empresa y cesión ilegal → solidaria.','5-12',0,'ETT',0,0,'e5c'],
+['e5',619,'Supuesto de responsabilidad SOLIDARIA:',['Empresa usuaria de ETT','Sucesión en la titularidad de la empresa','Administradores en todo caso','Socios minoritarios'],1,'Sucesión de empresa, contratas y subcontratas, cesión ilegal de trabajadores → solidaria.','5-10',0,'Sucesión',0,0,'e5c'],
+['e5',620,'Si el subsidiario señala bienes del deudor principal (en España y suficientes)…',['Se extingue su responsabilidad','Se suspende la ejecución contra él','Se anula la derivación','No tiene efecto'],1,'Solo suspende el procedimiento contra el subsidiario.','5-13',0,'Suspende',0,0,'e5c'],
+['e5',621,'Los herederos de un deudor responden entre sí de forma…',['Mancomunada','Solidaria, desde que aceptan la herencia','Subsidiaria','Proporcional a su cuota sin más'],1,'Solidaria desde la aceptación; si aceptan a beneficio de inventario, solo con lo heredado.','5-13',0,'Solidaria',0,0,'e5c'],
+['e5',622,'¿Qué NO se deriva a los responsables (salvo ley)?',['El principal','Los recargos','Las sanciones y el recargo de prestaciones por falta de medidas de seguridad','Las costas'],2,'Sanciones y recargo de prestaciones no se derivan salvo previsión legal.','5-10',1,'Sanciones',0,0,'e5c'],
+['e5',623,'Pago por un tercero no obligado:',['Le subroga en los derechos de la TGSS','No adquiere los derechos de la TGSS; solo tiene acción civil','Está prohibido','Libera al tercero de sus propias deudas'],1,'Cualquiera puede pagar, pero el tercero no adquiere los derechos de la TGSS.','5-15',0,'Tercero',0,0,'e5d'],
+['e5',624,'Pagar a un órgano no autorizado para el cobro…',['Libera al deudor','No libera al deudor','Libera si es una Administración','Libera la mitad'],1,'Solo libera el pago a la TGSS o a sus colaboradores autorizados.','5-15',0,'No libera',0,0,'e5d'],
+['e5',625,'Cheque como medio de pago: debe estar fechado…',['Hasta 5 días antes','El mismo día o en los 2 anteriores a su entrega','Cualquier fecha del mes','El día siguiente'],1,'El mismo día o los 2 anteriores. Paco: «de memoria».','5-17',1,'≤ 2 días',1,1,'e5d'],
+['e5',626,'Requisito del cheque para pagar a la TGSS:',['Al portador','Nominativo a favor de la TGSS y cruzado','Sin fecha','De una entidad extranjera'],1,'A favor de la TGSS, cruzado, contra entidad en territorio nacional, con nombre y NIF del librador.','5-17',0,'Cruzado',0,0,'e5d'],
+['e5',627,'La consignación como medio de pago procede cuando…',['El deudor lo prefiere','Se rechaza el pago indebidamente o por fuerza mayor','Hay aplazamiento','La deuda supera 30.000 €'],1,'Y la consignación retrotrae sus efectos.','5-16',0,'Consignación',0,0,'e5d'],
+['e5',630,'¿En qué caso se pasa directamente a la providencia de apremio sin reclamación de deuda?',['Falta de alta','Cuotas bien liquidadas en plazo y no pagadas','Diferencias de cotización','Derivación de responsabilidad'],1,'Cuotas liquidadas en plazo sin pagar y cuotas de liquidación simplificada → apremio directo.','5-21',1,'Apremio directo',0,1,'e5e'],
+['e5',631,'No se emite reclamación de deuda por derivación de responsabilidad si es inferior al…',['3 % del IPREM','10 % del IPREM','20 % del IPREM','50 % del SMI'],2,'3 % del IPREM mensual en general; 20 % en derivación de responsabilidad.','5-20',1,'20 % IPREM',1,0,'e5e'],
+['e5',632,'Reclamación por cuotas notificada el día 10 de marzo: se paga hasta el…',['5 de abril','20 de abril','31 de marzo','10 de abril'],0,'Notificada del 1 al 15 → día 5 del mes siguiente.','5-23',1,'5 de abril',1,1,'e5e'],
+['e5',633,'Reclamación por cuotas notificada el 22 de octubre: se paga hasta el…',['5 de noviembre','20 de noviembre','30 de noviembre','22 de noviembre'],1,'Notificada del 16 al último → día 20 del mes siguiente.','5-23',1,'20 nov.',1,1,'e5e'],
+['e5',634,'Reclamación de deuda por conceptos distintos de cuotas: plazo de ingreso',['Día 5 del mes siguiente','Día 20 del mes siguiente','Último día hábil del mes siguiente a la notificación','15 días'],2,'Las reglas 5/20 son solo para cuotas.','5-23',1,'Último hábil',1,1,'e5e'],
+['e5',635,'Si el día 5 o 20 del plazo de la reclamación es inhábil…',['Acaba el anterior hábil','Se traslada al siguiente hábil','Se pierde el plazo','Se amplía 15 días'],1,'Aquí el ingreso se traslada al siguiente día hábil.','5-23',0,'Siguiente hábil',0,0,'e5e'],
+['e5',636,'Reclamación de deuda: ¿quién la emite?',['La Inspección de Trabajo','La TGSS','El INSS','La Mutua'],1,'La reclamación la emite la TGSS; el acta de liquidación, la ITSS.','5-20',0,'TGSS',0,0,'e5e'],
+['e5',637,'Acta de liquidación: ¿quién la extiende?',['La TGSS','La Inspección de Trabajo y SS','El INSS','El juzgado'],1,'La ITSS la levanta; la TGSS la eleva a definitiva.','5-25',1,'ITSS',0,0,'e5f'],
+['e5',638,'Acta de liquidación notificada el 13 de octubre: el ingreso vence el…',['5 de noviembre','20 de noviembre','30 de noviembre','13 de noviembre'],2,'Hasta el último día del mes siguiente a la notificación (ejemplo de Paco).','5-27',1,'30 nov.',1,1,'e5f'],
+['e5',639,'¿Quién eleva a definitiva el acta de liquidación?',['El inspector actuante','La TGSS, a propuesta de la ITSS','El Ministro','El Director provincial del INSS'],1,'TGSS, con propuesta preceptiva y no vinculante del Jefe de la Unidad de SS de la ITSS.','5-26',0,'TGSS',0,0,'e5f'],
+['e5',640,'Contra el acta de liquidación definitiva cabe recurso de alzada en…',['15 días','1 mes','2 meses','3 meses'],1,'Alzada en 1 mes; desestimada, pagar en 15 días.','5-27',1,'1 mes',1,0,'e5f'],
+['e5',641,'Hechos que constan en el acta de liquidación:',['No tienen valor probatorio','Gozan de presunción de certeza','Necesitan ratificación judicial','Solo valen con testigos'],1,'Presunción de certeza de los hechos constatados por el inspector.','5-25',0,'Certeza',0,0,'e5f'],
+['e5',643,'¿Procede acta de liquidación por falta de afiliación o alta?',['No, solo reclamación','Sí','Solo con trabajadores extranjeros','Solo en el RETA'],1,'Falta de afiliación o alta, diferencias, derivación y bonificaciones indebidas de formación.','5-24',0,'Sí',0,0,'e5f'],
+['e5',646,'Las Administraciones públicas, frente a actos de recaudación de la TGSS…',['Interponen alzada','Formulan requerimiento previo','Van a la vía civil','No pueden reclamar'],1,'Requerimiento previo, no recurso.','5-29',0,'Requerimiento',0,0,'e5g'],
+['e5',647,'Rectificación de errores materiales, de hecho o aritméticos:',['En 4 años','En cualquier momento','En 1 mes','Solo en vía judicial'],1,'En cualquier momento, por el mismo órgano que dictó el acto.','5-30',0,'Cualquier momento',0,0,'e5g'],
+['e5',648,'Actos declarativos de derechos en recaudación: revisión',['De oficio libremente','No se revisan de oficio: hay que acudir al contencioso (salvo omisiones o inexactitudes del beneficiario)','Por la Inspección','Por el Consejo de Estado'],1,'No cabe revisión de oficio de actos declarativos, salvo omisiones o inexactitudes del beneficiario.','5-30',0,'Contencioso',0,0,'e5g'],
+['e5',649,'Cuotas del Régimen General de abril: último día para ingresarlas',['30 de abril','15 de mayo','31 de mayo','30 de junio'],2,'RG: mes siguiente al devengo, hasta su último día.','5-31',1,'31 de mayo',1,1,'e5h'],
+['e5',650,'Plazo reglamentario de ingreso de las cuotas del RETA:',['Mes siguiente','Dentro del mismo mes al que corresponden','Trimestral','Día 20 del mes siguiente'],1,'Autónomos: el mismo mes.','5-31',1,'Mismo mes',1,1,'e5h'],
+['e5',651,'Espectáculos taurinos: las cuotas se ingresan…',['El mes siguiente','Antes del espectáculo','En 15 días','Al final de la temporada'],1,'Antes de la celebración del espectáculo.','5-31',1,'Antes',1,1,'e5h'],
+['e5',652,'Seguro escolar: el alumno paga su cuota…',['En diciembre','Al abonar la matrícula','Al final del curso','Mensualmente'],1,'Al pagar la matrícula.','5-32',1,'Matrícula',0,1,'e5h'],
+['e5',653,'Regla subsidiaria cuando no hay plazo especial:',['Último día hábil del mes siguiente a la notificación','15 días','Día 20 del mes siguiente','30 días naturales'],0,'Último día hábil del mes siguiente a la notificación.','5-31',1,'Mes siguiente',1,0,'e5h'],
+['e5',654,'¿Quién puede autorizar plazos de ingreso distintos a los reglamentarios (p. ej., trimestre vencido)?',['El Ministro','El Director General de la TGSS','El Consejo de Ministros','El Director provincial'],1,'El DG de la TGSS, de forma excepcional.','5-32',1,'DG TGSS',0,1,'e5h'],
+['e5',655,'¿Quién autoriza a las entidades financieras como colaboradoras en la recaudación?',['El DG de la TGSS','El Secretario de Estado de la Seguridad Social','El Banco de España','El Ministro de Economía'],1,'El Secretario de Estado de SS; plazo de 6 meses con silencio negativo.','5-34',0,'SE de SS',0,0,'e5h'],
+['e5',656,'Colectivo con domiciliación OBLIGATORIA del pago de cuotas:',['Régimen General por cuenta ajena','Trabajadores del RETA','Funcionarios de MUFACE','Empresas de más de 50 trabajadores'],1,'RETA, autónomos del Mar, Empleados de Hogar, agrarios en inactividad y convenio especial (RD 322/2024, desde 1-7-2024).','5-34',1,'RETA',0,0,'e5h'],
+['e5',657,'Desde cuándo es obligatoria la domiciliación para esos colectivos (RD 322/2024):',['1-1-2024','1-7-2024','1-1-2025','1-7-2025'],1,'Desde el 1 de julio de 2024.','5-34',0,'1-7-2024',1,0,'e5h'],
+['e5',661,'¿Hace falta reclamación para el recargo del 10 %?',['Sí, siempre','No: basta con haber presentado la liquidación en plazo y pagar dentro del primer mes','Solo en el RETA','Solo si la deuda supera 3.000 €'],1,'El deudor bueno paga con recargo sin necesidad de reclamación.','5-37',0,'No',0,0,'e5i'],
+['e5',662,'¿Se aplica recargo sobre los recargos e intereses?',['Sí, del 10 %','No','Solo en apremio','Solo en el RETA'],1,'No hay recargo sobre recargos ni intereses, ni interés sobre interés.','5-37',0,'No',0,0,'e5i'],
+['e5',664,'Interés de demora sobre el principal: se devenga desde…',['El día siguiente al vencimiento del plazo','La providencia de apremio','La reclamación','El embargo'],0,'Desde el día siguiente al vencimiento.','5-38',0,'Día siguiente',0,0,'e5i'],
+['e5',665,'¿Recurrir suspende el devengo del interés de demora?',['Sí','No','Solo con aval','Solo en vía judicial'],1,'Los intereses no se suspenden por recurrir.','5-38',0,'No',0,0,'e5i'],
+['e5',666,'El deudor que no presentó la liquidación en plazo pierde…',['El derecho a la pensión','La compensación del pago delegado de prestaciones (IT…)','La afiliación','El alta de sus trabajadores'],1,'No puede compensar lo pagado en pago delegado y además pierde bonificaciones de los periodos no ingresados.','5-39',0,'Pago delegado',0,0,'e5i'],
+['e5',668,'Ayudas equivalentes a la jubilación anticipada: pago por anualidades, como máximo…',['3','5','10','12'],1,'30 días naturales, o hasta 5 anualidades con garantías.','5-44',0,'5',1,0,'e5j'],
+['e5',669,'Fraccionamiento del reintegro de prestaciones indebidas: se declara incumplido con…',['1 plazo impagado','2 plazos impagados','3 plazos impagados','6 plazos impagados'],2,'Máx. 5 años, cuota mínima 100 €, domiciliado; 3 plazos impagados → incumplido (RD 322/2024).','5-46',0,'3 plazos',1,0,'e5j'],
+['e5',670,'Aportaciones de las Mutuas a los servicios comunes: cómo se cobran',['Por apremio directo','Descontándolas de las cuotas de sus empresas asociadas o por compensación','En efectivo en la URE','Mediante transferencia anual al Ministerio'],1,'Descuento o compensación; si no alcanza, reclamación y apremio.','5-41',0,'Descuento',0,0,'e5j'],
+['e5',671,'Sanciones: pasan a vía ejecutiva cuando…',['Se notifican','Son firmes en vía administrativa','Lo decide la TGSS','Pasa 1 año'],1,'La TGSS no puede revisar la sanción, solo recaudarla.','5-42',0,'Firmes',0,0,'e5j'],
+['e5',672,'Duración máxima ordinaria de un aplazamiento:',['2 años','3 años','5 años','10 años'],2,'5 años; más solo por causas extraordinarias (resuelve el DG).','5-46',1,'5 años',1,1,'e5k'],
+['e5',673,'Plazo para resolver la solicitud de aplazamiento y sentido del silencio:',['1 mes, positivo','3 meses, negativo','6 meses, negativo','3 meses, positivo'],1,'3 meses, silencio negativo.','5-50',1,'3 meses',1,1,'e5k'],
+['e5',674,'Plazo para subsanar la solicitud de aplazamiento:',['5 días','10 días','15 días','1 mes'],1,'10 días (hábiles).','5-50',1,'10 días',1,1,'e5k'],
+['e5',675,'¿Suspende el procedimiento la mera solicitud de aplazamiento?',['Sí','No; si se deniega se aplica el recargo','Solo con aval','Solo en voluntaria'],1,'Pedirlo no suspende. Lo que suspende es la concesión.','5-50',1,'No',0,1,'e5k'],
+['e5',676,'Deudas INAPLAZABLES:',['Recargos','Cuotas de AT y EP y aportación de los trabajadores','Costas','Intereses'],1,'AT, EP y la cuota obrera: se pagan en 1 mes desde la notificación de la concesión.','5-49',1,'AT/EP + obrera',0,1,'e5k'],
+['e5',677,'Cuotas inaplazables: plazo para ingresarlas tras conceder el aplazamiento',['10 días','15 días','1 mes','3 meses'],2,'1 mes desde la notificación de la resolución.','5-49',1,'1 mes',1,0,'e5k'],
+['e5',678,'Aplazamiento de una deuda de 250.000 € en periodo voluntario: lo concede…',['Director de la Administración','Subdirector provincial','Director provincial','Director General'],1,'De 150.001 a 300.000 € → Subdirector provincial.','5-48',1,'Subdir. prov.',0,1,'e5k'],
+['e5',679,'Aplazamiento de 800.000 €: lo concede…',['Subdirector provincial','Director provincial','Subdirector General','Director General'],1,'De 300.001 a 1.000.000 € → Director provincial.','5-48',1,'Director prov.',0,1,'e5k'],
+['e5',680,'Aplazamiento de más de 2.500.000 €: lo concede…',['El Director provincial','El Subdirector General de Proc. Ejecutivos','El Director General de la TGSS','El Ministro'],2,'Más de 2,5 M € → DG de la TGSS.','5-48',1,'DG',0,1,'e5k'],
+['e5',681,'Aplazamiento de 100.000 € con providencia de apremio ya emitida: lo concede…',['Director de la Administración','Jefe de la URE','Subdirector provincial','Director provincial'],1,'Hasta 150.000 €: Jefe de URE si hay apremio; Director de la Administración si está en voluntaria.','5-48',1,'Jefe URE',0,1,'e5k'],
+['e5',682,'Garantía del aplazamiento según el Reglamento: exenta la deuda de hasta…',['30.000 €','90.000 €','150.000 €','250.000 €'],2,'Reglamento: 150.000 € (y < 250.000 € pagando 1/3). OJO: hoy una resolución de la TGSS aplica 30.000 / 90.000 €.','5-49',1,'150.000 €',1,1,'e5k'],
+['e5',683,'Según la resolución de la TGSS vigente (Paco), el umbral general para no exigir garantía es…',['30.000 €','60.000 €','150.000 €','250.000 €'],0,'Hoy se aplican 30.000 € y 90.000 € (el Reglamento dice 150.000 y 250.000). «Va a salir en un cuestionario».','clase',1,'30.000 €',1,1,'e5k'],
+['e5',685,'Exención de garantía por causa extraordinaria: el interés del aplazamiento…',['Baja 2 puntos','Sube 2 puntos','No cambia','Es el legal sin más'],1,'Se incrementa en 2 puntos.','5-50',0,'+2 puntos',1,0,'e5k'],
+['e5',686,'Causa de denegación del aplazamiento:',['Deuda superior a 1 M €','Deuda que no supera el doble del SMI','Ser empresa pública','Haber pagado tarde una vez'],1,'También: incumplimientos reiterados y venta de bienes embargados ya autorizada.','5-51',0,'2 × SMI',0,0,'e5k'],
+['e5',687,'Cambio de cuenta de domiciliación del aplazamiento pedido el día 14:',['Efecto ese mismo mes','Efecto el mes siguiente','Efecto en 3 meses','No se permite'],1,'Del 1 al 10 → ese mes; del 11 al final → mes siguiente. «Muy preguntable».','5-52',1,'Mes siguiente',1,1,'e5k'],
+['e5',688,'Las cuotas aplazadas computan para prestaciones si el aplazamiento se concedió…',['Después del hecho causante','Antes del hecho causante','En cualquier caso','Nunca'],1,'Si se concedió antes del hecho causante.','5-47',0,'Antes',0,0,'e5k'],
+['e5',689,'Plazo para resolver la devolución de ingresos indebidos y silencio:',['3 meses, negativo','6 meses, negativo','6 meses, positivo','1 año, negativo'],1,'6 meses con silencio negativo.','5-55',1,'6 meses',1,0,'e5l'],
+['e5',690,'Prescripción del derecho a pedir la devolución de ingresos indebidos:',['1 año','3 años','4 años','5 años'],2,'4 años; y caduca a los 4 años el derecho a cobrar la devolución ya reconocida.','5-53',1,'4 años',1,0,'e5l'],
+['e5',691,'Devolución de ingresos indebidos de hasta 9.000 €: resuelve…',['El Director de la Administración','El Subdirector provincial','El Director provincial','El DG'],0,'≤ 9.000 € → Director de la Administración; 9.000-500.000 → Subdirector prov.; 500.000-1 M → Director prov.; > 1 M → DG.','5-54',0,'Dir. Admón.',1,0,'e5l'],
+['e5',692,'Devolución de 600.000 €: resuelve…',['Subdirector provincial','Director provincial','Director de la Administración','Consejo de Ministros'],1,'500.000 - 1.000.000 € → Director provincial.','5-54',0,'Director prov.',0,0,'e5l'],
+['e5',693,'Si quien tiene derecho a la devolución es además deudor, antes de compensar se le dan…',['5 días','10 días de alegaciones','15 días','1 mes'],1,'10 días de alegaciones.','5-56',0,'10 días',1,0,'e5l'],
+['e5',694,'Recargo del capital coste por falta de aseguramiento:',['3 %','5 %','10 %','20 %'],1,'5 %.','5-57',0,'5 %',1,0,'e5l'],
+['e5',695,'Muerte por AT sin familiares con derecho a pensión: renta cierta temporal de…',['10 años del 20 %','25 años del 30 % del salario','15 años del 50 %','20 años del 30 %'],1,'25 años, 30 % del salario.','5-57',0,'25 años · 30 %',1,0,'e5l'],
+['e5',696,'Capital coste de pensiones: plazo reglamentario de ingreso',['15 días','Último día hábil del mes siguiente a la notificación','3 meses','Día 20 del mes siguiente'],1,'Último día hábil del mes siguiente; a las Mutuas, descuento o compensación.','5-58',0,'Mes siguiente',1,0,'e5l'],
+['e5',697,'Reducción de la pensión por mejoría del beneficiario: el capital coste ingresado…',['Se devuelve como ingreso indebido','No es ingreso indebido','Se devuelve con recargo','Se compensa con cuotas futuras'],1,'Mejoría o extinción no generan ingreso indebido. Sí se devuelve si una sentencia anula o reduce.','5-58',0,'No',0,0,'e5l'],
+['e5',698,'Dos transferencias por la misma deuda generan…',['Un recargo','Un ingreso indebido por duplicidad','Una sanción','Un aplazamiento'],1,'Duplicidad: ingreso indebido a devolver con interés.','5-53',0,'Duplicidad',0,0,'e5l']
+);
+
+
 const CASES={
 s1:'CASO 1 · Cocinas Manuela. Manuela abre un negocio de cocinas como autónoma el 14 de diciembre. Su marido, Pedro, colabora de forma habitual y convive con ella. Contrata a su hijo Miguel (26 años, convive con ella) y a su hermano Jaime. Jaime deja de trabajar el 14 de noviembre. Fernando, montador de cocinas autónomo sin trabajadores, factura a Manuela más del 75 % de sus ingresos.',
 s2:'CASO 2 · Nómina de Laura (2026). Laura, auxiliar administrativa (grupo 7) con contrato indefinido, cobra 2.000 € al mes y 2 pagas extra de 2.000 € (14 pagas). Su compañero Raúl, ingeniero (grupo 1), cobra 6.200 € al mes con pagas prorrateadas. Empresa sin bonificaciones.',
@@ -4275,8 +4698,30 @@ const TT={g0:['TEMA 0','Lenguaje jurídico y jerarquía normativa','inspc','El I
 const blkOf=x=>x.m[0]==='g'?'gen':x.m[0]==='s'?'sup':'esp';
 function temaOf(x){const m=(x.m||'').match(/^([ges])(\d)/);const k=m?m[1]+m[2]:'e1';const t=TT[k];return {k,lab:(k[0]==='g'?'GENERAL':k[0]==='s'?'SUPUESTOS PRÁCTICOS':'ESPECÍFICO')+' · '+t[0]+' · '+t[1]}}
 const shortAns=s=>s.length>24?s.slice(0,22)+'…':s;
-const BQ=BANK.map(r=>({id:r[0]+'_'+r[1],m:r[0],q:r[2],o:r[3],a:r[4],e:r[5],pg:r[6],imp:r[7],card:[shortAns(r[3][r[4]]),r[8]],num:!!r[9],prof:!!r[10]}));
+const BQ=BANK.map(r=>({id:r[0]+'_'+r[1],m:r[0],q:r[2],o:r[3],a:r[4],e:r[5],pg:r[6],imp:r[7],card:[shortAns(r[3][r[4]]),r[8]],num:!!r[9],prof:!!r[10],sec:r[11]||null}));
 const QQ=BQ.concat(QE),OO=ORDEN.concat(ORDE),PP=PARES.concat(PARE);
+/* ===== APUNTES · motor ===== */
+
+function apSecs(t){return APUNTES[t]?APUNTES[t].secs:[]}
+function secOf(x){if(!x)return null;if(x.sec)return x.sec;if(SEC_FIX[x.id])return SEC_FIX[x.id];const A=APUNTES[x.m];if(!A)return null;const n=+((String(x.pg||'').match(/-(\d+)/)||[])[1]);if(!n)return null;const s=A.secs.find(s=>n>=s.pg[0]&&n<=s.pg[1]);return s?s.id:null}
+function secById(id){for(const t in APUNTES){const i=APUNTES[t].secs.findIndex(s=>s.id===id);if(i>=0)return {t,i,s:APUNTES[t].secs[i]}}return null}
+function apCifras(sid){const qs=QQ.filter(x=>x.num&&secOf(x)===sid);if(!qs.length)return '';return `<div class="ap-cif"><h5>🔢 Plazos y cifras de este apartado (${qs.length})</h5><table>${qs.map(x=>`<tr><td>${x.q.replace(/[:…?¿]+\s*$/,'').replace(/^¿/,'')}</td><td>${x.o[x.a]}${x.prof?' ⭐':''}</td></tr>`).join('')}</table></div>`}
+function apHTML(sid){const r=secById(sid);if(!r)return '';const {s,i,t}=r;return `<div class="ap" style="--sc:${s.c||'#1cb0f6'}"><div class="ap-hd"><span class="no">${i+1}</span><span class="ic">${s.ico}</span><span>${s.t}</span></div>${s.h.replace(/ap-prof">/g,'ap-prof" data-p="'+(APUNTES[t].prof||'')+'">')}${apCifras(sid)}</div>`}
+function openApuntes(t,idx,onClose){const A=APUNTES[t];if(!A)return;S.apr=S.apr||{};let i=Math.max(0,Math.min(idx||0,A.secs.length-1));const tt=TT[t]||['',''];
+ const v=document.createElement('div');v.className='apv';document.body.appendChild(v);
+ const draw=()=>{const s=A.secs[i];S.apr[s.id]=1;save();
+  v.innerHTML=`<div class="apv-top"><h3><small>📖 APUNTES · ${t[0]==='g'?'GENERAL':'ESPECÍFICO'} · ${tt[0]}</small>${tt[1]}</h3><button class="apv-x" aria-label="Cerrar">✕</button></div>
+  <div class="apv-tabs">${A.secs.map((x,k)=>`<button data-k="${k}" class="${k===i?'on':''} ${S.apr[x.id]?'rd':''}" style="--sc:${x.c||'#1cb0f6'}">${k+1}. ${x.t}</button>`).join('')}</div>
+  <div class="apv-body">${i===0&&A.intro?`<div class="ap"><div class="ap-c" style="--sc:#ffc800">${A.intro}</div></div>`:''}${apHTML(s.id)}</div>
+  <div class="apv-foot"><button class="b3 gray" data-d="-1" ${i===0?'disabled style="opacity:.4"':''}>◀ Anterior</button><button class="b3 ${i===A.secs.length-1?'green':'blue'}" data-d="1">${i===A.secs.length-1?'Terminar':'Siguiente ▶'}</button></div>`;
+  v.querySelector('.apv-x').onclick=close;
+  v.querySelectorAll('.apv-tabs button').forEach(b=>b.onclick=()=>{i=+b.dataset.k;SFX.tap();draw()});
+  v.querySelectorAll('.apv-foot button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(d>0&&i===A.secs.length-1)return close();i=Math.max(0,Math.min(A.secs.length-1,i+d));SFX.tap();draw()});
+  const on=v.querySelector('.apv-tabs .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});v.querySelector('.apv-body').scrollTop=0};
+ function close(){v.remove();if(onClose)onClose()}
+ draw()}
+function apSec(sid){const r=secById(sid);if(r)openApuntes(r.t,r.i)}
+
 const SCHEMES={
 g5:`<div class="sch"><h4>1 · PROYECTO DE LEY EN EL CONGRESO</h4><div class="flow"><span>Consejo de Ministros aprueba el PROYECTO</span><b>→</b><span>Mesa: publica en BOCG, abre plazo de enmiendas, envía a comisión</span><b>→</b><span>Enmiendas a la totalidad (debate en Pleno; mayoría simple → devolución al Gobierno)</span><b>→</b><span>Ponencia</span><b>15 días →</b><span>Informe</span><b>→</b><span>Debate en comisión</span><b>→</b><span>Dictamen</span><b>48 h →</b><span>Votos particulares / enmiendas para Pleno</span><b>→</b><span>Debate y votación en Pleno</span><b>→</b><span>Aprobación → remisión al Senado</span></div>
 <h4>2 · EN EL SENADO (2 meses · 20 días naturales si es urgente)</h4><div class="flow"><span>Mesa: BOCG sección Senado, plazo de enmiendas, comisión</span><b>10 días →</b><span>Propuestas de VETO / enmiendas al articulado</span><b>→</b><span>Ponencia</span><b>15 días →</b><span>Informe</span><b>→</b><span>Comisión (enmiendas transaccionales) → Dictamen</span><b>→</b><span>Pleno</span></div><p>Veto: <b>mayoría absoluta</b> del Senado. Sin veto ni enmiendas → texto aprobado. Con veto o enmiendas → vuelve al Congreso.</p>
@@ -4296,8 +4741,15 @@ e5:`<div class="sch"><h4>PLAZOS DE INGRESO</h4><table><tr><td>Regla general</td>
 <h4>OTROS</h4><table><tr><td>Prescripción</td><td>4 años</td></tr><tr><td>Interés de demora</td><td>legal + 25 %</td></tr><tr><td>Alegaciones al acta</td><td>15 días · conformidad: −50 % de la sanción</td></tr><tr><td>Otros medios de pago</td><td>3 meses, silencio negativo</td></tr><tr><td>Justificantes</td><td>conservar 4 años</td></tr><tr><td>Plazos «por días»</td><td>hábiles</td></tr></table></div>`
 };
 function buildUnit(t){const [tt,n,foe,boss]=TT[t];const qs=BQ.filter(x=>x.m===t);const lv=[];let k=0;
+ if(APUNTES[t]){lv.push({id:t+'_AP',type:'ficha',apuntes:t,name:'Apuntes completos del tema'});
+  const secs=APUNTES[t].secs,left=qs.filter(x=>!secs.some(s=>s.id===secOf(x)));if(left.length)console.warn('Sin apartado',t,left.map(x=>x.id));
+  secs.forEach((s,si)=>{let sq=qs.filter(x=>secOf(x)===s.id);if(si===secs.length-1)sq=sq.concat(left);if(!sq.length)return;
+   lv.push({id:t+'_S'+(si+1),type:'ficha',sec:s.id,name:'Teoría '+(si+1)+' · '+s.t});
+   const nL=Math.ceil(sq.length/10),per=Math.ceil(sq.length/nL);
+   for(let i=0;i<sq.length;i+=per){k++;const part=sq.slice(i,i+per);lv.push({id:t+'_L'+k,type:'quiz',ids:part.map(x=>x.id),sec:s.id,name:'Lección '+k+' · '+s.t+(nL>1?' ('+(i/per+1)+'/'+nL+')':'')});if(k%3===0)lv.push({id:'chest_'+t+k,type:'chest'})}})}
+ else{
  if(SCHEMES[t])lv.push({id:t+'_ESQ',type:'ficha',scheme:t,name:'Esquema del tema'});
- for(let i=0;i<qs.length;i+=10){k++;const part=qs.slice(i,i+10);lv.push({id:t+'_F'+k,type:'ficha',ids:part.map(x=>x.id),name:'Ficha de la lección '+k});const pgs=part.map(x=>x.pg).filter(p=>p!=='clase');lv.push({id:t+'_L'+k,type:'quiz',ids:part.map(x=>x.id),name:'Lección '+k+(pgs.length?' · pág. '+pgs[0]+(pgs[0]!==pgs[pgs.length-1]?' a '+pgs[pgs.length-1]:''):'')});if(k%3===0)lv.push({id:'chest_'+t+k,type:'chest'})}
+ for(let i=0;i<qs.length;i+=10){k++;const part=qs.slice(i,i+10);lv.push({id:t+'_F'+k,type:'ficha',ids:part.map(x=>x.id),name:'Ficha de la lección '+k});const pgs=part.map(x=>x.pg).filter(p=>p!=='clase');lv.push({id:t+'_L'+k,type:'quiz',ids:part.map(x=>x.id),name:'Lección '+k+(pgs.length?' · pág. '+pgs[0]+(pgs[0]!==pgs[pgs.length-1]?' a '+pgs[pgs.length-1]:''):'')});if(k%3===0)lv.push({id:'chest_'+t+k,type:'chest'})}}
  {const _i=qs.filter(x=>x.prof).map(x=>x.id);if(_i.length)lv.push({id:t+'_FP',type:'ficha',ids:qs.filter(x=>x.prof).map(x=>x.id),name:'Ficha · lo que recalca el profesor'});}
  lv.push({id:t+'_prof',type:'quiz',ids:qs.filter(x=>x.prof||x.imp).map(x=>x.id),n:15,name:'Lo que más cae'});
  if(t==='e1')lv.splice(lv.length,0,{id:'e_pares',type:'pairs',ref:'pe1',name:'Materias CE'},{id:'e_orden',type:'order',ref:'oe1',name:'Estructura TRLGSS'});
@@ -4404,14 +4856,14 @@ function path(){document.body.dataset.bg=cur;
  html+=`<div class="seg" style="flex-wrap:wrap;margin-bottom:20px">${B.units.filter(u=>!u.lock).map(u=>`<button onclick="document.getElementById('u_${u.id}').scrollIntoView({behavior:'smooth',block:'start'})">${u.t.replace('SUPUESTO','SUP.')}<i class="tp"><i style="width:${(([a,b])=>a/b*100)(uProg(u))}%"></i></i></button>`).join('')}</div>`;
  B.units.forEach((u,ui)=>{
   if(u.lock){html+=`<div class="sect lock"><div><div class="t1">${u.t}</div><div class="t2">${u.n}</div></div><div style="margin-left:auto">🔒</div></div><p class="note" style="margin:-14px 0 24px">Se añadirá cuando lo trabajemos con el libro y las clases.</p>`;return}
-  const [ud,ut]=uProg(u);html+=`<div class="sect ub ${B.cls}" id="u_${u.id}" style="scroll-margin-top:70px"><div class="ubtx"><div class="t1" onclick="go('home')">← ${B.name.toUpperCase()} · ${u.t}</div><div class="t2">${u.n}</div><div class="ubp"><div class="ubbar"><i style="width:${ud/ut*100}%"></i></div><span>${ud}/${ut}</span></div></div><div class="ubimg">${img(TT[u.id]?TT[u.id][2]:'hero',7.5)}</div>${u.guide?`<button class="guide" onclick="guide('${u.guide}')">📋 GUÍA</button>`:''}${findLevel(u.id+'_FN')?`<button class="guide gpz" onclick="openFicha('${u.id}_FN')">⏱️ PLAZOS</button>`:''}</div>`;
+  const [ud,ut]=uProg(u);html+=`<div class="sect ub ${B.cls}" id="u_${u.id}" style="scroll-margin-top:70px"><div class="ubtx"><div class="t1" onclick="go('home')">← ${B.name.toUpperCase()} · ${u.t}</div><div class="t2">${u.n}</div><div class="ubp"><div class="ubbar"><i style="width:${ud/ut*100}%"></i></div><span>${ud}/${ut}</span></div></div><div class="ubimg">${img(TT[u.id]?TT[u.id][2]:'hero',7.5)}</div>${APUNTES[u.id]?`<button class="guide gap" onclick="openApuntes('${u.id}',0)">📖 APUNTES</button>`:u.guide?`<button class="guide" onclick="guide('${u.guide}')">📋 GUÍA</button>`:''}${findLevel(u.id+'_FN')?`<button class="guide gpz" onclick="openFicha('${u.id}_FN')">⏱️ PLAZOS</button>`:''}</div>`;
   if(nWrong)html+=`<button class="b3 ghost" style="margin:-8px 0 26px" onclick="startLevel({id:'repaso',type:'quiz',pool:'repaso',name:'Repaso de fallos'})">👻 Repasar ${nWrong} fallo${nWrong>1?'s':''} · XP doble</button>`;
   const curIdx=u.levels.findIndex(l=>!isDone(l));
   html+='<div class="path pathbg '+B.cls+'">';
   let lnum=0;u.levels.forEach((l,i)=>{const done=isDone(l),isCur=i===curIdx,lock=l.type!=='ficha'&&u.levels.slice(0,i).some(p=>p.type!=='ficha'&&p.type!=='chest'&&!isDone(p));const off=OFF[i%8];
    const st=S.stars[l.id]||0;
    let btn;
-   if(l.type==='ficha')btn=`<button class="nd fic ${done?'done':''}" onclick="openFicha('${l.id}')">${l.scheme?'🗺️':'📘'}</button><div class="stars lbl">${l.scheme?'ESQUEMA':'FICHA'}</div>`;
+   if(l.type==='ficha')btn=`<button class="nd fic ${done?'done':''}" onclick="openFicha('${l.id}')">${l.apuntes?'📚':l.sec?'📖':l.scheme?'🗺️':'📘'}</button><div class="stars lbl">${l.apuntes?'APUNTES':l.sec?'TEORÍA '+l.id.replace(/^.*_S/,''):l.scheme?'ESQUEMA':'FICHA'}</div>`;
    else if(l.type==='chest')btn=`<button class="nd chest ${lock?'lock':''}" onclick="openChest('${l.id}',${lock},${done})">${img(done?'chestOpen':'chest',6)}</button>`;
    else if(l.type==='boss')btn=`<button class="nd troph ${lock?'lock':''}" onclick="tapNode('${l.id}',${lock})">${img(l.foe,4,true,l.tint)}</button>${done?'<div class="stars">🏆 VENCIDO</div>':''}`;
    else if(l.type==='battle')btn=`<button class="nd bat icon ${done?'done':''}" onclick="tapNode('${l.id}',${lock})"><img src="assets/ico_combate.png" alt=""></button><div class="stars">EXTRA · COMBATE ${'★'.repeat(st)}</div>`;
@@ -4435,6 +4887,7 @@ function path(){document.body.dataset.bg=cur;
 function guide(k){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><h3>📋 Guía rápida</h3><ul class="guide-list">${GUIDES[k].map(x=>`<li>${x}</li>`).join('')}</ul><button class="b3 blue">Entendido</button></div>`;document.body.appendChild(m);m.querySelector('button').onclick=()=>m.remove()}
 function findLevel(id){for(const b in BLOCKS)for(const u of BLOCKS[b].units)if(u.levels)for(const l of u.levels)if(l.id===id)return l}
 function openFicha(id){window.RET=id;const l=findLevel(id);let body;
+ if(l.apuntes||l.sec){const done=()=>{if(!S.fichas[id]){S.fichas[id]=1;S.xp+=5;mis('ficha');save()}render()};if(l.apuntes)openApuntes(l.apuntes,0,done);else{const r=secById(l.sec);openApuntes(r.t,r.i,done)}return}
  if(l.scheme)body=SCHEMES[l.scheme];
  else if(l.plazos){const qs=l.ids.map(i=>QQ.find(x=>x.id===i)).filter(Boolean);body=`<p class="note" style="margin:0 0 10px">${qs.length} plazos y cifras. Repásalos aquí antes de la última lección.</p><table class="ft pz"><tr><th>Dato</th><th>Plazo / cifra</th><th>Fuente</th></tr>${qs.map(x=>`<tr><td>${x.q.replace(/[:…?¿]+\s*$/,'').replace(/^¿/,'')}</td><td><b>${x.o[x.a]}</b></td><td><small>${x.pg==='clase'?'clase':x.pg?'pág. '+x.pg:''}${x.prof?' ★':''}</small></td></tr>`).join('')}</table><p class="note">★ = lo recalca el profesor.</p>`}
  else{const qs=l.ids.map(i=>QQ.find(x=>x.id===i));body=`<table class="ft">${qs.map(x=>`<tr><td><b>${x.card[1]||'·'}</b></td><td>${x.q.replace(/[:…]+$/,'')}<div class="fa">→ ${x.o[x.a]}</div><div class="fe">${x.e}${x.pg?` <i>(${x.pg==='clase'?'clase':'pág. '+x.pg})</i>`:''}</div></td></tr>`).join('')}</table>`}
@@ -4580,7 +5033,7 @@ function check(){clearInterval(window.LTM);if(!L||L.locked)return;if(!L.timeout&
  srsUpd(x,ok);if(ok){mis('ok');L.maxc=Math.max(L.maxc||0,L.combo)}save();const okText=['¡Excelente!','¡Bien hecho!','¡Correcto!','¡Genial!'];
  document.getElementById('ft').className='foot '+(ok?'ok':'ko');
  const src=x.pg?(x.pg==='clase'?'🎓 Dato de clase':'📖 Libro, pág. '+x.pg)+(x.prof&&x.pg!=='clase'?' · 🎓 lo remarca el profesor':''):'';
- const expH=`<div class="exp ${ok?'ok':'ko'}"><h4>${/INCORRECTA|FALSA/.test(x.q)?'LA INCORRECTA ERA':'RESPUESTA CORRECTA'}: ${'abcd'[L.order.findIndex(o=>o.i===x.a)]}) ${x.o[x.a]}</h4><div class="whyh">Por qué</div>${x.e}${whyOthers(x)}${src?`<div class="src">${src}</div>`:''}</div>`;
+ const expH=`<div class="exp ${ok?'ok':'ko'}"><h4>${/INCORRECTA|FALSA/.test(x.q)?'LA INCORRECTA ERA':'RESPUESTA CORRECTA'}: ${'abcd'[L.order.findIndex(o=>o.i===x.a)]}) ${x.o[x.a]}</h4><div class="whyh">Por qué</div>${x.e}${whyOthers(x)}${src?`<div class="src">${src}</div>`:''}${secOf(x)?`<button class="apbtn" onclick="apSec('${secOf(x)}')">📖 Repasar este apartado en los apuntes</button>`:''}</div>`;
  document.getElementById('ft').innerHTML=`<div class="in"><div class="verdict"><div class="ic">${ok?'✔':'✕'}</div><div><div class="vt">${ok?okText[Math.random()*4|0]+(L.combo>2?' · ¡Racha de '+L.combo+'!':''):(L.typed?'Era: '+numOf(x.o[x.a]):'Fallo')}</div></div></div>${expH}<button class="b3 ${ok?'green':'red'}" id="nx">Continuar</button></div>`;
  document.getElementById('nx').onclick=()=>{L.locked=false;L.i++;L.i<L.list.length?lesson():finishL()};
 }
