@@ -5162,7 +5162,7 @@ render();splash(()=>{if(!S.name||!S.gender)onboard()});
 TT.g4[3]='S. M. Felipe VI';
 /* Sprites nuevos que dibuja Andrés. Mientras no existan, sale una silueta (marcador). */
 ASSET_BOSS.rey='boss_g4_felipe';ASSET_BOSS.leonor='boss_g4';ASSET_BOSS.defensor='defensor_pueblo';
-const SPR_PH={rey:'boss_g4',defensor:'boss_g5'};
+const SPR_PH={rey:'sil_rey',defensor:'sil_defensor'};
 (function(){const _i=img;img=function(n){let h=_i.apply(this,arguments);if(SPR_PH[n]&&h)h=h.replace('<img ',`<img onerror="this.onerror=null;this.src='assets/${SPR_PH[n]}.png';this.classList.add('sil')" `);return h}})();
 function sprSrc(k){return 'assets/'+(ASSET_BOSS[k]||('npc_'+k))+'.png'}
 /* Tu personaje según su etapa del escalafón (no el chico del inicio) */
