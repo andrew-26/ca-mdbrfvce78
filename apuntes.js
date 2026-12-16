@@ -415,3 +415,318 @@ APX.g4={prof:'Fran',intro:'Título II de la CE (<b>arts. 56-65</b>). Fran: lo qu
 <table><tr><td>Fallece el Rey, heredero <b>mayor</b></td><td>proclamación ante las Cortes + juramento</td></tr><tr><td>Fallece el Rey, heredero <b>menor</b></td><td>Regente + tutor</td></tr><tr><td>Nadie con derecho</td><td>las Cortes proveen</td></tr><tr><td>Inhabilitación</td><td>Regente: Príncipe heredero mayor de edad</td></tr><tr><td>Abdicación</td><td>ley orgánica</td></tr></table>`}
 ]};
 Object.assign(APX_FIX,{g4_12:'g4b',g4_20:'g4b',g4_21:'g4b',g4_35:'g4c',g4_36:'g4c',g4_37:'g4c',g4_38:'g4c',g4_67:'g4a',g4_68:'g4e',g4_10:'g4b'});
+/* ===== ESPECÍFICO TEMA 1 · La SS en la CE de 1978 y el TRLGSS (libro Adams 1-1 a 1-25 + clase 1 de Paco, 1-oct) ===== */
+APX.e1={prof:'Paco',intro:'Paco: «lo más importante del tema» son los <b>artículos de la CE</b> (aprenderlos <b>literales</b>, «como un poema») y el <b>reparto de competencias</b> Estado-CCAA. Y la <b>estructura del TRLGSS</b> (RDLeg <b>8/2015</b>, de 30 de octubre) «es muy preguntable». En el examen caen 3-4 preguntas por tema.',secs:[
+{id:'e1a',ico:'🕰️',t:'Historia y caracteres del sistema',pg:[1,5],c:'#8aa0ab',h:`
+<div class="ap-lead">La Seguridad Social protege ante situaciones de <b>necesidad</b> (enfermedad, desempleo, vejez…). Es un sistema de <b>reparto</b> con <b>caja única</b>. El sistema actual arranca el <b>1 de enero de 1967</b>.</div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>Entre generaciones</h6><p><b>Reparto</b>: las cotizaciones de los activos pagan las prestaciones de hoy.</p></div><div style="--k:#58cc02"><h6>Entre territorios</h6><p><b>Caja única</b>: lo recaudado en toda España financia a todos.</p></div></div>
+<div class="ap-sch" data-t="Las 3 etapas"><div class="ap-fl">
+<div><b>1900-1962 · Seguros sociales</b><br><b>30-1-1900</b> Ley de Accidentes de Trabajo (1.er seguro; voluntario hasta <b>1932</b>) · <b>1908</b> INP (gestiona el Retiro Obrero desde <b>1919</b>) · <b>1938</b> subsidios familiares · <b>1939</b> subsidio de vejez → <b>SOVI</b> (<b>18-6-1947</b>) · <b>1942</b> SOE · Mutualismo Laboral (1946-<b>1954</b>)</div><i>Ley de Bases</i>
+<div><b>1962-1978 · Configuración</b><br><b>Ley 193/1963</b>, de 28 dic, de Bases · texto articulado 1966 (Decreto 907/1966) · en vigor el <b>1-1-1967</b></div><i>Constitución</i>
+<div><b>1978-hoy · Consolidación</b><br><b>Ley 26/1990</b> no contributivas · RDLeg <b>1/1994</b> · <b>Pacto de Toledo</b> (6-4-1995) · Ley 24/1997 · Fondo de Reserva (<b>2000</b>) · TRLGSS 2015 · <b>Ley 21/2021</b> (fuera el factor de sostenibilidad → Mecanismo de Equidad Intergeneracional)</div></div></div>
+<div class="ap-mn">Fechas clave: «<b>1900 accidentes · 1908 INP · 1942 SOE · 1947 SOVI · 1963 Bases · 1967 sistema</b>».</div>`},
+{id:'e1b',ico:'📜',t:'La Seguridad Social en la Constitución',pg:[6,7],c:'#ff4b4b',h:`
+<div class="ap-lead">Siempre cae al menos <b>1 pregunta</b> de estos artículos. Cambian una palabra y dejan 4 opciones: hay que saberlos <b>literales</b>.</div>
+<div class="ap-c" style="--sc:#ffc800"><h6>⭐ Art. 41 · el más importante</h6>«Los poderes públicos mantendrán un <b>régimen público</b> de Seguridad Social <b>para todos los ciudadanos</b>, que garantice la asistencia y prestaciones sociales <b>suficientes</b> ante situaciones de necesidad, especialmente en caso de <b>desempleo</b>. La asistencia y prestaciones complementarias serán <b>libres</b>.»</div>
+<div class="ap-sch" data-t="Los artículos de la CE sobre SS"><div class="ap-tree"><span class="r">CE y Seguridad Social</span><ul>
+<li><b class="nd hot">25.2</b> el condenado a prisión: trabajo remunerado y <b>beneficios de la SS</b>. Único que es <b>derecho fundamental</b></li>
+<li><b class="nd">39.1</b> protección social, económica y jurídica de la <b>familia</b></li>
+<li><b class="nd">40</b> formación, seguridad e higiene, descanso</li>
+<li><b class="nd hot">41</b> <b>régimen público</b> de SS · complementarias <b>libres</b></li>
+<li><b class="nd">42</b> trabajadores españoles en el <b>extranjero</b></li>
+<li><b class="nd">43</b> protección de la <b>salud</b></li>
+<li><b class="nd hot">49</b> personas con <b>discapacidad</b> · reformado el <b>15-2-2024</b> (antes «disminuidos»)</li>
+<li><b class="nd">50</b> <b>tercera edad</b>: pensiones adecuadas y periódicamente actualizadas</li>
+<li><b class="nd">129.1</b> <b>participación</b> de los interesados en la SS</li></ul></div></div>
+<div class="ap-mn">«<b>25 reos · 39 familia · 41 régimen público · 43 salud · 49 discapacidad · 50 mayores · 129 participación</b>».</div>
+<div class="ap-c"><h6>⚖️ Fuerza jurídica (art. 53)</h6>El <b>25.2</b> es fundamental. El resto (Cap. III, <b>principios rectores</b>) vinculan a los poderes públicos, pero solo se alegan ante la jurisdicción ordinaria según las leyes que los desarrollen. Por eso hace falta el TRLGSS.</div>
+<div class="ap-prof">Aprenderlos «<b>como un poema</b>». En el art. 41 fíjate en tres palabras: «<b>todos</b>», «<b>desempleo</b>» y «<b>libres</b>».</div>`},
+{id:'e1c',ico:'🧱',t:'Los 3 niveles y el Pacto de Toledo',pg:[8,10],c:'#00b386',h:`
+<div class="ap-lead">De un modelo <b>contributivo</b> a uno <b>mixto</b>: la <b>Ley 26/1990</b> creó el nivel <b>no contributivo</b> para quien no tiene rentas.</div>
+<div class="ap-sch" data-t="Niveles de protección"><div class="ap-vs">
+<div style="--k:#58cc02"><h6>① BÁSICO<small>no contributivo · obligatorio</small></h6><ul><li>Para <b>todos</b> los ciudadanos</li><li>Prestaciones uniformes, gestión pública</li><li>Financia: <b>PGE</b></li><li>PNC, asistencia sanitaria, servicios sociales, IMV…</li></ul></div>
+<div style="--k:#1cb0f6"><h6>② PROFESIONAL<small>contributivo · obligatorio</small></h6><ul><li>Población <b>trabajadora</b></li><li>Proporcional a lo cotizado</li><li>Financia: <b>cotizaciones</b></li><li>El grueso del temario</li></ul></div>
+<div style="--k:#ce82ff"><h6>③ COMPLEMENTARIO<small>voluntario</small></h6><ul><li>Mejoras voluntarias, <b>planes y fondos de pensiones</b></li><li>Gestión pública o privada</li><li>Base: art. 41 «complementarias <b>libres</b>»</li></ul></div></div></div>
+<h5>🤝 Pacto de Toledo</h5>
+<div class="ap-fl"><div><b>6-4-1995</b> · el Pleno del Congreso aprueba el Informe</div><i></i><div><b>Ley 24/1997</b> de Consolidación y Racionalización · Fondo de Reserva (<b>2000</b>)</div><i></i><div><b>2-10-2003</b> · informe de la Comisión no Permanente</div><i></i><div><b>13-7-2006</b> Acuerdo (Gobierno, UGT, CCOO, CEOE, CEPYME) → <b>Ley 40/2007</b></div></div>
+<div class="ap-c">La Comisión del Pacto de Toledo es <b>permanente y no legislativa</b>. Participación (129.1): <b>Consejos Generales y Comisiones Ejecutivas</b>.</div>`},
+{id:'e1d',ico:'🗺️',t:'Estado vs Comunidades Autónomas',pg:[11,12],c:'#ffc800',h:`
+<div class="ap-lead">El <b>Estado legisla</b> (bases y régimen económico); las <b>CCAA ejecutan</b> los servicios. Paco: «<b>lo más importante del tema</b>», con los números de apartado literales.</div>
+<div class="ap-sch" data-t="Reparto de competencias"><div class="ap-vs">
+<div style="--k:#1cb0f6"><h6>🏛 ESTADO</h6><ul><li><b class="nd">149.1.17.ª</b> legislación <b>básica</b> y <b>régimen económico</b> de la SS, sin perjuicio de que las CCAA ejecuten sus servicios</li><li><b class="nd">149.1.16.ª</b> sanidad <b>exterior</b>, bases y coordinación de la sanidad, productos <b>farmacéuticos</b></li><li>Art. 4.1 TRLGSS: <b>ordenación, jurisdicción e inspección</b></li></ul></div>
+<div style="--k:#58cc02"><h6>🏘 CCAA</h6><ul><li><b class="nd">148.1.20.ª</b> asistencia <b>social</b></li><li><b class="nd">148.1.21.ª</b> <b>sanidad</b> e higiene</li><li><b class="nd">Ejecutan</b> los servicios de la SS</li><li>Ceuta y Melilla: sanidad del <b>INGESA</b></li></ul></div></div></div>
+<div class="ap-c"><h6>Legislación básica estatal (6 materias)</h6><div class="ap-chips"><span>Campo de aplicación</span><span>Afiliación, cotización y recaudación</span><span>Acción protectora</span><span>Gestión</span><span>Régimen económico</span><span>Régimen sancionador</span></div></div>
+<div class="ap-star"><b>66</b><span>TRLGSS: <b>unidad de caja</b>. Un único titular, el <b>Estado</b>, de todos los recursos y obligaciones. El patrimonio es <b>único</b>, afecto a sus fines y distinto del del Estado.</span></div>
+<div class="ap-trap">Sanidad <b>exterior</b> = Estado (149.1.<b>16</b>.ª). Sanidad e higiene que pueden asumir las CCAA = 148.1.<b>21</b>.ª. Y la asistencia social <b>no</b> es legislación básica de SS.</div>
+<div class="ap-mn"><b>16-17</b> para el Estado (sanidad y SS) · <b>20-21</b> para las CCAA (asistencia social y sanidad).</div>`},
+{id:'e1e',ico:'⚖️',t:'TRLGSS: arts. 1 a 4, gestoras y servicios comunes',pg:[13,15],c:'#1cb0f6',h:`
+<div class="ap-lead">Los arts. <b>1 a 4</b> conectan la ley con la CE. Paco avisó: <b>caen</b> en el test.</div>
+<div class="ap-k"><div><b>Art. 1</b><span>remite al <b>art. 41 CE</b></span></div><div><b>Art. 2</b><span><b>universalidad, unidad, solidaridad e igualdad</b></span></div><div><b>Art. 3</b><span><b>irrenunciabilidad</b>: nulo todo pacto de renuncia</span></div><div><b>Art. 4.1</b><span>Estado: <b>ordenación, jurisdicción e inspección</b></span></div></div>
+<div class="ap-sch" data-t="Quién gestiona la SS"><div class="ap-vs">
+<div style="--k:#1cb0f6"><h6>Entidades gestoras<small>las 4 empiezan por «I»</small></h6><ul><li><b class="nd">INSS</b> prestaciones económicas</li><li><b class="nd">ISM</b> Régimen Especial del Mar</li><li><b class="nd">IMSERSO</b> mayores y dependencia</li><li><b class="nd">INGESA</b> sanidad en Ceuta y Melilla</li></ul></div>
+<div style="--k:#ffc800"><h6>Servicios comunes</h6><ul><li><b class="nd">TGSS</b> el más importante: caja única, recauda y paga</li><li><b class="nd">GISS</b> informática</li><li><b class="nd">SJSS</b> servicio jurídico</li></ul></div></div></div>
+<div class="ap-trap">Mutuas Colaboradoras con la SS ≠ mutualidades (MUFACE…). Las Mutuas se ven en el Tema 3.</div>
+<h5>De dónde viene el texto de 2015</h5>
+<div class="ap-fl"><div>1966 texto articulado (Decreto 907/1966)</div><i>3 refundidos</i><div><b>1974</b> (Decreto 2065/1974) · <b>1994</b> (RDLeg 1/1994) · <b>2015</b> (RDLeg 8/2015)</div><i></i><div>Habilitación: <b>Ley 20/2014</b>, plazo de <b>12 meses</b> (la Ley 27/2011 dio 2 años y no se usó)</div></div>`},
+{id:'e1f',ico:'🏗️',t:'Estructura del TRLGSS',pg:[16,25],c:'#ce82ff',h:`
+<div class="ap-lead">Paco: saber <b>cuántos títulos</b>, cómo se llama cada uno, <b>de qué artículo a qué artículo</b> y <b>cuántos capítulos</b>. Los nombres de capítulo no.</div>
+<div class="ap-k"><div><b>373</b><span>artículos</span></div><div><b>6</b><span>títulos</span></div><div><b>61</b><span>adicionales</span></div><div><b>47</b><span>transitorias</span></div><div><b>8 + 1</b><span>finales + derogatoria</span></div></div>
+<div class="ap-sch" data-t="Los 6 títulos del TRLGSS"><table><tr><th>Título</th><th>Materia</th><th>Arts.</th><th>Cap.</th></tr>
+<tr><td><b>I</b></td><td>Normas generales del sistema</td><td><span class="n">1-135</span></td><td>9</td></tr>
+<tr><td><b>II</b></td><td>Régimen General</td><td><span class="n">136-261</span></td><td>21</td></tr>
+<tr><td><b>III</b></td><td>Protección por desempleo</td><td><span class="n">262-304</span></td><td>8</td></tr>
+<tr><td><b>IV</b></td><td>RETA (autónomos)</td><td><span class="n">305-326</span></td><td>4</td></tr>
+<tr><td><b>V</b></td><td>Cese de actividad</td><td><span class="n">327-350</span></td><td>5</td></tr>
+<tr><td><b>VI</b></td><td>Prestaciones no contributivas</td><td><span class="n">351-373</span></td><td>3</td></tr></table></div>
+<div class="ap-mn">Capítulos <b>9-21-8-4-5-3</b> (= 50). Truco de Paco: el Título II tiene 21 capítulos, así que un «capítulo 26 del Título II» no existe.</div>
+<div class="ap-k"><div><b>31-10-2015</b><span>publicado en el BOE</span></div><div><b>2-1-2016</b><span>en vigor (para incluir la Ley 48/2015 de PGE)</span></div></div>
+<div class="ap-c"><h6>🚫 Fuera del TRLGSS</h6><b>IMV</b> (ley propia) y el <b>Régimen Especial del Mar</b>. Otros datos: Registro de Prestaciones Sociales Públicas (<b>art. 72</b>), IT en los primeros 365 días (<b>art. 170</b>), revalorización 2026 (<b>RDL 3/2026</b>).</div>
+<div class="ap-prof">Las 47 transitorias: el libro traía 45 corregido a mano; el esquema y el profesor dicen <b>47</b>. En el examen hay unas <b>70 preguntas</b>, unas <b>45 del específico</b>.</div>`}
+]};
+Object.assign(APX_FIX,{e1_19:'e1a',e1_20:'e1a',e1_47:'e1e',e1_50:'e1e',e1_69:'e1f',e1_70:'e1f',e1_71:'e1f',e1_72:'e1f',e1_73:'e1f',e1_74:'e1f',e1_84:'e1f',e1_57:'e1e',e1_58:'e1e',e1_59:'e1e',e1_56:'e1d',e1_32:'e1c'});
+/* ===== ESPECÍFICO TEMA 2 · Campo de aplicación, regímenes y sistemas especiales (libro Adams 2-1 a 2-118 + Seguro Escolar + clases 5 a 9 de Paco) ===== */
+APX.e2={prof:'Paco',intro:'Paco lo llama «<b>el peor tema</b>»: estúdialo <b>por bloques</b> (campo → altas → cotización → acción protectora) y <b>por capas</b> (primero lo general, luego el detalle). Normas: <b>TRLGSS</b>, <b>Ley 47/2015</b> (Mar), <b>Ley 28/2011</b> (agrarios), <b>Ley 20/2007</b> (LETA), <b>RD 84/1996</b> (afiliación), <b>Decreto 298/1973</b> (carbón).',secs:[
+{id:'e2a',ico:'🗺️',t:'El sistema y su campo de aplicación',pg:[1,6],c:'#1cb0f6',h:`
+<div class="ap-lead">El <b>campo de aplicación</b> es el conjunto de personas que entran en el sistema, con sus derechos y obligaciones. El sistema se organiza en un <b>Régimen General</b> (art. <b>9</b>) y <b>Regímenes Especiales</b> (art. <b>10</b>), y estos pueden tener <b>sistemas especiales</b> (art. <b>11</b>).</div>
+<div class="ap-sch" data-t="Composición del sistema"><div class="ap-tree"><span class="r">Sistema de SS</span><ul>
+<li><b class="nd">Nivel contributivo</b> españoles y extranjeros que residan legalmente y trabajen en España<ul>
+<li><b class="nd hot">Régimen General</b> cuenta ajena <b>≥ 16 años</b> (arts. 136-137) · sistemas especiales: agrarios, hogar…</li>
+<li><b class="nd">Regímenes Especiales</b> (art. 10)<ul><li><b class="nd">RETA</b> autónomos <b>≥ 18 años</b> · sistema especial agrario (SETA)</li><li><b class="nd">REMar</b> trabajadores del mar (ISM)</li><li><b class="nd">REMC</b> minería del carbón</li><li><b class="nd">Estudiantes</b> (Seguro Escolar)</li><li>Funcionarios: MUFACE, ISFAS, MUGEJU (externos)</li></ul></li></ul></li>
+<li><b class="nd">Nivel no contributivo</b> residentes en España · prestaciones uniformes (IMSERSO o CCAA)</li></ul></div></div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>Especial INTERNO</h6><p>Lo gestiona la propia SS: <b>RETA, Mar y Carbón</b> (los que estudiamos).</p></div><div style="--k:#8aa0ab"><h6>Especial EXTERNO</h6><p>Mutualidades: <b>MUFACE</b> (RDLeg 4/2000), <b>ISFAS</b> (RDLeg 1/2000), <b>MUGEJU</b> (RDLeg 3/2000).</p></div></div>
+<div class="ap-k"><div><b>16</b><span>años: cuenta ajena (RG)</span></div><div><b>18</b><span>años: autónomos (RETA)</span></div><div><b>1-1-2011</b><span>nuevos funcionarios de Clases Pasivas → RG</span></div><div><b>Art. 7.5</b><span>se puede excluir el trabajo <b>marginal</b></span></div></div>
+<div class="ap-mn">Artículos en cadena: <b>7</b> campo · <b>8</b> prohibición de inclusión múltiple · <b>9</b> Régimen General · <b>10</b> especiales · <b>11</b> sistemas especiales.</div>
+<div class="ap-prof">Trampa de matiz que gusta al tribunal: «todos los funcionarios de Justicia son régimen especial» es <b>falso</b>: los <b>interinos</b> son Régimen General. Ante «¿cuál NO es…?», piensa la contraria.</div>`},
+{id:'e2b',ico:'👔',t:'Régimen General: incluidos y asimilados',pg:[7,13],c:'#58cc02',h:`
+<div class="ap-lead">Entran los trabajadores por <b>cuenta ajena</b> mayores de <b>16 años</b> y los <b>asimilados</b> (art. <b>136</b>); las exclusiones, en el art. <b>137</b>.</div>
+<div class="ap-sch" data-t="Asimilados a cuenta ajena (ejemplos)"><div class="ap-tree"><span class="r">Asimilados</span><ul>
+<li><b class="nd">Consejeros y administradores</b> de sociedades de capital con funciones de dirección, sin control: <b>sin desempleo ni FOGASA</b></li>
+<li><b class="nd">Socios trabajadores</b> de sociedades laborales con dirección: sin desempleo ni FOGASA, salvo que haya <b>≤ 25 socios</b> (Ley 44/2015)</li>
+<li><b class="nd">Cargos de corporaciones locales</b> con dedicación exclusiva o parcial</li>
+<li><b class="nd">Personal de notarías</b> y registros</li>
+<li>Presos que trabajan, desempleados en <b>colaboración social</b>, <b>becarios</b> de investigación</li></ul></div></div>
+<h5>🎭 Artistas en espectáculos públicos</h5>
+<div class="ap-k"><div><b>60 años</b><span>jubilación con <b>8 %</b> por año de anticipación</span></div><div><b>8 en 21</b><span>cantantes, bailarines y trapecistas: a los 60 sin reducción</span></div><div><b>Art. 249 ter</b><span>situación de inactividad (voluntaria)</span></div><div><b>9 meses</b><span>subsidio a embarazada o lactante en inactividad (100 %)</span></div></div>
+<div class="ap-c"><h6>Inactividad de artistas</h6>Requisito: <b>20 días</b> de alta con actuación en los <b>12 meses</b> anteriores y retribución > <b>2 × SMI</b> mensual. Cotiza el artista: base mínima del <b>grupo 7</b> al <b>11,50 %</b>. Baja de oficio si no paga <b>2 mensualidades</b> seguidas.</div>
+<div class="ap-mn">«<b>20 días · 12 meses · 2 SMI · 11,50 % · grupo 7 · 2 mensualidades · 9 meses</b>». Las trampas cambian una pieza: 30 días, 24 meses, 3 SMI…</div>
+<div class="ap-2"><div class="ap-c"><h6>Representantes de comercio</h6>Base del <b>grupo 5</b>.</div><div class="ap-c"><h6>Taurinos</h6>Declaración de permanencia en los <b>primeros 15 días</b> de cada año.</div></div>`},
+{id:'e2c',ico:'🔁',t:'Integraciones, exclusiones y otras reglas',pg:[14,19],c:'#ff9600',h:`
+<div class="ap-lead">Muchos antiguos regímenes especiales ya se integraron. Paco preguntó en clase las <b>fechas</b>.</div>
+<div class="ap-sch" data-t="Cronología de integraciones"><div class="ap-fl">
+<div><b>1-1-1987</b> · RD 2621/1986: ferroviarios, artistas, toreros, representantes de comercio y futbolistas → <b>Régimen General</b> · escritores de libros → <b>RETA</b></div><i></i>
+<div><b>1-1-2008</b> · Ley 18/2007: agrarios por <b>cuenta propia</b> → RETA (SETA, único sistema especial del RETA)</div><i></i>
+<div><b>1-1-2012</b> · <b>empleados de hogar</b> (DA 39.ª Ley 27/2011) y agrarios por <b>cuenta ajena</b> (Ley 28/2011) → sistemas especiales del <b>RG</b></div></div></div>
+<h5>❌ Excluidos del Régimen General (art. 137)</h5>
+<div class="ap-chips"><span class="hot">Trabajos amistosos, benévolos o de buena vecindad</span><span>Trabajo marginal</span><span>Profesores universitarios eméritos</span><span class="hot">Cónyuge y parientes hasta 2.º grado que convivan y estén a cargo del empresario</span></div>
+<div class="ap-prof">Amistoso = echar una mano <b>sin cobrar</b>, aunque sea un desconocido. Marginal: ni por dinero ni por horas es medio de vida (20 € al mes…). Los familiares del autónomo (art. 12.1) van al <b>RETA</b> si <b>conviven y dependen</b> de él: muy importante para casos prácticos.</div>
+<div class="ap-2"><div class="ap-c"><h6>🚫 Art. 8 · Inclusión múltiple</h6>Nadie puede estar incluido por el <b>mismo trabajo</b> en el sistema y en otro régimen de previsión. Por trabajos distintos, sí.</div><div class="ap-c"><h6>🔁 Cómputo recíproco</h6>Cotizaciones <b>no superpuestas</b> en varios regímenes se suman; reconoce la prestación el régimen de las <b>últimas</b>.</div></div>
+<table><tr><td><b>Art. 7.1</b></td><td>extranjeros legales equiparados en el nivel contributivo</td></tr><tr><td><b>Art. 7.4</b></td><td>deportistas de alto nivel</td></tr><tr><td><b>Art. 13</b></td><td>discapacitados en centros especiales de empleo: cuenta ajena</td></tr><tr><td><b>Art. 14</b></td><td>cooperativas de trabajo asociado: la cooperativa <b>opta</b> (asimilados o RETA) · Ley 27/1999</td></tr></table>`},
+{id:'e2d',ico:'🧑‍💻',t:'RETA: quién es autónomo',pg:[20,24],c:'#ce82ff',h:`
+<div class="ap-lead">Autónomo: actividad <b>habitual, personal y directa</b>, por cuenta propia, fuera de la dirección de otro y a título <b>lucrativo</b> (art. 1.1 LETA). Mayor de <b>18 años</b>. RETA creado por el <b>Decreto 2530/1970</b>.</div>
+<div class="ap-sch" data-t="Control efectivo de la sociedad (art. 305.2)"><div class="ap-vs">
+<div style="--k:#ce82ff"><h6>Se presume si…</h6><ul><li>la mitad del capital es de familiares que conviven, hasta <b>2.º grado</b></li><li>tiene <b>1/3</b> del capital</li><li>tiene <b>1/4</b> y funciones de <b>dirección</b></li><li>con <b>la mitad</b> o más: en todo caso</li></ul></div>
+<div style="--k:#1cb0f6"><h6>Entonces…</h6><ul><li>Consejero con control y dirección → <b>RETA</b></li><li>Socio de sociedad laboral con ≥ <b>50 %</b> con familiares → RETA</li><li>Sin control → RG asimilado</li></ul></div></div></div>
+<div class="ap-c"><h6>👨‍👦 Art. 12.2 · El autónomo contrata a sus hijos</h6>Como cuenta ajena si son <b>menores de 30</b> años (aunque convivan; <b>sin desempleo</b>) o mayores de 30 con especiales dificultades: discapacidad física o sensorial <b>≥ 33 % y &lt; 65 %</b> (alta por primera vez) o ≥ 65 %.</div>
+<div class="ap-star"><b>75 %</b><span>de los ingresos de un solo cliente: <b>TRADE</b> (autónomo económicamente dependiente, art. 11 LETA). Cubre obligatoriamente <b>IT y contingencias profesionales</b> (RD 197/2009).</span></div>
+<div class="ap-k"><div><b>Ley 6/2017</b><span>Reformas Urgentes del Trabajo Autónomo</span></div><div><b>RDL 13/2022</b><span>cotización por ingresos reales</span></div></div>
+<div class="ap-prof">Socios de sociedades de capital que solo <b>administran su patrimonio</b> no van a ningún régimen. Los <b>religiosos</b> de la Iglesia Católica pueden entrar en el RETA si no deben ir a otro.</div>`},
+{id:'e2e',ico:'⚓',t:'Mar y Carbón: quién entra',pg:[25,33],c:'#00b386',h:`
+<div class="ap-lead">El <b>REMar</b> se rige por la <b>Ley 47/2015</b> y lo gestiona el <b>ISM</b>. El <b>REMC</b> (minería del carbón), por el <b>Decreto 298/1973</b>.</div>
+<div class="ap-vs"><div style="--k:#00b386"><h6>⚓ REMar</h6><ul><li>Campo: <b>art. 2</b> Ley 47/2015 · cuenta ajena art. 3 · propia art. 4</li><li>Extracción de productos del mar: solo <b>cuenta ajena</b></li><li>Cuenta propia: mariscadores, percebeiros…</li><li><b class="nd">Estibadores</b> portuarios → REMar</li><li>Jubilación: RD 1311/2007</li></ul></div>
+<div style="--k:#8aa0ab"><h6>⛏️ REMC</h6><ul><li>Origen: Decreto de <b>28-3-1933</b></li><li>Provisional: Decreto 574/1967 · definitivo: 384/1969</li><li>Vigente: <b>Decreto 298/1973</b> + OM 3-4-1973</li></ul></div></div>
+<div class="ap-sch" data-t="Historia del ISM"><div class="ap-fl"><div><b>1919</b> Caja central de crédito marítimo y pesquero</div><i></i><div><b>Ley de 18-10-1941</b>: constituye el ISM</div><i></i><div>RDL 36/1978: entidad gestora</div><i></i><div>Convenio OIT <b>188</b> (pesca), en vigor el <b>29-2-2024</b></div></div></div>
+<div class="ap-c">Reglamentos de referencia: cotización <b>RD 2064/1995</b> · recaudación <b>RD 1415/2004</b>.</div>`},
+{id:'e2f',ico:'🧾',t:'RETA: altas, bajas y cotización',pg:[34,51],c:'#ffc800',h:`
+<div class="ap-lead">El autónomo se da de alta <b>él mismo</b> (art. 307), <b>antes</b> de empezar, y cotiza según sus <b>rendimientos netos</b> previstos desde el <b>1-1-2023</b> (art. 308).</div>
+<div class="ap-sch" data-t="Altas y bajas en el RETA"><div class="ap-vs">
+<div style="--k:#58cc02"><h6>ALTA</h6><ul><li>Con <b>antelación</b> al inicio (desde 2018)</li><li><b class="nd">Hasta 3 altas/año</b> en plazo: efectos desde que se cumplen los requisitos</li><li>4.ª en adelante o fuera de plazo: <b>día 1 del mes</b></li></ul></div>
+<div style="--k:#ff4b4b"><h6>BAJA y variaciones</h6><ul><li><b class="nd">6 días naturales</b> tras el cese</li><li><b class="nd">3 bajas/año</b> con efectos desde el cese</li><li>4.ª en adelante: <b>último día del mes</b></li><li>Fuera de plazo: sigue cotizando, pero no cuenta como alta para prestaciones</li></ul></div></div></div>
+<div class="ap-prof">«<b>Afiliación + hasta 3 altas al año</b> → desde que se cumplen los requisitos; a partir de la 4.ª, día 1 del mes». Pregunta típica.</div>
+<h5>💶 Cotización por rendimientos</h5>
+<div class="ap-fl"><div>Prevé sus rendimientos netos → elige base dentro de su <b>tramo</b> (tabla general o reducida)</div><i>al año siguiente, con Hacienda</i><div><b>Regularización</b>: si cotizó de menos, paga hasta el <b>último día del mes siguiente</b> sin recargo; si de más, devolución de oficio antes del <b>30 de abril</b></div></div>
+<div class="ap-k"><div><b>28,30 %</b><span>comunes</span></div><div><b>1,30 %</b><span>profesionales (IT 0,66 + IMS 0,64)</span></div><div><b>0,90 %</b><span>cese de actividad</span></div><div><b>0,90 %</b><span>MEI 2026</span></div><div><b>0,10 %</b><span>formación profesional</span></div><div><b>5.101,20 €</b><span>base máxima 2026</span></div></div>
+<div class="ap-c"><h6>IT y mutua</h6>IT, AT/EP y cese: <b>obligatorios</b> (salvo pluriactividad: renuncia antes del <b>1 de octubre</b>, efectos 1 de enero; volver a optar tras <b>1 año</b>). Adhesión a la mutua hasta el <b>31-12</b>, prorrogable.</div>
+<div class="ap-c"><h6>Cuota reducida por inicio</h6><b>12 meses</b> (ampliable otros 12) si no estuvo de alta en los <b>2 años</b> anteriores (3 si ya la disfrutó). Discapacidad ≥ 33 % o víctimas de violencia: <b>24 + 36</b> meses. La «tarifa plana» se derogó el 1-1-2023.</div>`},
+{id:'e2g',ico:'🚢',t:'Mar y Carbón: altas y cotización',pg:[52,65],c:'#1cb0f6',h:`
+<div class="ap-lead">En el REMar, cada <b>barco</b> es un centro de trabajo con su propio código de cuenta. Se cotiza por <b>grupos</b> según el tamaño del barco, con <b>coeficientes correctores</b>.</div>
+<div class="ap-sch" data-t="Grupos del REMar"><table><tr><th>Grupo</th><th>Embarcación</th><th>Coeficiente</th></tr>
+<tr><td><b>1.º</b></td><td>más de <b>150 TRB</b> (y retribuidos por salario)</td><td>no se aplica</td></tr>
+<tr><td><b>2.º A</b></td><td><b>50,01-150</b> TRB</td><td><b>2/3</b></td></tr>
+<tr><td><b>2.º B</b></td><td><b>10,01-50</b> TRB</td><td><b>1/2</b></td></tr>
+<tr><td><b>3.º</b></td><td>hasta <b>10</b> TRB · mariscadores, percebeiros…</td><td><b>1/3</b></td></tr></table></div>
+<div class="ap-mn">Barco más pequeño → coeficiente más pequeño: <b>2/3 → 1/2 → 1/3</b>. Las <b>prestaciones</b> se calculan <b>sin</b> aplicar los coeficientes.</div>
+<div class="ap-c"><h6>⚓ Otras reglas del Mar</h6>Altas fuera de plazo por cuenta propia: <b>sin efecto retroactivo</b>. Grupo 3.º: IT común <b>con el ISM</b>. Grupo 1.º cuenta propia en IT: paga cuotas hasta pasados <b>60 días</b>. MEI <b>0,90 %</b>. Orden de bases 2026: <b>ISM/31/2026</b>.</div>
+<div class="ap-sch" data-t="Minería del carbón"><div class="ap-k"><div><b>3 días</b><span>variaciones de datos (libro; Paco dijo 6)</span></div><div><b>15 días</b><span>partes mensuales tras cada mes</span></div><div><b>60 días</b><span>sin notificación → pedir revisión a la TGSS</span></div><div><b>SMI + 1/6</b><span>tope mínimo sin remuneración</span></div></div>
+<p>Comunes: <b>bases normalizadas</b> (por categoría, especialidad y zona minera). Profesionales: base normalizada + horas extra. <b>No</b> se aplica el recargo de contratos de menos de 30 días.</p></div>`},
+{id:'e2h',ico:'🛡️',t:'RETA: prestaciones y cese de actividad',pg:[66,73],c:'#ff4b4b',h:`
+<div class="ap-lead">Mismas prestaciones que el Régimen General <b>salvo el desempleo</b>, que se sustituye por el <b>cese de actividad</b>. Hay que estar <b>al corriente</b> de cuotas.</div>
+<div class="ap-fl"><div>No está al corriente al pedir la prestación</div><i>invitación al pago</i><div>Paga en <b>30 días naturales</b> improrrogables</div><i>si paga tarde</i><div>Pagos únicos y subsidios: <b>−20 %</b></div></div>
+<div class="ap-sch" data-t="Prestaciones del autónomo"><table>
+<tr><td><b>Contingencias profesionales</b></td><td>obligatorias desde el <b>1-1-2019</b></td></tr>
+<tr><td><b>IT común</b></td><td>desde el <b>4.º día</b> · parte en <b>3 días</b> · los primeros <b>60 días</b> cotiza el autónomo</td></tr>
+<tr><td><b>Nacimiento</b></td><td>base: 6 meses anteriores ÷ <b>180</b> · parcial hasta el <b>50 %</b> (no las 6 primeras semanas)</td></tr>
+<tr><td><b>IP</b></td><td>parcial solo por <b>AT/EP</b> · total sustituible por <b>40</b> mensualidades</td></tr>
+<tr><td><b>Jubilación</b></td><td><b>sin integrar lagunas</b> · anticipada voluntaria (2 años antes) · activa <b>50 %</b> o <b>100 %</b> si contrata a un trabajador</td></tr></table></div>
+<div class="ap-prof">«RETA = <b>lagunas a cero</b>, salvo <b>6 meses</b> tras el cese de actividad» (desde 2026). Una de las peculiaridades más relevantes.</div>
+<h5>📉 Cese de actividad (Título V)</h5>
+<div class="ap-k"><div><b>12 meses</b><span>cotizados, continuados e inmediatamente anteriores</span></div><div><b>70 %</b><span>de la base reguladora</span></div><div><b>175 %</b><span>IPREM máximo (200 % 1 hijo, 225 % más)</span></div><div><b>80 / 107 %</b><span>IPREM mínimo sin / con hijos</span></div><div><b>4 a 24</b><span>meses de duración</span></div></div>
+<div class="ap-c"><h6>Motivos económicos</h6>Pérdidas > <b>10 %</b> de ingresos en un año · ejecuciones > <b>30 %</b> · reducción de plantilla ≥ <b>60 %</b> · deudas > <b>150 %</b>. Prestación <b>RED</b> de sostenibilidad: <b>50 %</b>. Primera ley: Ley 32/2010.</div>`},
+{id:'e2i',ico:'⛏️',t:'Mar y Carbón: prestaciones',pg:[74,88],c:'#8aa0ab',h:`
+<div class="ap-lead">Mismas prestaciones que el Régimen General (o el RETA si es cuenta propia) con sus peculiaridades: sobre todo la <b>jubilación anticipada con coeficientes</b>.</div>
+<div class="ap-sch" data-t="Coeficientes reductores de edad (COE)"><div class="ap-vs">
+<div style="--k:#00b386"><h6>⚓ REMar</h6><ul><li>Coeficientes <b>0,40 a 0,15</b></li><li>Máximo <b>10 años</b> de rebaja</li><li>No se aplican si se jubila desde <b>no alta</b></li><li>El tiempo rebajado cuenta como cotizado</li></ul></div>
+<div style="--k:#8aa0ab"><h6>⛏️ REMC</h6><ul><li>Coeficientes <b>0,50 a 0,05</b> (0,50 en frentes de arranque)</li><li>Nunca antes de los <b>52 años</b></li><li>Sobre tiempo <b>efectivo</b> de trabajo</li></ul></div></div></div>
+<div class="ap-ex">El coeficiente es un <b>multiplicador</b>, no un porcentaje: 20 años en interior × 0,50 = <b>10 años</b> que se puede anticipar (siempre con mínimo de 52).</div>
+<div class="ap-2"><div class="ap-c"><h6>⚓ Mar</h6>IP: dictamen del <b>EVI</b> y resuelve el director provincial del <b>ISM</b>. Desempleo para cuenta ajena de los 3 grupos. La <b>veda</b> no cuenta en los 12 meses del cese (no perjudica). Buques sanitarios <b>Juan de la Cosa</b> y <b>Esperanza del Mar</b>.</div><div class="ap-c"><h6>⛏️ Carbón</h6>Base reguladora = <b>base normalizada</b>. Silicóticos trasladados: <b>75 %</b> de la diferencia salarial. IPA o GI a los 65: <b>+20 %</b>. IP: valoración <b>conjunta</b>.</div></div>
+<div class="ap-trap">Silicosis: <b>75 %</b> (no 79 %). Coeficientes del Mar <b>0,40-0,15</b>; del Carbón <b>0,50-0,05</b>. Mínimo absoluto: <b>52 años</b>.</div>`},
+{id:'e2j',ico:'🌾',t:'Sistemas especiales y agrarios',pg:[89,96],c:'#58cc02',h:`
+<div class="ap-lead">Un <b>sistema especial</b> (art. <b>11</b>) vive dentro de un régimen con peculiaridades solo en encuadramiento, afiliación y cotización. Paco: de los pequeños basta saber que <b>existen</b>; a fondo, <b>3</b>.</div>
+<div class="ap-sch" data-t="Sistemas especiales"><div class="ap-tree"><span class="r">Sistemas especiales</span><ul>
+<li><b class="nd hot">Agrarios cuenta AJENA (SEA)</b> RG · desde 1-1-2012 (Ley 28/2011)</li>
+<li><b class="nd hot">Empleados de HOGAR (SEEH)</b> RG · desde 1-1-2012</li>
+<li><b class="nd hot">Agrarios cuenta PROPIA (SETA)</b> el único del <b>RETA</b> · 1-1-2008</li>
+<li><b class="nd">Solo saber que existen</b><ul><li>Estudios de mercado (OM 1989)</li><li>Exhibición cinematográfica, salas de fiesta (OM 1980)</li><li>Resinera (OM 1973)</li><li>Hostelería extraordinaria (OM 1973)</li><li>Frutas, hortalizas y conservas (OM 1991; campaña 1-ene a 31-dic)</li><li>Tomate fresco (OM 1976)</li></ul></li></ul></div></div>
+<div class="ap-vs"><div style="--k:#58cc02"><h6>🚜 SEA · quién entra</h6><ul><li>Labores agrarias por cuenta ajena: cultivo, ganadería, forestal, almacenar y 1.ª transformación</li><li>Pastores, guardas, riego…</li><li>❌ Familiares hasta <b>3.er grado</b> que convivan y estén a cargo</li><li>❌ Mecánicos de maquinaria alquilada, fitopatológicas</li></ul></div>
+<div style="--k:#ffc800"><h6>🌱 SETA · requisitos</h6><ul><li>≥ <b>18 años</b>, titular de explotación</li><li>≥ <b>50 %</b> de su renta de lo agrario (≥ 25 % directo)</li><li>Rendimientos ≤ <b>75 %</b> de la base máxima del RG</li><li>Hasta <b>2</b> trabajadores fijos o <b>546</b> jornadas/año</li><li>Art. <b>324</b> · cotiza <b>18,75 %</b> (120 % base mínima) · IT y AT/EP <b>voluntarias</b></li></ul></div></div>`},
+{id:'e2k',ico:'🚜',t:'Agrarios por cuenta ajena: inactividad y cotización',pg:[101,116],c:'#ff9600',h:`
+<div class="ap-lead">Lo más preguntable del SEA es la <b>inactividad</b>: meses sin trabajar en los que el trabajador sigue de alta y cotiza él.</div>
+<div class="ap-sch" data-t="Inactividad en el SEA (art. 253)"><div class="ap-fl">
+<div>Hay inactividad si las jornadas reales del mes son &lt; <b>76,67 %</b> de los días en alta (coeficiente <b>1,3636</b>)</div><i>para seguir de alta</i>
+<div>≥ <b>30 jornadas reales</b> en <b>365 días</b> continuados · pedirlo en <b>3 meses</b></div><i>en inactividad</i>
+<div>Cotiza el <b>trabajador</b>: base mínima del grupo 7 al <b>11,50 %</b></div><i>sale de oficio si</i>
+<div>No llega a 30 jornadas en 365 días o deja <b>2 mensualidades</b> sin pagar</div></div></div>
+<div class="ap-k"><div><b>12 h</b><span>alta de eventuales contratados ese mismo día</span></div><div><b>6 días</b><span>primeros de cada mes: comunicar jornadas reales</span></div><div><b>60,05 €</b><span>base mínima por jornada real 2026</span></div><div><b>73,50 %</b><span>en desempleo, de la cuota del trabajador la paga el SEPE</span></div></div>
+<div class="ap-2"><div class="ap-c"><h6>Cotización en actividad</h6>Responsable el <b>empresario</b>. FOGASA <b>0,10 %</b> (libro) · FP <b>0,18 %</b>. No se aplica el recargo de contratos &lt; 30 días.</div><div class="ap-c"><h6>Prestaciones</h6>En inactividad <b>no</b> hay IT ni riesgo en embarazo/lactancia ni profesionales. <b>Sin integración de lagunas</b>. Anticipada: <b>6</b> de los últimos <b>10</b> años en actividad.</div></div>
+<div class="ap-trap">«<b>30 jornadas en 365 días</b>» (seguir en inactividad) ≠ «<b>30 días naturales</b>» (cotización proporcional si el contrato dura menos).</div>`},
+{id:'e2l',ico:'🧹',t:'Empleados de hogar',pg:[97,100],c:'#ce82ff',h:`
+<div class="ap-lead">Servicios en el <b>hogar familiar</b> (limpieza, cuidado, jardín, chófer…) con retribución, ≥ <b>16 años</b>. Sistema especial del RG desde el <b>1-1-2012</b>; plena integración con el <b>RDL 16/2022</b>. Art. <b>250</b>; relación laboral: <b>RD 1620/2011</b>.</div>
+<div class="ap-vs"><div style="--k:#58cc02"><h6>✅ Entran</h6><ul><li>Empleador = titular del hogar</li><li>Cada hogar, su propio código de cuenta</li><li>Desde 2023, el empleado de &lt; 60 h/mes <b>ya no</b> se da de alta él mismo</li></ul></div><div style="--k:#ff4b4b"><h6>❌ No entran</h6><ul><li>Contratados por <b>empresas</b> o ETT</li><li>Parientes hasta 2.º grado que convivan</li><li>Ayuda amistosa, au pair</li><li>Cuidadores de <b>dependencia</b> (Ley 39/2006)</li></ul></div></div>
+<div class="ap-sch" data-t="Cotización y prestaciones del hogar"><div class="ap-k"><div><b>28,30 %</b><span>comunes (23,60 + 4,70)</span></div><div><b>1,50 %</b><span>profesionales, epígrafe 97</span></div><div><b>0,20 %</b><span>FOGASA</span></div><div><b>−20 %</b><span>reducción en comunes</span></div><div><b>−80 %</b><span>bonificación en desempleo y FOGASA</span></div><div><b>45 / 30 %</b><span>bonificación alternativa por renta (familias numerosas desde 1-4-2023)</span></div></div>
+<table><tr><td><b>IT común</b></td><td>desde el <b>4.º día</b> · del 4.º al 8.º paga el <b>empleador</b> · desde el 9.º, INSS o Mutua (pago directo)</td></tr><tr><td><b>IT profesional</b></td><td>desde el día siguiente</td></tr><tr><td><b>Desempleo</b></td><td>desde el <b>9-9-2022</b> (RDL 16/2022); cotización desde 1-10-2022</td></tr><tr><td><b>Lagunas</b></td><td>se integran (no se aplicaba entre 2012 y 2023)</td></tr><tr><td><b>No se aplica</b></td><td>recargo por falta de medidas de seguridad</td></tr></table></div>`},
+{id:'e2m',ico:'🎒',t:'Seguro Escolar',pg:[0,0],c:'#ffc800',h:`
+<div class="ap-lead">Régimen Especial de <b>Estudiantes</b> (art. <b>10.2.d</b> TRLGSS, <b>Ley de 17-7-1953</b>). Lo gestiona y paga el <b>INSS</b>. Paco: en una convocatoria preguntaron <b>cómo se cotiza</b>.</div>
+<div class="ap-star"><b>2,24 €</b><span>por curso: <b>50 %</b> el estudiante y <b>50 %</b> la Administración educativa (RD 1633/1985). Una sola cuota aunque se matricule en varios centros.</span></div>
+<div class="ap-sch" data-t="Quién está protegido"><div class="ap-k"><div><b>&lt; 28</b><span>años</span></div><div><b>3.º ESO</b><span>en adelante: Bachillerato, FP, universidad, doctorado</span></div><div><b>Españoles</b><span>+ hispanoamericanos, portugueses, filipinos… por tratado</span></div></div>
+<div class="ap-fl"><div><b>Matrícula</b> = afiliación y alta</div><i>mes siguiente al cierre de matrícula</i><div>El centro envía la relación de alumnos a la TGSS e ingresa las cuotas en <b>1 mes</b></div></div></div>
+<div class="ap-vs"><div style="--k:#ff4b4b"><h6>Accidente escolar</h6><ul><li>Asistencia sanitaria</li><li>Pensión vitalicia por <b>gran invalidez para los estudios</b></li><li>Sepelio</li></ul></div><div style="--k:#1cb0f6"><h6>Enfermedad</h6><ul><li>Si no la cubre otra vía: hospitalización, farmacia…</li></ul></div><div style="--k:#ce82ff"><h6>Infortunio familiar</h6><ul><li><b class="nd">Exclusivo</b> de este régimen: muere el cabeza de familia o ruina familiar</li></ul></div></div>
+<div class="ap-c">Carencia general: <b>1 año</b> (no en accidente). Incompatible con la misma prestación como trabajador: se paga la diferencia. Fechas: Estatutos 1953 · Neuropsiquiatría 1958 · FP 1971 · Pacto de Toledo pidió revisarlo en <b>2011</b>.</div>`}
+]};
+Object.assign(APX_FIX,{e2_5:'e2e',e2_6:'e2e',e2_62:'e2e',e2_63:'e2e',e2_143:'e2f',e2_145:'e2g',e2_132:'e2f',e2_45:'e2m',e2_46:'e2m',e2_517:'e2l',e2_518:'e2l',e2_519:'e2l',e2_520:'e2l',e2_521:'e2l',e2_522:'e2l',e2_523:'e2l',e2_525:'e2l',e2_526:'e2l',e2_527:'e2l',e2_528:'e2l',e2_529:'e2l',e2_313:'e2l',e2_314:'e2l',e2_315:'e2l',e2_316:'e2l',e2_317:'e2l',e2_318:'e2l',e2_319:'e2l',e2_320:'e2l',e2_321:'e2l',e2_311:'e2j',e2_312:'e2j',e2_60:'e2d',e2_61:'e2d'});
+for(let i=401;i<=422;i++)APX_FIX['e2_'+i]='e2m';
+/* ===== ESPECÍFICO TEMA 3 · Afiliación, altas, bajas, convenio especial e inscripción de empresas (libro Adams 3-1 a 3-30 + clase 2 de Paco) ===== */
+APX.e3={prof:'Paco',intro:'Arts. <b>15-17</b> y <b>166</b> TRLGSS · <b>RD 84/1996</b> (Reglamento de inscripción de empresas, afiliación, altas, bajas y variaciones) · <b>Orden TAS/2865/2003</b> (convenio especial). Tema de <b>plazos</b>: aquí se cruzan 3, 6, 45, 60 y 90 días.',secs:[
+{id:'e3a',ico:'🪪',t:'Afiliación',pg:[1,6],c:'#1cb0f6',h:`
+<div class="ap-lead">La afiliación (art. <b>6 RD 84/1996</b>) es el acto por el que la <b>TGSS</b> reconoce que una persona entra en el sistema cuando trabaja <b>por primera vez</b>. Se hace <b>una vez en la vida</b>.</div>
+<div class="ap-k"><div><b>Obligatoria</b><span>&nbsp;</span></div><div><b>Única</b><span>para toda la vida y todo el sistema</span></div><div><b>Vitalicia</b><span>&nbsp;</span></div><div><b>Exclusiva</b><span>&nbsp;</span></div></div>
+<div class="ap-sch" data-t="De NUSS a NAF"><div class="ap-fl"><div>Se asigna el <b>Número de Seguridad Social</b> (NUSS)</div><i>al trabajar por primera vez</i><div>Se convierte automáticamente en <b>Número de Afiliación</b> (NAF)</div></div>
+<div class="ap-chips"><span class="hot">TA.1 afiliación</span><span class="hot">TA.2 altas y bajas</span><span class="hot">TA.6 inscripción de empresas</span></div></div>
+<div class="ap-2"><div class="ap-c"><h6>✏️ Variaciones</h6>Cambios en los datos de afiliación: <b>3 días naturales</b>.</div><div class="ap-c"><h6>💸 Afiliación indebida</h6>Se devuelven cuotas de los últimos <b>4 años</b>, descontando prestaciones (salvo mala fe).</div></div>
+<div class="ap-mn">TA.<b>1</b> = la <b>1.ª</b> vez (afiliación) · TA.<b>2</b> = entrar y salir (alta y baja) · TA.<b>6</b> = la empresa.</div>`},
+{id:'e3b',ico:'⬆️',t:'Altas y bajas',pg:[7,14],c:'#58cc02',h:`
+<div class="ap-lead">El empresario da de <b>alta previa</b> antes de empezar a trabajar y la <b>baja</b> en los días siguientes al cese. Si no lo hace, la ley protege al trabajador con el <b>alta de pleno derecho</b>.</div>
+<div class="ap-sch" data-t="Plazos de altas y bajas (RG y RETA)"><div class="ap-vs">
+<div style="--k:#58cc02"><h6>ALTA</h6><p><span class="big">≤ 60 días</span>naturales antes del inicio</p><p>Efectos: desde el <b>inicio</b> de la actividad (si se comunica que no empieza, no surte efecto)</p></div>
+<div style="--k:#ff4b4b"><h6>BAJA</h6><p><span class="big">6 días</span>naturales tras el cese</p><p>En plazo: se deja de cotizar el día del <b>cese</b>. Fuera de plazo: hasta que la TGSS lo conoce</p></div>
+<div style="--k:#ffc800"><h6>VARIACIÓN</h6><p><span class="big">3 días</span>naturales</p><p>Fuera de plazo con efecto en la cotización: se retrotrae como máximo <b>4 años</b></p></div></div></div>
+<div class="ap-prof">Baja en <b>6 días</b>: Paco insiste en que se amplió de 3 a 6 (el libro aún pone 3; <b>prevalece el profesor</b>). Se cuentan todos los días, festivos incluidos.</div>
+<div class="ap-k"><div><b>45 días</b><span>tiene la TGSS para contestar</span></div><div><b>4 años</b><span>conservar la documentación</span></div><div><b>Dtor. Gral. TGSS</b><span>puede autorizar otros plazos</span></div></div>
+<div class="ap-vs"><div style="--k:#ce82ff"><h6>Alta de pleno derecho (166.4)</h6><p>Si el empresario incumple, el trabajador está de alta para: <b>AT/EP</b>, <b>desempleo</b>, riesgos en embarazo y lactancia y <b>asistencia sanitaria</b>. ❌ No para jubilación.</p></div><div style="--k:#1cb0f6"><h6>Alta especial (166.7)</h6><p>Durante la <b>huelga</b> o el cierre patronal se mantiene el alta.</p></div></div>
+<div class="ap-trap"><b>Pluriempleo</b> = varias empresas en el <b>mismo</b> régimen. <b>Pluriactividad</b> = regímenes <b>distintos</b>. Los <b>taurinos</b> no siguen los plazos de alta previa.</div>`},
+{id:'e3c',ico:'🤝',t:'Convenio especial',pg:[15,22],c:'#ff9600',h:`
+<div class="ap-lead">Quien deja de estar de alta puede seguir cotizando por su cuenta para no perder derechos: es el <b>convenio especial</b> (Orden <b>TAS/2865/2003</b>).</div>
+<div class="ap-sch" data-t="Del cese al convenio"><div class="ap-fl">
+<div>Requisito: <b>1.080 días</b> cotizados en los <b>12 años</b> anteriores a la baja</div><i>plazo para pedirlo</i>
+<div><b>1 año</b> desde la baja, en la Dirección Provincial de la TGSS</div><i>la TGSS resuelve</i>
+<div>En <b>3 meses</b> · si no contesta, <b>silencio positivo</b></div><i>se entiende suscrito</i>
+<div>Si no se opone hasta el <b>último día del mes siguiente</b> a la notificación</div></div></div>
+<div class="ap-vs"><div style="--k:#58cc02"><h6>Pedido en ≤ 90 días</h6><p>Efectos desde el <b>día siguiente a la baja</b> (o, si lo elige, desde la solicitud)</p></div><div style="--k:#ff9600"><h6>Pedido después</h6><p>Efectos desde la <b>solicitud</b></p></div></div>
+<h5>¿Por qué base cotiza?</h5>
+<table><tr><td><b>Máxima</b> del grupo</td><td>si cotizó por ella <b>24 meses</b> en los últimos <b>5 años</b></td></tr><tr><td><b>Promedio</b></td><td>bases de comunes de los 12 meses anteriores ÷ 12</td></tr><tr><td><b>Mínima</b></td><td>la base mínima del <b>RETA</b></td></tr><tr><td><b>Tipo</b></td><td><b>28,30 %</b> · meses incompletos: cuota ÷ 30 × días</td></tr></table>
+<div class="ap-k"><div><b>10 días</b><span>comunicar suspensión o cambios</span></div><div><b>55 años</b><span>convenio en ERE · la empresa cotiza hasta los 61-63</span></div><div><b>+90 días</b><span>en el extranjero: no extingue el convenio</span></div></div>
+<div class="ap-c">Se <b>suspende</b> si vuelve a trabajar con una base <b>inferior</b> a la del convenio. Prácticas formativas anteriores a 2024: <b>Orden ISM/386/2024</b>.</div>`},
+{id:'e3d',ico:'🔄',t:'Situaciones asimiladas al alta',pg:[23,24],c:'#ce82ff',h:`
+<div class="ap-lead">Hay situaciones en las que no trabajas pero la ley te trata <b>como si estuvieras de alta</b> (art. <b>166</b> TRLGSS y art. <b>36</b> RD 84/1996).</div>
+<div class="ap-trap">No valen para <b>contingencias profesionales</b> ni para <b>riesgos durante el embarazo y la lactancia</b>: esas exigen alta real.</div>
+<div class="ap-k"><div><b>90 en 365</b><span>días en alta para seguir con asistencia sanitaria tras la baja</span></div><div><b>90 días</b><span>RETA: asimilado al alta tras el último día del mes de la baja</span></div></div>
+<div class="ap-c">Ejemplos: desempleo con prestación, excedencia por cuidado de hijos, convenio especial, traslado al extranjero… Relaciones especiales citadas: deportistas (<b>RD 1006/1985</b>) y artistas (<b>RD 1435/1985</b>).</div>`},
+{id:'e3e',ico:'🏢',t:'Inscripción de empresas y mutuas',pg:[25,30],c:'#00b386',h:`
+<div class="ap-lead">Antes de contratar, el empresario se <b>inscribe</b> en la TGSS (modelo <b>TA.6</b>) y recibe su <b>código de cuenta de cotización</b> (CCC). Puede ser empresario cualquier persona, <b>aunque no tenga ánimo de lucro</b>.</div>
+<div class="ap-star"><b>CCC</b><span>El número de inscripción del empresario coincide con su <b>primer y principal</b> código de cuenta de cotización.</span></div>
+<div class="ap-sch" data-t="Asociación con una mutua (AT/EP)"><div class="ap-fl"><div>Documento de asociación: <b>1 año</b>, vence a fin de mes</div><i>prórroga automática</i><div>Para cambiar: avisar a la mutua <b>1 mes</b> antes del vencimiento y a la TGSS <b>10 días</b> antes</div><i></i><div>Un cese de la empresa de <b>5 días hábiles</b> interrumpe la prórroga</div></div></div>
+<div class="ap-2"><div class="ap-c"><h6>✏️ Variaciones del empresario</h6><b>3 días naturales</b>.</div><div class="ap-c"><h6>🌍 Personal en el extranjero</h6>Empresario: el <b>departamento</b> que le paga los haberes.</div></div>
+<div class="ap-mn">Los plazos del tema en una línea: <b>3</b> variación · <b>6</b> baja · <b>10</b> convenio y mutua · <b>45</b> TGSS contesta · <b>60</b> alta previa · <b>90</b> convenio con efectos desde la baja.</div>`}
+]};
+Object.assign(APX_FIX,{e3_47:'e3d',e3_55:'e3e'});
+/* ===== ESPECÍFICO TEMA 4 · La cotización (libro Adams 4-1 a 4-51 + clases 3 y 4 de Paco, 15 y 22-oct) ===== */
+APX.e4={prof:'Paco',intro:'Arts. <b>15-24</b> y <b>141-151</b> TRLGSS · <b>RD 2064/1995</b> (Reglamento de cotización) · bases y tipos 2026: <b>RDL 3/2026</b> y Orden <b>PJC/297/2026</b>. Paco: la clase del 15-oct es «la más importante»; la <b>tabla de tipos</b> sí hay que sabérsela, la de bases hay que <b>entenderla</b>.',secs:[
+{id:'e4a',ico:'💶',t:'Qué es cotizar y quién está obligado',pg:[1,3],c:'#1cb0f6',h:`
+<div class="ap-lead">Cotizar es aportar <b>cuotas</b> al sistema para poder recibir prestaciones. Es el recurso <b>más importante</b> de la SS, pero no el único (art. <b>109</b>: aportaciones del Estado, cuotas, recargos y sanciones, rentas del patrimonio…).</div>
+<div class="ap-sch" data-t="Los sujetos de la cotización"><div class="ap-vs">
+<div style="--k:#1cb0f6"><h6>Sujeto ACTIVO</h6><p>La <b>TGSS</b>: quien <b>recibe</b>, no quien paga.</p></div>
+<div style="--k:#58cc02"><h6>OBLIGADOS (art. 141)</h6><p><b>Empresario y trabajador</b>, los dos.</p></div>
+<div style="--k:#ff9600"><h6>RESPONSABLE (art. 142)</h6><p>Solo el <b>empresario</b>: ingresa su parte y la del trabajador, que descuenta en nómina.</p></div></div></div>
+<div class="ap-trap">Si el empresario no descuenta la parte del trabajador en la nómina <b>de ese mes</b>, ya no puede hacerlo después y la paga él entera.</div>
+<h5>Vida de la obligación</h5>
+<div class="ap-fl"><div><b>Nace</b> con el inicio del trabajo (aunque no haya alta)</div><i>se mantiene</i><div>En situaciones asimiladas (IT, convenio, desempleo). Se <b>suspende</b> en <b>huelga</b> y cierre patronal</div><i>se extingue</i><div>Con el cese, si la baja se comunica en <b>6 días naturales</b>; si no, hasta la comunicación</div><i>prescribe</i><div>A los <b>4 años</b> (art. 24); se interrumpe si la TGSS reclama</div></div>
+<div class="ap-c"><h6>Quién cotiza en casos especiales</h6>Convenio especial por <b>ERE</b>: el empresario hasta los <b>61</b> (causas económicas) o <b>63</b> años. Subsidio de desempleo de <b>mayores de 52</b>: el SEPE cotiza por jubilación.</div>
+<div class="ap-mn">«<b>6 días</b>» a secas son <b>hábiles</b>; para ser naturales la norma lo tiene que decir. En la baja son 6 días <b>naturales</b>.</div>`},
+{id:'e4b',ico:'🧾',t:'Liquidación de cuotas',pg:[8,12],c:'#00b386',h:`
+<div class="ap-lead">Cada <b>mes natural</b> se liquida lo que hay que pagar (art. <b>22</b>). Hay tres sistemas, según <b>quién calcula</b>.</div>
+<div class="ap-sch" data-t="Los 3 sistemas de liquidación"><div class="ap-vs">
+<div style="--k:#8aa0ab"><h6>AUTOLIQUIDACIÓN</h6><ul><li>Calcula el <b>empresario</b></li><li>Hasta el <b>último</b> día natural del plazo</li><li>Casi en desuso</li></ul></div>
+<div style="--k:#00b386"><h6>LIQUIDACIÓN DIRECTA</h6><ul><li>Calcula la <b>TGSS</b> si se lo piden</li><li>Hasta el <b>penúltimo</b> día natural</li><li>Datos insuficientes: aviso en <b>48 h</b></li><li>La más usada (desde <b>2014</b>)</li></ul></div>
+<div style="--k:#ce82ff"><h6>SIMPLIFICADA</h6><ul><li>La TGSS, <b>de oficio</b>, si el alta fue en plazo</li><li>RETA, Mar, hogar, agrarios en inactividad, Seguro Escolar, convenios especiales</li></ul></div></div></div>
+<div class="ap-mn"><b>Auto</b> → último día · <b>Directa</b> → penúltimo (deja un día a la TGSS).</div>
+<div class="ap-k"><div><b>Mes natural</b><span>periodo de liquidación</span></div><div><b>Prorrateo</b><span>pagas extra entre los 12 meses</span></div><div><b>Conjunta</b><span>desempleo, FOGASA y FP se liquidan con la cuota</span></div></div>
+<div class="ap-c">Si en mayo cobras un atraso de enero no se «viaja atrás»: se hace una <b>liquidación complementaria</b>.</div>`},
+{id:'e4c',ico:'📊',t:'Bases de cotización',pg:[15,20],c:'#ffc800',h:`
+<div class="ap-lead">La base es la <b>remuneración total</b> del mes (dinero y especie, con las pagas extra <b>prorrateadas</b>), ajustada a los topes de su <b>grupo</b> (art. <b>147</b>).</div>
+<div class="ap-sch" data-t="Las 4 bases"><div class="ap-fl">
+<div><b>① Comunes</b>: remuneración mensual + prorrata de pagas, sin horas extra</div><i>+ horas extra</i>
+<div><b>② Profesionales</b> (AT/EP) = ① + horas extra</div><i>igual que ②</i>
+<div><b>③ Recaudación conjunta</b>: desempleo, FOGASA y FP</div><i>aparte</i>
+<div><b>④ Horas extra</b>: lo cobrado por ellas ese mes</div></div></div>
+<div class="ap-vs"><div style="--k:#58cc02"><h6>✅ Entra</h6><ul><li>Salario, pluses, bonus</li><li>Especie: coste medio (préstamos: la diferencia de interés)</li><li>Cheques, acciones, planes de pensiones</li></ul></div><div style="--k:#ff4b4b"><h6>❌ No entra (o en parte)</h6><ul><li>Dietas: solo lo no exento en IRPF</li><li>Indemnizaciones por muerte, traslado o despido hasta la cuantía legal</li><li>Prestaciones de la SS</li><li>Cursos ligados al puesto</li></ul></div></div>
+<h5>Topes 2026</h5>
+<div class="ap-k"><div><b>5.101,20 €</b><span>base máxima/mes (170,04 €/día)</span></div><div><b>SMI + 1/6</b><span>tope mínimo general</span></div><div><b>11 grupos</b><span>7 mensuales + 4 diarios</span></div></div>
+<table><tr><th>Grupo</th><th>Mínima (libro)</th><th>Orden PJC/297/2026</th></tr><tr><td>1 Ingenieros y licenciados</td><td>1.929,00</td><td>1.989,30</td></tr><tr><td>2 Ingenieros técnicos</td><td>1.599,60</td><td>1.649,70</td></tr><tr><td>3 Jefes administrativos</td><td>1.391,70</td><td>1.435,20</td></tr><tr><td>4-7 (5 = oficiales administrativos)</td><td>1.381,20</td><td>1.424,40</td></tr><tr><td>8-11 (€/día)</td><td>46,04</td><td>47,48</td></tr></table>
+<div class="ap-prof">El libro trae las mínimas del RDL 3/2026; la <b>Orden PJC/297/2026</b> (BOE 31-3-2026) las subió y Paco la da por buena. Si te preguntan «según el libro», usa la columna del libro. El tope máximo sube como las pensiones.</div>
+<div class="ap-ex">Grupo 3: sale 2.000 € → cotizas por 2.000. Sale 7.000 € → por <b>5.101,20</b>. Sale 800 € → por la <b>mínima</b> del grupo.</div>`},
+{id:'e4d',ico:'📈',t:'Tipos de cotización 2026',pg:[21,24],c:'#ff4b4b',h:`
+<div class="ap-lead">Esta tabla <b>sí hay que sabérsela</b>. Cuota = <b>base × tipo</b> − bonificaciones.</div>
+<div class="ap-sch" data-t="Tipos 2026"><table><tr><th>Concepto</th><th>Empresa</th><th>Trab.</th><th>Total</th></tr>
+<tr><td>Contingencias comunes</td><td>23,60</td><td>4,70</td><td><b>28,30</b></td></tr>
+<tr><td>MEI</td><td>0,75</td><td>0,15</td><td><b>0,90</b></td></tr>
+<tr><td>Desempleo indefinido</td><td>5,50</td><td>1,55</td><td><b>7,05</b></td></tr>
+<tr><td>Desempleo temporal</td><td>6,70</td><td>1,60</td><td><b>8,30</b></td></tr>
+<tr><td>FOGASA</td><td>0,20</td><td>—</td><td><b>0,20</b></td></tr>
+<tr><td>Formación profesional</td><td>0,60</td><td>0,10</td><td><b>0,70</b></td></tr>
+<tr><td>Horas extra fuerza mayor</td><td>12</td><td>2</td><td><b>14</b></td></tr>
+<tr><td>Horas extra resto</td><td>23,60</td><td>4,70</td><td><b>28,30</b></td></tr>
+<tr><td>AT/EP</td><td colspan="3">tarifa de primas (DA 61.ª Ley 42/2006), solo empresa</td></tr></table></div>
+<div class="ap-trap">Solo paga la <b>empresa</b>: <b>AT/EP y FOGASA</b>. Todo lo demás se reparte. El trabajador soporta <b>6,50 %</b> con contrato indefinido (4,70 + 0,15 + 1,55 + 0,10).</div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>MEI<small>desde 2023</small></h6><p>Finalista: va al <b>Fondo de Reserva</b> y no cuenta para prestaciones. <b>0,90 %</b> en 2026 → <b>1,2 %</b> en <b>2029</b>.</p></div><div style="--k:#ce82ff"><h6>Solidaridad (CAS)<small>desde 2025</small></h6><p>Sobre lo que supera la base máxima. Tramos definitivos <b>5,5 / 6 / 7 %</b> (hasta +10 %, +10 a +50 %, más de +50 %).</p></div></div>
+<div class="ap-c">AT/EP: reducción o aumento por prevención de hasta el <b>10 %</b> (aumento hasta el <b>20 %</b> si hay incumplimiento reiterado).</div>`},
+{id:'e4e',ico:'🧩',t:'Situaciones especiales de cotización',pg:[25,38],c:'#ce82ff',h:`
+<div class="ap-lead">Colectivos y situaciones con reglas propias: IT, prácticas, bomberos, artistas, contratos cortos…</div>
+<div class="ap-sch" data-t="Casos especiales"><table>
+<tr><td><b>Contratos &lt; 30 días</b></td><td>cotización adicional del empresario: base mínima diaria grupo 8 × 23,60 % × 3 (no en agrarios, hogar, carbón, artistas…)</td></tr>
+<tr><td><b>IT</b></td><td>base diaria = base del mes anterior ÷ 30 · reducción del <b>75 %</b> de la cuota empresarial de CC en la IT de trabajadores de <b>62 o más</b> años (art. 144)</td></tr>
+<tr><td><b>Convenio especial</b></td><td>tipo único <b>28,30 %</b></td></tr>
+<tr><td><b>Prácticas formativas</b></td><td>en el sistema desde el <b>1-1-2024</b> (DA <b>52.ª</b>) · reducción del <b>95 %</b> en CC · prácticas anteriores: convenio hasta <b>5 años</b></td></tr>
+<tr><td><b>Bomberos y policías locales</b></td><td>tipo adicional <b>10,60 %</b> (8,84 + 1,76)</td></tr>
+<tr><td><b>Funcionarios RDL 8/2010</b></td><td>base congelada en la de <b>diciembre de 2010</b></td></tr>
+<tr><td><b>Artistas</b></td><td>liquidación anual, aplazable hasta <b>6 meses</b> · inactividad al <b>11,50 %</b></td></tr>
+<tr><td><b>Deportistas</b></td><td>asimilados al <b>grupo 3</b></td></tr></table></div>
+<div class="ap-ex">Caso de clase: salario 1.900 + plus 200 + prorrata de 2 pagas de 2.100 (350) → base de comunes <b>2.450</b>; con 250 de horas extra, base de profesionales <b>2.700</b>. Tipos: 4,70 % trabajador, 23,60 % empresa.</div>`},
+{id:'e4f',ico:'🎁',t:'Bonificaciones y reducciones',pg:[39,46],c:'#58cc02',h:`
+<div class="ap-lead">Las <b>bonificaciones</b> las paga el SEPE (gestiona la TGSS desde <b>2007</b>); las <b>reducciones</b> las asume la SS. Se aplican al liquidar.</div>
+<div class="ap-k"><div><b>3 meses</b><span>para pedir el reintegro de bonificaciones no aplicadas</span></div><div><b>3 años</b><span>mantenimiento de empleo (RDL 1/2023)</span></div><div><b>110 €</b><span>al mes, 3 años, por parados de larga duración (128 € mujeres y > 45)</span></div><div><b>366 €</b><span>al mes por sustituir a una persona en riesgo en el embarazo…</span></div></div>
+<div class="ap-trap">Si no ingresas en plazo, pierdes la bonificación <b>solo de las cuotas no ingresadas</b>, no de todas.</div>
+<div class="ap-c">SETA desde 2023: reducción del <b>50 %</b> y bonificación del <b>7,50 %</b> al empresario agrario. El empresario comunica todos los conceptos retributivos desde el <b>22-12-2013</b>.</div>`},
+{id:'e4g',ico:'⚠️',t:'AT/EP: recargo, capital coste y mutuas',pg:[47,51],c:'#ff9600',h:`
+<div class="ap-lead">Las contingencias profesionales tienen reglas propias de responsabilidad para el empresario y las mutuas.</div>
+<div class="ap-star"><b>30-50 %</b><span><b>Recargo de prestaciones</b> por falta de medidas de seguridad e higiene: lo paga el <b>empresario</b>, no se puede asegurar.</span></div>
+<div class="ap-k"><div><b>25 años · 30 %</b><span>capital coste por muerte por AT sin familiares con derecho</span></div><div><b>10-30 %</b><span>reaseguro obligatorio de las mutuas con la TGSS</span></div><div><b>31 %</b><span>aportación de las empresas colaboradoras voluntarias</span></div></div>`}
+]};
+Object.assign(APX_FIX,{e4_22:'e4a',e4_35:'e4a',e4_36:'e4a',e4_37:'e4a',e4_38:'e4a',e4_67:'e4a',e4_68:'e4a',e4_69:'e4a',e4_3:'e4c',e4_4:'e4c',e4_5:'e4c',e4_6:'e4c',e4_14:'e4c',e4_17:'e4d',e4_1:'e4a'});
