@@ -2653,6 +2653,41 @@ html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient
 .guide.gap~.guide.gpz{right:146px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121a26"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>/* Historias */
+.sil{filter:brightness(0) drop-shadow(0 0 10px rgba(255,215,106,.85))!important}
+.enc-skip{position:absolute;top:calc(14vh - 46px);right:12px;z-index:5;background:rgba(10,16,32,.75);color:#f2d38a;border:2px solid #d6b15a;border-radius:999px;padding:6px 14px;font:700 13px/1 inherit;letter-spacing:.02em}
+.enc.nar .enc-r,.enc.nar .enc-p{filter:brightness(.45)}
+.enc.nar .enc-tx{font-style:italic;color:#4a5468}
+.enc-p{object-fit:contain}
+</style>
+
+<style>/* ===== Botones rediseñados (dic-2026) ===== */
+.b3{position:relative;overflow:hidden;border-radius:18px!important;padding:15px 16px!important;font-size:16px!important;letter-spacing:.06em!important;text-transform:uppercase;transition:transform .08s,filter .15s;-webkit-tap-highlight-color:transparent}
+.b3::before{content:"";position:absolute;left:6%;right:6%;top:3px;height:42%;border-radius:14px 14px 40% 40%;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
+.b3::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:b3sh 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes b3sh{0%,60%{left:-60%}100%{left:130%}}
+.b3:active{transform:translateY(4px)!important;filter:brightness(1.08)}
+.b3.green{background:linear-gradient(#7ee21a,#58cc02 55%,#46a302)!important;color:#fff!important;box-shadow:0 5px 0 #3b8a00,0 8px 18px rgba(88,204,2,.35)!important;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.b3.blue{background:linear-gradient(#5fd0ff,#1cb0f6 55%,#1192d1)!important;color:#fff!important;box-shadow:0 5px 0 #0b6f9f,0 8px 18px rgba(28,176,246,.35)!important;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.b3.red{background:linear-gradient(#ff7b7b,#ff4b4b 55%,#e03535)!important;color:#fff!important;box-shadow:0 5px 0 #a82222,0 8px 18px rgba(255,75,75,.35)!important;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.b3.white{background:linear-gradient(#fff,#f1f5f8)!important;box-shadow:0 5px 0 rgba(0,0,0,.22),0 8px 16px rgba(0,0,0,.18)!important;border:2px solid rgba(255,255,255,.9)!important}
+.b3.white::before{background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0))}
+.b3.white{white-space:nowrap}
+.b3.gray::after,.b3.ghost::after,.b3.white::after{display:none}
+.b3.gray{background:linear-gradient(#3a4654,#2c3642)!important;color:#8d9aab!important}
+.b3.ghost{box-shadow:0 4px 0 rgba(0,0,0,.35)!important}
+/* Bocadillo del nivel actual */
+.nrow .tipx{position:absolute!important;top:-54px!important;left:50%!important;transform:translateX(-50%);background:linear-gradient(#ffe680,#ffc21a)!important;color:#4a2a00!important;border:3px solid #fff3c4!important;border-radius:14px!important;padding:7px 14px!important;font-size:15px!important;font-weight:700!important;letter-spacing:.04em!important;box-shadow:0 4px 0 #b97800,0 0 18px rgba(255,200,0,.55)!important;white-space:nowrap;z-index:6!important;animation:tipb 1.3s ease-in-out infinite!important}
+.nrow .tipx::after{background:#ffc21a!important;border-color:#fff3c4!important;border-width:0 3px 3px 0!important;border-style:solid!important;bottom:-10px!important}
+@keyframes tipb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+/* Etiquetas bajo los nodos: sin tapar el botón */
+.nrow .stars.lbl{top:92px!important;border-radius:999px!important;padding:3px 12px!important;font-size:12px!important;letter-spacing:.08em!important;background:linear-gradient(#1f3346,#13212f)!important;border:1.5px solid rgba(255,255,255,.22)!important;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+/* Botones de la cabecera del tema (Apuntes / Plazos) */
+.sect.ub .guide{border-radius:999px!important;padding:8px 14px!important;font-size:12px!important;letter-spacing:.06em!important;background:linear-gradient(rgba(255,255,255,.32),rgba(255,255,255,.12))!important;border:2px solid rgba(255,255,255,.75)!important;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.6)!important;text-shadow:0 1px 0 rgba(0,0,0,.3);backdrop-filter:blur(2px)}
+.sect.ub .guide.gap{background:linear-gradient(#5fd0ff,#1cb0f6)!important;border-color:#c9eeff!important}
+.sect.ub .guide:active{transform:translateY(3px)}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -4856,7 +4891,7 @@ function dailyCard(){dayInit();const p=S.dxp/GOAL;return `<div class="daily"><di
  <div class="mchest">${img('chest',3.2)}<span>${S.misChest?'Cofre diario abierto':'Completa las 3 misiones: cofre con +100 XP y 60 💎'}</span></div></div>`}
 
 function home(){document.body.dataset.bg='home';
- const card=(b,art)=>{const B=BLOCKS[b],p=blockProg(b);const av=B.units.filter(u=>!u.lock).length;return `<div class="stage bcard ${B.cls}"><div class="bctx"><h2>${B.name}</h2><div class="sub">${av} TEMAS DISPONIBLES</div><div class="pb"><i style="width:${p}%"></i><b>${p} %</b></div><div class="btnw"><button class="b3 white" onclick="go('path','${b}')">${p?'Continuar':'Empezar'}</button></div></div><div class="bcart"><img src="assets/${art}.png" alt=""></div></div>`};
+ const card=(b,art)=>{const B=BLOCKS[b],p=blockProg(b);const av=B.units.filter(u=>!u.lock).length;return `<div class="stage bcard ${B.cls}"><div class="bctx"><h2>${B.name}</h2><div class="sub">${av} TEMAS DISPONIBLES</div><div class="pb"><i style="width:${p}%"></i><b>${p} %</b></div><div class="btnw"><button class="b3 white" onclick="go('path','${b}')">${p?'▶ Seguir':'▶ Jugar'}</button></div></div><div class="bcart"><img src="assets/${art}.png" alt=""></div></div>`};
  const due=srsDueList().length,tot=QQ.filter(x=>x.num).length,mast=QQ.filter(x=>x.num&&(S.box[x.id]||0)>=4).length;
  chrome(`<div class="wrap"><div class="hello"><h2>¿Qué estudiamos hoy, ${esc(S.name||'Andrés')}?</h2></div>${dailyCard()}<div class="stage plazos-accordion ${S.srsOpen?'is-open':''}" style="background:#7c5cbf;min-height:0"><div class="plazos-accordion-header" onclick="S.srsOpen=!S.srsOpen;save();render()"><h2 style="margin:0">Memoriza plazos y cifras</h2><span class="acc-chev">${S.srsOpen?'▲':'▼'}</span></div>${S.srsOpen?'':`<button class="srsq" onclick="event.stopPropagation();startLevel({id:'srs',type:'quiz',srs:true,name:'Plazos y cifras (mezcla)'})">⚡ REPASAR 15 MEZCLADOS</button>`}<div class="sub">${due} PENDIENTES HOY · ${mast}/${tot} DOMINADOS</div><div class="pb"><i style="width:${tot?mast/tot*100:0}%"></i><b>${tot?Math.round(mast/tot*100):0} %</b></div><div class="plazos-accordion-body"><div class="srsg">${Object.keys(TT).map(k=>{const all=QQ.filter(x=>x.num&&temaOf(x).k===k),d=srsDueList().filter(x=>temaOf(x).k===k).length,mm=all.filter(x=>(S.box[x.id]||0)>=4).length;return all.length?`<button class="srsr" onclick="startLevel({id:'srs_${k}',type:'quiz',srs:true,tk:'${k}',name:'Cifras ${TT[k][0]}'})" ${d?'':'disabled'}><b>${k[0]==='g'?'GEN '+TT[k][0].replace('TEMA ','T'):k[0]==='s'?'SUPUESTO '+k[1]:'ESP '+TT[k][0].replace('TEMA ','T')}</b><span>${TT[k][1]}</span><em>${d} pend. · ${mm}/${all.length}</em></button>`:''}).join('')}</div><div class="btnw"><button class="b3 white" style="color:#7c5cbf" onclick="startLevel({id:'srs',type:'quiz',srs:true,name:'Plazos y cifras (mezcla)'})">Repasar 15 mezclados</button></div></div></div>${card('gen','card_gen')}${card('esp','card_esp')}${card('sup','card_sup')}<div class="stage bcard" style="background:linear-gradient(135deg,#ff4b4b,#c22a5a);min-height:150px"><div class="bctx"><h2>Simulacro de examen</h2><div class="sub simsub">50 preguntas · 40 s cada una<br>3 fallos restan 1 acierto</div><div class="sub simsub">Mejor nota: ${S.bestExam!=null?String(S.bestExam).replace('.',','):'—'}</div><div class="btnw"><button class="b3 white" style="color:#c22a5a" onclick="startLevel({id:'exam_all',type:'quiz',exam:1,ids:QQ.map(x=>x.id),n:50,name:'Simulacro de examen'})">Empezar simulacro</button></div></div><div class="bcart"><img src="assets/card_sim.png" alt=""></div></div><p class="note">Preguntas sacadas del libro (con su página) y de las clases. Lo que falles vuelve antes; lo que aciertas se espacia: 1, 2, 4, 8 y 16 días.</p></div>`);
  if(!S.intro&&S.name&&!document.querySelector('.splash')){S.intro=true;save();modal(img('jefa',5),(S.gender==='chica'?'¡Bienvenida, ':S.gender==='nb'?'¡Te damos la bienvenida, ':'¡Bienvenido, ')+esc(S.name||'Andrés')+'!','Elige bloque y tema: la primera lección de cada tema está abierta y las siguientes se desbloquean al aprobar la anterior. Cada nivel son unas pocas preguntas. Modo oposición: para aprobar una lección necesitas un 85 % (si no, 0 XP), las cifras se escriben a mano y los jefes tienen 20 segundos por pregunta.','¡Vamos!')}
@@ -4888,7 +4923,7 @@ function path(){document.body.dataset.bg=cur;
    else if(l.expert||l.exam)btn=`<button class="nd ${l.exam?'exm':'xpt'} ${done?'done':''}" onclick="tapNode('${l.id}',${lock})"><img src="assets/ico_${l.exam?'simulacro':'experto'}.png" alt=""></button><div class="stars">${l.exam?'SIMULACRO':'EXPERTO'} ${'★'.repeat(st)}</div>`;
    else {const isL=/_L\d+$/.test(l.id);if(isL)lnum++;btn=`<button class="nd coin ${done?'done':lock?'lock':'on'} ${isCur?'curn':''}" onclick="tapNode('${l.id}',${lock})">${done?'✔':'★'}</button>${isL?`<div class="nbadge">${lnum}</div>`:`<div class="stars lbl">${l.name.replace(/ ·.*/,'').slice(0,18).toUpperCase()}</div>`}${done?`<div class="stars st3">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>`:''}`}
    const ring=isCur&&l.type!=='chest'&&l.type!=='boss'?`<div class="ring"><i style="--p:${Math.min(100,(st/3)*100)}%"></i></div>`:'';
-   const tip=isCur?`<div class="tipx">${l.type==='chest'?'ÁBREME':l.type==='ficha'?'LEE ANTES':'EMPEZAR'}</div>`:'';
+   const tip=isCur?`<div class="tipx">${l.type==='chest'?'🎁 ¡ÁBREME!':l.type==='ficha'?'📖 ¡LÉEME!':l.type==='battle'||l.type==='boss'?'⚔️ ¡A LUCHAR!':'▶ ¡A JUGAR!'}</div>`:'';
    const NPCS=['dani','llanos','controlador','magistrado'];const nk=NPCS[(ui*2+(i===5?1:0))%4];const masc=(i===2||i===5)?`<div class="mascot comp" style="left:calc(50% + ${off<=0?70:-200}px);top:-6px" onclick="encounter('${nk}','${u.id}')"><span class="excl">!</span><img src="assets/npc_${nk}.png" alt=""></div>`:'';
    html+=`<div class="nrow" data-lv="${l.id}" style="transform:translateX(${off}px)"><div style="position:relative">${ring}${tip}${btn}</div></div>${masc?`<div style="position:relative;height:0;width:100%">${masc.replace('top:-6px','top:-90px')}</div>`:''}`;
   });html+='</div>'});
@@ -5119,6 +5154,111 @@ function perfil(){document.body.dataset.bg='';const c=rankOf(S.xp).i;const R=ran
  <button class="b3 ghost" onclick="if(confirm('¿Borrar todo el progreso?')){S=fresh();S.chests={};save();go('home')}">Reiniciar progreso</button></div>`)}
 try{if('serviceWorker' in navigator&&/github\.io|localhost/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 render();splash(()=>{if(!S.name||!S.gender)onboard()});
+
+/* ===== HISTORIAS: conceptos antes de cada combate y giros (Felipe VI → Leonor, etc.) ===== */
+TT.g4[3]='S. M. Felipe VI';
+/* Sprites nuevos que dibuja Andrés. Mientras no existan, sale una silueta (marcador). */
+ASSET_BOSS.rey='boss_g4_felipe';ASSET_BOSS.leonor='boss_g4';ASSET_BOSS.defensor='defensor_pueblo';
+const SPR_PH={rey:'boss_g4',defensor:'boss_g5'};
+(function(){const _i=img;img=function(n){let h=_i.apply(this,arguments);if(SPR_PH[n]&&h)h=h.replace('<img ',`<img onerror="this.onerror=null;this.src='assets/${SPR_PH[n]}.png';this.classList.add('sil')" `);return h}})();
+function sprSrc(k){return 'assets/'+(ASSET_BOSS[k]||('npc_'+k))+'.png'}
+/* Tu personaje según su etapa del escalafón (no el chico del inicio) */
+function heroSrc(){const av=S.av||'chico';if(av!=='chico')return 'assets/av_'+av+'.png';return 'assets/'+EVO_IMG[Math.min(EVO_IMG.length-1,rankOf(S.xp).i)]+'.png'}
+
+/* Diálogos con un concepto del tema. 'r' = el rival, 'p' = tú. Se van turnando. */
+const CHARLA={
+g0:[[['r','¡Alto! Documentación. ¿Qué norma traes ahí?'],['p','Un Real Decreto…'],['r','¿Con apellido o a secas? Con apellido (Real Decreto-ley o Real Decreto Legislativo) tiene RANGO DE LEY. A secas, es un REGLAMENTO.'],['r','Y si le falta la palabra «Real», sospecha: seguramente es autonómica o preconstitucional. ¡Te lo voy a preguntar!']],
+ [['r','Dos hermanos con el mismo producto, rango de ley, y distinto orden de llegada.'],['r','Real Decreto Legislativo: primero las Cortes delegan y luego el Gobierno dicta. Hoy casi siempre son textos refundidos, como el TRLGSS (RDLeg 8/2015).'],['r','Real Decreto-ley: primero dicta el Gobierno y luego el Congreso convalida en 30 días. El Senado ni se entera.'],['p','Delegar antes, convalidar después. Apuntado.']],
+ [['r','Leyes FORMALES: las hacen las Cortes Generales. Leyes MATERIALES: las dicta el Gobierno con rango de ley (RDLey y RDLeg).'],['p','¿Y si el Gobierno se pasa al refundir?'],['r','Ultra vires. Lo controlan los Tribunales, además de las fórmulas de control que fije la ley de delegación (art. 82.6 CE).']]],
+g1:[[['r','Mi criatura solo ha cambiado 4 veces: 1992, 2011, 2024 y 2026.'],['r','La de 2026 tocó el art. 69.3: Ibiza y Formentera eligen senadores por separado.'],['p','¿El libro no decía 3?'],['r','El libro va atrasado. Manda lo que dice Fran: 4 reformas.']],
+ [['r','Truco de padre de la Constitución: la reforma ordinaria va por QUINTOS y la agravada por TERCIOS.'],['r','Ordinaria: 3/5 de cada Cámara. Agravada: 2/3. Con 350 diputados, 3/5 son 210.'],['p','Quintos y tercios… como en la mili.']],
+ [['r','Nosotros, las Cortes Constituyentes, solo elaboramos y aprobamos el texto.'],['p','¿Y quién la ratificó?'],['r','El pueblo español, en referéndum. Nunca lo olvides.']]],
+g2:[[['r','Si te detienen, la detención preventiva dura como máximo 72 horas, y siempre el tiempo estrictamente necesario.'],['r','Eso es cosa de la policía. La prisión provisional la decide el juez, y su plazo máximo lo fija la ley.'],['p','Detención: policía, 72 h. Prisión provisional: juez y ley.']],
+ [['r','Estado de alarma: lo declara el Gobierno dando cuenta al Congreso, máximo 15 días.'],['r','Excepción: el Gobierno, previa autorización del Congreso, 30 días prorrogables por otros 30.'],['r','Sitio: el Congreso por mayoría absoluta, a propuesta exclusiva del Gobierno. Y como me hagas enfadar, te declaro el estado de sitio.']],
+ [['r','La huelga es la única medida de conflicto colectivo que es derecho fundamental (art. 28.2). Y no hay ley de huelga: sigue el RDL 17/1977.'],['r','Reunión (art. 21): pacífica y sin armas, sin autorización previa. Solo comunicación previa en lugares de tránsito público.'],['p','Comunicar, no pedir permiso. Entendido.']]],
+g3:[[['r','Somos 12: 4 a propuesta del Congreso y 4 del Senado (por 3/5), 2 del Gobierno y 2 del CGPJ.'],['r','Mandato de 9 años y renovación por terceras partes cada 3.'],['r','Ojo: la CE dice «miembros»; la LOTC dice «magistrados».']],
+ [['r','Plazos del amparo. Actos de las Cortes sin valor de ley: 3 meses desde que son firmes.'],['r','Gobierno o Administración: 20 días. Un órgano judicial: 30 días.'],['p','3 meses, 20 días, 30 días.'],['r','Y yo no actúo de oficio: justicia rogada.']],
+ [['r','Recurso de inconstitucionalidad: 3 meses desde la publicación, o 9 si hay acuerdo en la Comisión Bilateral.'],['r','Lo ponen, entre otros, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados o 50 Senadores.'],['p','¿Y los jueces?'],['r','Los jueces no recurren: plantean la CUESTIÓN de inconstitucionalidad, de oficio o a instancia de parte.']]],
+g4:[[['r','Mi persona es inviolable y no está sujeta a responsabilidad (art. 56.3).'],['r','Responden quienes refrendan mis actos: el Presidente del Gobierno o los Ministros competentes. Sin refrendo, mis actos no valen.'],['p','¿Siempre hace falta refrendo, Majestad?'],['r','Salvo dos cosas: nombrar y relevar a los miembros de mi Casa y repartir la cantidad global de los Presupuestos.']],
+ [['r','Orden de sucesión (art. 57.1): línea anterior antes que posterior; en la misma línea, el grado más próximo; en el mismo grado, el varón; en el mismo sexo, el de más edad.'],['r','Primogenitura y representación. Y la representación es la que todos olvidáis: los hijos del heredero premuerto pasan delante de sus tíos.'],['p','Por eso Leonor es la heredera: no tiene hermanos varones.']],
+ [['r','Presido el Consejo de Ministros «cuando lo estime oportuno, a petición del Presidente del Gobierno» (62.g). Literal, que Fran lo pregunta así.'],['r','Y el mando supremo de las Fuerzas Armadas lo ejerzo yo, aunque es honorífico.'],['p','Mucho mando y poca decisión, Majestad.']]],
+g5:[[['r','Moción de censura: art. 113. La proponen 35 diputados (1/10), con candidato, y se aprueba por mayoría absoluta.'],['r','Cuestión de confianza: art. 112. La plantea el Presidente y basta mayoría simple.'],['r','En democracia ha habido 6 mociones de censura. Solo prosperó la de junio de 2018.']],
+ [['r','Inviolabilidad (71.1): los parlamentarios no responden por sus opiniones o votos en el ejercicio de su función.'],['r','Inmunidad (71.2): solo se les puede detener en flagrante delito y, para procesarlos, hace falta suplicatorio.'],['p','Inviolable por lo que dice, inmune frente a la detención.']],
+ [['r','Investidura, confianza, censura y convalidar decretos-leyes: eso es solo cosa del Congreso.'],['r','En cambio, por el Senado empiezan los asuntos de los arts. 145 y 158: acuerdos entre CCAA y Fondo de Compensación.'],['p','Congreso para el Gobierno; Senado, territorial.']]],
+e1:[[['r','Art. 41 CE: régimen público de Seguridad Social para todos, especialmente en caso de desempleo.'],['r','Y la asistencia y prestaciones complementarias «serán libres».'],['p','Libres: pueden ser privadas.']],
+ [['r','¿Sabes cuál es el único derecho fundamental del tema?'],['p','¿El 41?'],['r','No. El 25.2: los reos tienen derecho a un trabajo remunerado y a los beneficios de la Seguridad Social.']],
+ [['r','149.1.17ª: legislación básica y régimen económico de la Seguridad Social, del Estado, sin perjuicio de la ejecución por las CCAA.'],['r','El TRLGSS es el RDLeg 8/2015, de 30 de octubre, en vigor el 2-1-2016: 373 artículos en 6 títulos.']]],
+e2:[[['r','RETA: el alta se pide antes de empezar, con 60 días naturales de antelación como máximo.'],['r','Bajas y variaciones de datos: en los 6 días naturales siguientes.'],['p','60 antes, 6 después.']],
+ [['r','Hasta 3 bajas al año tienen efectos desde el día del cese.'],['r','A partir de la cuarta, al último día del mes natural del cese.'],['p','Tres bajas buenas, la cuarta a fin de mes.']],
+ [['r','Desde el 1-1-2023 los autónomos cotizan por rendimientos netos: despliegue en un máximo de 9 años, revisable cada 3.'],['r','Si cotizaste de menos, ingresas la diferencia sin recargo hasta el último día del mes siguiente a la notificación.'],['r','Si cotizaste de más, la TGSS te devuelve de oficio antes del 30 de abril.']]],
+e3:[[['r','Alta previa: como máximo 60 días naturales antes del inicio. Baja: 6 días naturales tras el cese.'],['r','Variaciones de datos: 3 días naturales. Y la TGSS contesta en 45 días.'],['p','60, 6, 3 y 45.']],
+ [['r','Si el empresario no da de alta, el trabajador está en alta de pleno derecho (art. 166.4 TRLGSS).'],['r','A efectos de AT y EP, desempleo, riesgo durante el embarazo y la lactancia y asistencia sanitaria.']],
+ [['r','Convenio especial: hacen falta 1.080 días cotizados en los 12 años anteriores a la baja.'],['r','Se pide en el plazo de 1 año, y la TGSS tiene 3 meses para notificar. Si calla, silencio positivo.'],['p','1.080 días, 1 año, 3 meses.']]],
+e4:[[['r','Tope mínimo de cotización: el SMI incrementado en un sexto.'],['r','Tope máximo en 2026: 5.101,20 € al mes.'],['p','Por abajo el SMI + 1/6; por arriba, 5.101,20.']],
+ [['r','Contingencias comunes en 2026: 28,30 %. La empresa 23,60 y el trabajador 4,70.'],['r','MEI: 0,90 %. Empresa 0,75 y trabajador 0,15.']],
+ [['r','Desempleo: 7,05 % en contratos indefinidos y 8,30 % en los de duración determinada.'],['r','FOGASA: 0,20 %, solo la empresa. Formación Profesional: 0,70 %.'],['p','Temporal paga más desempleo.']]],
+e5:[[['r','La obligación de pagar cuotas prescribe a los 4 años desde que acaba el plazo reglamentario de ingreso.'],['r','Reclamación notificada del 1 al 15: pagas hasta el día 5 del mes siguiente. Del 16 al final: hasta el 20.'],['p','4 años; día 5 o día 20.']],
+ [['r','Derivación de responsabilidad: 15 días de audiencia desde que te notifican el inicio.'],['r','Y tengo 6 meses desde el acuerdo de iniciación para notificarte la reclamación.']],
+ [['r','Actas de liquidación: 15 días para alegar.'],['r','Si estás conforme e ingresas en plazo, la sanción por los mismos hechos se reduce un 50 % automáticamente.'],['p','Conforme y pagando, sanción a la mitad.']]]
+};
+CHARLA.s1=CHARLA.e3;CHARLA.s2=CHARLA.e4;CHARLA.s3=CHARLA.e5;CHARLA.s4=CHARLA.g5;
+
+/* Giros de guion tras vencer al rival del tema: aparece otro personaje y te reta */
+const GIROS={
+ g4:{who:{f:{n:'Felipe VI',k:'rey'},l:{n:'Leonor, Princesa de Asturias',k:'leonor'}},first:'f',
+  lines:[['f','Uf… Me has dejado K.O., ${N}. Ni la inviolabilidad del 56.3 me libra de esta.'],['f','Me temo que estoy inhabilitado para el ejercicio de mi autoridad. Me retiro a descansar a la Zarzuela.'],['x','Felipe VI abandona la sala. Se oyen pasos firmes por el pasillo…'],['l','¡Un momento, ${N}! Las Cortes Generales acaban de reconocer la inhabilitación de mi padre.'],['l','Art. 59.2: entra a ejercer inmediatamente la Regencia el Príncipe heredero, si es mayor de edad. Y yo lo soy.'],['p','¿No tienen que elegirte las Cortes?'],['l','No. Las Cortes solo nombran la Regencia, de una, tres o cinco personas, si no hay nadie a quien corresponda (59.3). Aquí me corresponde a mí.'],['l','Y la ejerzo por mandato constitucional y siempre en nombre del Rey (59.5). Si quieres que mi padre vuelva, tendrás que vencerme.']],
+  vs:'¡<b>Leonor, Princesa de Asturias</b> te reta a un combate!',foe:'leonor',rival:'Princesa Leonor',id:'g4_leonor',
+  ids:[14,15,16,17,18,19,20,21,32,33,34,35,36,37,49,50,51,52,53,54,55,56,57,58,59,60],
+  fin:'Leonor: «Bien jugado. Recuerda: Regencia por minoría de edad, el padre o la madre del Rey; por inhabilitación, el Príncipe heredero mayor de edad.»'},
+ g3:{who:{r:{n:'La Magistrada del TC',k:'magis'},m:{n:'Magistrado recién nombrado',k:'magistrado'}},first:'r',
+  lines:[['r','Me has ganado… y justo hoy se cumplen mis 9 años de mandato.'],['r','El TC se renueva por terceras partes cada 3 años. Y no puedo repetir en el período inmediato, salvo que hubiera estado 3 años o menos.'],['x','La Magistrada recoge su toga. Entra un magistrado recién nombrado…'],['m','Buenas. Vengo del cupo del Senado: sus 4 magistrados salen de candidatos de las Asambleas de las CCAA, elegidos por 3/5.'],['p','¿Y quién te nombra?'],['m','El Rey, como a todos los miembros del TC. Luego el Pleno elige Presidente en votación secreta: 3 años, reelegible una sola vez.'],['m','Pero antes, a ver si te sabes los plazos del Tribunal.']],
+  vs:'¡El <b>Magistrado recién nombrado</b> te reta a un combate!',foe:'magistrado',rival:'Magistrado nuevo',id:'g3_nuevo',
+  fin:'Magistrado: «Nada mal. Recuerda: 12 miembros, 9 años y renovación por tercios cada 3.»'},
+ g5:{who:{r:{n:'Letrado Mayor',k:'letrado'},d:{n:'Defensor del Pueblo',k:'defensor'}},first:'r',
+  lines:[['r','¡Esto es intolerable! Pienso quejarme ante el Defensor del Pueblo.'],['p','Adelante: es gratis, sin abogado ni procurador, y tienes 1 año desde que conoces los hechos.'],['x','Se abre la puerta del hemiciclo…'],['d','¿Alguien ha dicho queja? Soy el alto comisionado de las Cortes Generales (art. 54 CE), regulado por la LO 3/1981.'],['d','Me eligen 3/5 del Congreso y el Senado lo ratifica por 3/5 en 20 días. Mandato de 5 años, con 2 Adjuntos.'],['d','Las quejas anónimas las rechazo siempre. Y ni el estado de excepción o de sitio interrumpe mi actividad.'],['d','Veamos si conoces mi ley tan bien como yo.']],
+  vs:'¡El <b>Defensor del Pueblo</b> te reta a un combate!',foe:'defensor',rival:'Defensor del Pueblo',id:'g5_defensor',
+  pick:x=>/Defensor/.test(x.q+' '+x.o[x.a]),
+  fin:'Defensor: «Bien. Recuerda: 3/5 de cada Cámara, 5 años, 2 Adjuntos y queja en 1 año.»'}
+};
+
+/* Motor de diálogos (mismo estilo que los retos de la academia) */
+function story(o){try{MUS.stop()}catch(e){}const N=esc(S.name||'Andrés');const lines=o.lines.map(([w,t])=>[w,t.split('${N}').join(N)]);let i=-1,typing=null,cur=null;
+ const m=document.createElement('div');m.className='enc story';m.innerHTML=`<div class="enc-bars"></div><button class="enc-skip">Saltar ⏭</button><img class="enc-r" alt=""><img class="enc-p" src="${heroSrc()}" alt=""><div class="enc-box"><div class="enc-name" id="ecn"></div><div class="enc-tx" id="ect"></div><div class="enc-arr">▼</div></div>`;document.body.appendChild(m);try{SFX.boss()}catch(e){}
+ const tx=m.querySelector('#ect'),nm=m.querySelector('#ecn'),rim=m.querySelector('.enc-r');
+ const setR=k=>{if(cur===k)return;const c=o.who[k];cur=k;rim.classList.remove('sil');const ph=SPR_PH[c.k];rim.onerror=ph?()=>{rim.onerror=null;rim.src='assets/'+ph+'.png';rim.classList.add('sil')}:null;rim.style.animation='none';void rim.offsetWidth;rim.style.animation='';rim.src=sprSrc(c.k)};
+ setR(o.first);
+ const end=()=>{clearInterval(typing);m.remove();o.done()};
+ const vs=()=>{i=lines.length;m.classList.remove('pt','nar');m.classList.add('vs');if(o.last)setR(o.last);nm.textContent='';tx.innerHTML=o.vs};
+ const show=()=>{i++;if(i>=lines.length){if(i===lines.length)return vs();return end()}
+  const [w,t]=lines[i];if(w!=='p'&&w!=='x')setR(w);m.classList.toggle('pt',w==='p');m.classList.toggle('nar',w==='x');nm.textContent=w==='p'?(S.name||'Andrés'):w==='x'?'':o.who[w].n;let c=0;clearInterval(typing);tx.textContent='';typing=setInterval(()=>{c++;tx.textContent=t.slice(0,c);if(c>=t.length)clearInterval(typing)},20)};
+ m.querySelector('.enc-skip').onclick=e=>{e.stopPropagation();clearInterval(typing);if(i<lines.length)vs();else end()};
+ m.onclick=()=>{const c=lines[i];if(c&&tx.textContent.length<c[1].length){clearInterval(typing);tx.textContent=c[1];return}show()};setTimeout(show,600)}
+
+/* Antes de cada jefe o combate del tema: el rival te explica un concepto */
+(function(){const _sl=startLevel;startLevel=function(l){
+ const tk=l&&(l.tk||(l.id||'').split('_')[0]);
+ if(l&&!l._t&&(l.type==='boss'||l.type==='battle')&&CHARLA[tk]&&TT[tk]){
+  S.charla=S.charla||{};const n=S.charla[tk]||0;S.charla[tk]=n+1;save();const sc=CHARLA[tk][n%CHARLA[tk].length];const foe=l.foe||TT[tk][2];
+  return story({who:{r:{n:TT[tk][3],k:foe}},first:'r',lines:sc,vs:`¡<b>${esc(TT[tk][3])}</b> te reta a un combate!`,done:()=>_sl(Object.assign({},l,{_t:1}))})}
+ return _sl.apply(this,arguments)}})();
+
+/* Giro tras vencer: desde el jefe del tema (lección) o desde el combate final */
+function giro(tk){const g=GIROS[tk];if(!g)return;const all=QQ.filter(x=>x.m===tk);let ids=g.ids?g.ids.map(n=>tk+'_'+n):g.pick?all.filter(g.pick).map(x=>x.id):all.map(x=>x.id);ids=ids.filter(id=>all.some(x=>x.id===id));if(ids.length<8)ids=all.map(x=>x.id);
+ const last=Object.keys(g.who).find(k=>g.who[k].k===g.foe);
+ story({who:g.who,first:g.first,last,lines:g.lines,vs:g.vs,done:()=>{window.RET=tk+'_bat';startBattle({id:g.id,type:'battle',tk,ids,foe:g.foe,rival:g.rival,giro:tk})}})}
+(function(){const _fl=finishL;finishL=function(){const l=L&&L.l,tk=l&&(l.id||'').split('_')[0];const win=l&&l.type==='boss'&&L.hp<=10&&l.id===tk+'_boss'&&GIROS[tk];const r=_fl.apply(this,arguments);if(win)window.PENDENC=['__giro',tk];return r}})();
+(function(){const _en=encounter;encounter=function(k,tk,ids,pm){
+ if(k==='__giro')return giro(tk);
+ const R=RIVALS[k],qs=QQ.filter(x=>x.m===tk&&(x.prof||x.num)&&x.o&&x.o.length>2&&!/NotebookLM|error|confirmar|escanead|edición/i.test(x.e||''));
+ if(R&&qs.length){const x=qs[Math.random()*qs.length|0];const R2=Object.assign({},R,{l:R.l.slice()});R2.l.splice(R2.l.length-1,0,['r',`Antes, un dato que cae fijo. ${x.q.replace(/[…:]\s*$/,'')}: ${x.o[x.a]}.`],['p','Apuntado.']);RIVALS[k]=R2;try{return _en.apply(this,arguments)}finally{RIVALS[k]=R}}
+ return _en.apply(this,arguments)}})();
+(function(){const _be=bEnd;bEnd=function(){const r=_be.apply(this,arguments);if(!B)return r;const win=B.foe<=0&&B.me>0,tk=B.l.tk,g=GIROS[tk];
+ if(win&&B.l.giro&&g&&g.fin){const t=document.querySelector('.btx');if(t)t.innerHTML=B.msg+'<br><i>'+esc(g.fin)+'</i>'}
+ else if(win&&g&&B.l.id===tk+'_bat'&&B.l.foe===TT[tk][2]){const a=document.querySelector('.battle-actions-2');if(a)a.innerHTML=`<button class="btn-responder full" onclick="giro('${tk}')">Continuar ▶</button>`}
+ return r}})();
+/* La pantalla de diálogo antes de los retos de la academia también muestra tu personaje actual */
+(function(){const _en=encounter;encounter=function(){const r=_en.apply(this,arguments);const p=document.querySelector('.enc:not(.story) .enc-p');if(p)p.src=heroSrc();return r}})();
+
 </script>
 </body>
 </html>
