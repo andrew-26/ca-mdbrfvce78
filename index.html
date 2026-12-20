@@ -4937,9 +4937,19 @@ function path(){document.body.dataset.bg=cur;
  window._tio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)document.body.dataset.tema=e.target.id.replace(/^[up]_/,'')})},{rootMargin:'-45% 0px -50% 0px'});
  document.querySelectorAll('.sect.ub').forEach(el=>_tio.observe(el));
  document.querySelectorAll('.path').forEach((p,k)=>{const u=B.units.filter(x=>!x.lock)[k];if(u){p.id='p_'+u.id;_tio.observe(p)}});
- if(window.RET){const e=document.querySelector('[data-lv="'+RET+'"]');window.RET=null;if(e)setTimeout(()=>e.scrollIntoView({block:'center'}),30)}
+ restorePos();
  if(window.PENDENC){const [k,t,ids,pm]=PENDENC;window.PENDENC=null;setTimeout(()=>{if(!document.querySelector('.modal,.evo'))encounter(k,t,ids,pm);else{const w=setInterval(()=>{if(!document.querySelector('.modal,.evo')){clearInterval(w);encounter(k,t,ids,pm)}},400)}},700)}
 }
+/* Volver al mismo sitio del camino al salir o acabar un nivel (antes saltaba al tema 0) */
+function lvNear(y){let best=null,bd=1e9;document.querySelectorAll('.nrow[data-lv]').forEach(e=>{const r=e.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=e}});return best}
+function restorePos(){S.lastLv=S.lastLv||{};const ids=[window.RET,S.lastLv[cur]].filter(Boolean);window.RET=null;let id=ids.find(i=>document.querySelector('[data-lv="'+i+'"]'));
+ if(!id)return;S.lastLv[cur]=id;const u=id.match(/^([ges]\d)_/);if(u)document.body.dataset.tema=u[1];
+ window._usr=false;window._rst=Date.now()+1800;const v0=view,c0=cur;
+ const go1=()=>{if(window._usr||view!==v0||cur!==c0)return;const e=document.querySelector('[data-lv="'+id+'"]');if(e)e.scrollIntoView({block:'center'})};
+ [0,40,250,700,1300].forEach(t=>setTimeout(go1,t))}
+['touchstart','wheel','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,()=>{window._usr=true},{passive:true,capture:true}));
+let _svT=0;window.addEventListener('scroll',()=>{if(view!=='path'||Date.now()<(window._rst||0)&&!window._usr)return;clearTimeout(_svT);_svT=setTimeout(()=>{if(view!=='path')return;const e=lvNear(innerHeight/2);if(e){S.lastLv=S.lastLv||{};if(S.lastLv[cur]!==e.dataset.lv){S.lastLv[cur]=e.dataset.lv;try{save()}catch(_){}}}},350)},{passive:true});
+document.addEventListener('click',ev=>{if(view!=='path'||!ev.target.closest||!ev.target.closest('.wrap'))return;const e=ev.target.closest&&(ev.target.closest('.nrow[data-lv]')||lvNear(ev.clientY));if(e){S.lastLv=S.lastLv||{};S.lastLv[cur]=e.dataset.lv}},true);
 function guide(k){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><h3>📋 Guía rápida</h3><ul class="guide-list">${GUIDES[k].map(x=>`<li>${x}</li>`).join('')}</ul><button class="b3 blue">Entendido</button></div>`;document.body.appendChild(m);m.querySelector('button').onclick=()=>m.remove()}
 function findLevel(id){for(const b in BLOCKS)for(const u of BLOCKS[b].units)if(u.levels)for(const l of u.levels)if(l.id===id)return l}
 function openFicha(id){window.RET=id;const l=findLevel(id);let body;
@@ -5214,7 +5224,7 @@ CHARLA.s1=CHARLA.e3;CHARLA.s2=CHARLA.e4;CHARLA.s3=CHARLA.e5;CHARLA.s4=CHARLA.g5;
 /* Giros de guion tras vencer al rival del tema: aparece otro personaje y te reta */
 const GIROS={
  g4:{who:{f:{n:'Felipe VI',k:'rey'},l:{n:'Leonor, Princesa de Asturias',k:'leonor'}},first:'f',
-  lines:[['f','Uf… Me has dejado K.O., ${N}. Ni la inviolabilidad del 56.3 me libra de esta.'],['f','Me temo que estoy inhabilitado para el ejercicio de mi autoridad. Me retiro a descansar a la Zarzuela.'],['x','Felipe VI abandona la sala. Se oyen pasos firmes por el pasillo…'],['l','¡Un momento, ${N}! Las Cortes Generales acaban de reconocer la inhabilitación de mi padre.'],['l','Art. 59.2: entra a ejercer inmediatamente la Regencia el Príncipe heredero, si es mayor de edad. Y yo lo soy.'],['p','¿No tienen que elegirte las Cortes?'],['l','No. Las Cortes solo nombran la Regencia, de una, tres o cinco personas, si no hay nadie a quien corresponda (59.3). Aquí me corresponde a mí.'],['l','Y la ejerzo por mandato constitucional y siempre en nombre del Rey (59.5). Si quieres que mi padre vuelva, tendrás que vencerme.']],
+  lines:[['f','Uf… Me has vencido, ${N}. Acepto mi derrota: ni la inviolabilidad del art. 56.3 me libra de esta.'],['f','Debo retirarme a reflexionar sobre mi papel como Jefe del Estado, símbolo de su unidad y permanencia.'],['f','Mientras tanto, me temo que quedo inhabilitado temporalmente para ejercer mi autoridad.'],['x','Felipe VI abandona la sala en silencio. Se oyen pasos firmes por el pasillo…'],['l','¡Un momento, ${N}! Soy Leonor, Princesa de Asturias.'],['l','Por la inhabilitación temporal del Rey, reconocida por las Cortes Generales, asumo la Regencia del Reino.'],['l','Art. 59.2: entra a ejercer inmediatamente la Regencia el Príncipe heredero, si es mayor de edad. Y yo lo soy.'],['p','¿No tienen que elegirte las Cortes?'],['l','No. Las Cortes solo nombran la Regencia, de una, tres o cinco personas, si no hay nadie a quien corresponda (59.3). Aquí me corresponde a mí.'],['l','Y la ejerzo por mandato constitucional y siempre en nombre del Rey (59.5). Si quieres que mi padre vuelva, tendrás que vencerme.']],
   vs:'¡<b>Leonor, Princesa de Asturias</b> te reta a un combate!',foe:'leonor',rival:'Princesa Leonor',id:'g4_leonor',
   ids:[14,15,16,17,18,19,20,21,32,33,34,35,36,37,49,50,51,52,53,54,55,56,57,58,59,60],
   fin:'Leonor: «Bien jugado. Recuerda: Regencia por minoría de edad, el padre o la madre del Rey; por inhabilitación, el Príncipe heredero mayor de edad.»'},
