@@ -28,7 +28,9 @@ jobs:
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts==0.1.7 "transformers==4.46.3" "huggingface_hub<1.0" "setuptools<81" sherpa-onnx==1.12.40 soundfile
+          pip install -q --no-deps chatterbox-tts==0.1.7
+          pip install -q "transformers==4.46.3" "huggingface_hub<1.0" "setuptools<81" conformer==0.3.2 diffusers==0.29.0 librosa==0.11.0 omegaconf einops resemble-perth==1.0.1 s3tokenizer==0.3.0 safetensors==0.5.3 pyloudnorm scipy tqdm sherpa-onnx==1.12.40 soundfile
+          python -c "import sys; sys.path.insert(0,'cbx_src/chatterbox/src')" 
           # código de inferencia es-ES del Space oficial de Resemble AI (MIT)
           while read f; do mkdir -p "cbx_src/$(dirname "$f")"; curl -sfL -o "cbx_src/$f" "https://huggingface.co/spaces/ResembleAI/Chatterbox-Multilingual-TTS-es-es/raw/main/$f"; done < cbx_files.txt
           curl -sfL -o ref.wav https://storage.googleapis.com/chatterbox-demo-samples/mtl-v3-single-language-prompts/es-es/es_es_f1.wav
