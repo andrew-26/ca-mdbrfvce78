@@ -415,6 +415,74 @@ APX.g4={prof:'Fran',intro:'Título II de la CE (<b>arts. 56-65</b>). Fran: lo qu
 <table><tr><td>Fallece el Rey, heredero <b>mayor</b></td><td>proclamación ante las Cortes + juramento</td></tr><tr><td>Fallece el Rey, heredero <b>menor</b></td><td>Regente + tutor</td></tr><tr><td>Nadie con derecho</td><td>las Cortes proveen</td></tr><tr><td>Inhabilitación</td><td>Regente: Príncipe heredero mayor de edad</td></tr><tr><td>Abdicación</td><td>ley orgánica</td></tr></table>`}
 ]};
 Object.assign(APX_FIX,{g4_12:'g4b',g4_20:'g4b',g4_21:'g4b',g4_35:'g4c',g4_36:'g4c',g4_37:'g4c',g4_38:'g4c',g4_67:'g4a',g4_68:'g4e',g4_10:'g4b'});
+/* ===== GENERAL TEMA 6 · El Poder Judicial y el CGPJ (libro Adams 6-3 a 6-29 + clases 10 y 11 de Fran) ===== */
+APX.g6={prof:'Fran',intro:'Título VI de la CE (<b>arts. 117-127</b>) y LOPJ (<b>LO 6/1985</b>), reformada para el CGPJ por la <b>LO 4/2013</b>. Fran: los artículos de la CE sí hay que saberlos; los de la LOPJ, «pasando». Lo que más cae: <b>21 miembros</b>, el <b>«truco» de los 12 jueces</b>, el <b>570 bis</b> y que la <b>separación la resuelve el Pleno</b>. La organización judicial (TS, AN, TSJ…) llega en la clase del 23-dic.',secs:[
+{id:'g6a',ico:'⚖️',t:'El Poder Judicial y sus principios',pg:[3,4],c:'#1cb0f6',h:`
+<div class="ap-lead"><b>Función jurisdiccional</b>: <b>juzgar y hacer ejecutar lo juzgado</b> (117.3). «La justicia <b>emana del pueblo</b> y se administra <b>en nombre del Rey</b> por Jueces y Magistrados…» (117.1).</div>
+<div class="ap-sch" data-t="Art. 117.1 · los jueces son…"><div class="ap-tree"><span class="r">Jueces y Magistrados</span><ul>
+<li><b class="nd hot">Independientes</b> nadie corrige su interpretación salvo por recursos; ni el CGPJ les da instrucciones al juzgar</li>
+<li><b class="nd">Inamovibles</b> solo cesan por separación, suspensión o jubilación</li>
+<li><b class="nd">Responsables</b> civil, penal y disciplinariamente (≠ responsabilidad del Estado, <b>art. 121</b>)</li>
+<li><b class="nd hot">Sometidos únicamente al imperio de la ley</b> (LOPJ art. 1: «a la Constitución y al imperio de la ley»)</li></ul></div></div>
+<h5>Principios y su artículo</h5>
+<table><tr><td><b>117.3</b></td><td>Exclusividad: solo ellos juzgan y ejecutan</td></tr><tr><td><b>117.4</b></td><td>Monopolio: no hacen otra cosa salvo lo que diga la ley (Registro Civil). Compatibles: <b>docencia y creación literaria o artística</b></td></tr><tr><td><b>117.5</b></td><td>Unidad jurisdiccional</td></tr><tr><td><b>118</b></td><td>Colaboración: todos deben cumplir las sentencias</td></tr><tr><td><b>119</b></td><td>Gratuidad: cuando lo diga la ley y siempre si faltan recursos para litigar</td></tr><tr><td><b>120</b></td><td>Publicidad y oralidad</td></tr><tr><td><b>125</b></td><td>Participación popular: jurado, acción popular, tribunales consuetudinarios</td></tr></table>
+<div class="ap-prof">«En nombre del Rey» es <b>protocolario</b>. Se entra como <b>juez</b> y se asciende a <b>magistrado</b>: por eso se dice «jueces y magistrados» y «juzgados y tribunales». El juez es independiente <b>solo al juzgar</b>: como funcionario depende del CGPJ.</div>
+<div class="ap-trap"><b>Ley Bolaños</b> (LO <b>1/2025</b>, de 2 de enero): los juzgados pasan a ser <b>Tribunales de Instancia</b> con <b>Secciones</b> y nace el <b>Tribunal Central de Instancia</b>. «Desaprended» el juzgado de 1.ª instancia.</div>
+<div class="ap-chips"><span>LOPJ: LO 6/1985</span><span>Demarcación y Planta: Ley 38/1988</span><span>CGPJ: LO 4/2013</span><span>Eficiencia: LO 1/2025</span></div>`},
+{id:'g6b',ico:'🧩',t:'Unidad jurisdiccional y tribunales fuera',pg:[5,6],c:'#58cc02',h:`
+<div class="ap-star"><b>117.5</b><span>«La jurisdicción es <b>única</b>». Un solo Poder Judicial para todo el Estado; regularlo es del <b>Estado</b> (las CCAA solo gestionan medios personales y materiales). <b>No</b> hay tribunales de excepción.</span></div>
+<div class="ap-vs"><div style="--k:#58cc02"><h6>No rompe la unidad</h6><p>La especialización en <b>4 órdenes</b>: civil, penal (preferente), contencioso-administrativo y social.</p></div><div style="--k:#ff4b4b"><h6>Excepción de la CE</h6><p>La <b>jurisdicción militar</b>, en el ámbito <b>estrictamente castrense</b> y en el <b>estado de sitio</b>.</p></div></div>
+<h5>Tribunales que NO están en el Poder Judicial</h5>
+<table><tr><td><b>Tribunal Constitucional</b></td><td>intérprete supremo de la CE; solo a instancia de parte. No es una 3.ª instancia</td></tr><tr><td><b>Tribunal de Cuentas</b> (136)</td><td>fiscaliza el sector público; depende de las <b>Cortes</b></td></tr><tr><td><b>Consuetudinarios</b> (art. 19 LOPJ)</td><td>Tribunal de las Aguas de Valencia y Consejo de Hombres Buenos de Murcia</td></tr><tr><td><b>Eclesiásticos</b></td><td>nulidad del matrimonio canónico (luego la valida la Sección de Familia)</td></tr></table>
+<div class="ap-prof">En <b>amparo</b> el TC solo mira si se vulneró un <b>derecho fundamental</b> (ej. tutela judicial, art. 24), no los hechos.</div>`},
+{id:'g6c',ico:'🏛️',t:'CGPJ: concepto y composición',pg:[7,8],c:'#ffc800',h:`
+<div class="ap-lead"><b>Art. 122.2 CE</b>: el CGPJ es el <b>órgano de gobierno</b> del Poder Judicial. Regulado en el <b>Libro VIII</b> de la LOPJ (<b>arts. 558-642</b>, LO 4/2013). Sede: <b>Madrid</b>.</div>
+<div class="ap-k"><div><b>21</b><span>Presidente del TS + 20 vocales</span></div><div><b>5 años</b><span>los nombra el Rey · renovación total</span></div><div><b>3/5</b><span>de cada Cámara</span></div></div>
+<div class="ap-sch" data-t="Quién elige a los 20 vocales"><div class="ap-tree"><span class="r">CGPJ = Presidente + 20</span><ul>
+<li><b class="nd">Congreso: 10</b> 6 del turno judicial + 4 juristas</li>
+<li><b class="nd">Senado: 10</b> 6 del turno judicial + 4 juristas</li>
+<li><b class="nd">12 turno judicial</b> jueces y magistrados de todas las categorías, en activo</li>
+<li><b class="nd">8 juristas</b> abogados y juristas de reconocida competencia con <b>+15 años</b></li>
+<li><b class="nd hot">40 %</b> mínimo de cada sexo entre los 10 de cada Cámara</li></ul></div></div>
+<div class="ap-trap"><b>El truco (Fran)</b>: la <b>CE</b> solo dice cómo se eligen los <b>8 juristas</b> (4 Congreso + 4 Senado, por 3/5). Los <b>12 jueces</b> los deja a la <b>LOPJ</b>, y la LOPJ dice que también los eligen <b>las Cortes</b>. Como los diputados: la CE dice 300-400; los 350, la LOREG.</div>
+<div class="ap-prof">El <b>Presidente no es vocal</b>: lo eligen los 20. Y el CGPJ <b>no tiene vicepresidente</b>.</div>`},
+{id:'g6d',ico:'🔄',t:'Elección, renovación y CGPJ en funciones',pg:[9,10],c:'#ce82ff',h:`
+<div class="ap-fl"><div><b>Comparecencia</b> ante la Comisión de Nombramientos de cada Cámara</div><i></i><div><b>Votación</b> por 3/5 en cada Cámara</div><i></i><div><b>Real Decreto</b> del Rey</div><i></i><div><b>Juramento</b> ante el Rey</div><i></i><div><b>Sesión constitutiva</b> en los <b>5 días</b> siguientes a expirar el anterior</div></div>
+<h5>Requisitos del turno de juristas</h5>
+<ul><li><b class="nd">+15 años</b> de ejercicio profesional.</li><li>Un juez en activo solo si lleva <b>1 año</b> en otra situación.</li><li>Nadie que en los <b>5 años</b> anteriores haya sido Ministro, Secretario de Estado, consejero autonómico, diputado, senador, eurodiputado o parlamentario autonómico.</li><li><b class="nd">No</b> se repite en el Consejo siguiente (sí en otro posterior).</li></ul>
+<h5>¿Y si las Cámaras no votan?</h5>
+<table><tr><td>Solo una ha elegido</td><td>10 nuevos + 10 salientes de la otra, con todas las atribuciones</td></tr><tr><td>Ninguna ha elegido</td><td>sigue el Consejo saliente <b>en funciones</b></td></tr><tr><td>Vocales que llegan tarde</td><td><b>no</b> amplían su mandato</td></tr></table>
+<div class="ap-star"><b>570 bis</b><span>(2021) El CGPJ <b>en funciones NO</b> hace <b>nombramientos discrecionales</b> (TS, AN, TSJ…). Sí puede proponer a los <b>2 magistrados del TC</b>, ser oído sobre el Fiscal General, disciplina, inspección…</span></div>
+<div class="ap-prof">Bloqueo: mandato vencido en <b>diciembre de 2018</b>, renovado en <b>2024</b>; mandato actual hasta <b>2029</b>.</div>`},
+{id:'g6e',ico:'🧰',t:'Atribuciones del CGPJ',pg:[11,13],c:'#ff9600',h:`
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>👤 Nombramientos</h6><ul><li>Propone al <b>Presidente del TS y del CGPJ</b></li><li>Propone a jueces y magistrados («la llave»)</li><li>Propone <b>2 magistrados del TC</b></li><li><b class="nd">Oído</b> antes del Fiscal General</li><li>Nombra al Vicepresidente del TS y al Promotor</li></ul></div>
+<div style="--k:#58cc02"><h6>⚖️ Gobierno</h6><ul><li>Selección, <b>formación</b>, destinos, ascensos</li><li>Régimen <b>disciplinario</b> e inspección</li><li>Instrucciones a órganos de gobierno (nunca sobre cómo juzgar)</li><li>Publicación de sentencias · quejas</li></ul></div>
+<div style="--k:#ffc800"><h6>🏢 Autonomía</h6><ul><li>Reglamentos (sin afectar a terceros)</li><li>Presupuesto propio: control externo del <b>Tribunal de Cuentas</b></li><li>RPT y oposición a Letrados del CGPJ</li></ul></div></div>
+<div class="ap-k"><div><b>30 días</b><span>informe de anteproyectos (improrrogable)</span></div><div><b>15 días</b><span>si es urgente</span></div><div><b>+15 / +10</b><span>prórroga excepcional</span></div></div>
+<div class="ap-c"><h6>Sin informe en plazo</h6>El trámite se tiene por <b>cumplido</b>. Memoria anual a las <b>Cortes</b>, con capítulo de impacto de género. Escuela Judicial en <b>Barcelona</b>.</div>`},
+{id:'g6f',ico:'👑',t:'Presidente del TS y del CGPJ',pg:[14,17],c:'#ff4b4b',h:`
+<div class="ap-lead">«La <b>primera autoridad judicial</b> de la Nación». Hoy: <b>Isabel Perelló</b> (desde 2024).</div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>Quién puede ser</h6><p>Magistrado del TS con requisitos de Presidente de Sala, o jurista con <b>+25 años</b>. <b>No</b> es uno de los 20 vocales.</p></div><div style="--k:#ffc800"><h6>Cómo</h6><p>Votación nominal <b>3 a 7 días</b> después de la sesión constitutiva, por <b>3/5 = 12 votos</b>. Si nadie llega, 2.ª votación entre los 2 más votados.</p></div></div>
+<div class="ap-fl"><div><b>Rey</b> lo nombra por RD refrendado por el <b>Presidente del Gobierno</b></div><i></i><div><b>Jura</b> ante el Rey</div><i></i><div><b>Toma posesión</b> ante el Pleno del TS</div></div>
+<table><tr><td>Mandato</td><td>el del Consejo; <b>reelegible una sola vez</b></td></tr><tr><td>Cese</td><td>fin del mandato, renuncia o el <b>Pleno por 3/5</b> (incapacidad o incumplimiento grave)</td></tr><tr><td>Situación</td><td>si es juez, <b>servicios especiales</b></td></tr><tr><td>Funciones</td><td>preside Pleno y Permanente con <b>voto de calidad</b></td></tr></table>`},
+{id:'g6g',ico:'🗳️',t:'Vicepresidente del TS y Pleno',pg:[18,19],c:'#1cb0f6',h:`
+<div class="ap-trap">¿Forma parte del CGPJ el <b>Vicepresidente del TS</b>? <b>NO</b>. Solo lo preside <b>en funciones</b>. Tampoco son miembros el <b>Secretario General</b> (voz sin voto) ni el <b>Promotor</b>.</div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>Vicepresidente del TS</h6><p><b>3/5</b> del Pleno a propuesta del Presidente (7 días antes) · <b>5 años</b> · sigue en <b>servicio activo</b>.</p></div><div style="--k:#ce82ff"><h6>Director del Gabinete</h6><p>Lo nombra y cesa <b>libremente el Presidente</b>: dura lo que dure la confianza.</p></div></div>
+<h5>El Pleno «conoce de casi todo»</h5>
+<ul><li>Propone por 3/5 a los <b>2 del TC</b> y al Presidente; informa sobre el Fiscal General.</li><li>Nombramientos discrecionales (ningún sexo por debajo del <b>40 %</b>).</li><li>Resuelve los expedientes con propuesta de <b>SEPARACIÓN</b> y las alzadas contra la Disciplinaria y la Permanente.</li><li>Reglamentos, presupuesto, Memoria anual.</li></ul>
+<div class="ap-k"><div><b>12</b><span>quórum para elegir Presidente</span></div><div><b>10 + P</b><span>quórum en las demás</span></div><div><b>1 / mes</b><span>sesión ordinaria · extraordinaria: 5 vocales</span></div></div>`},
+{id:'g6h',ico:'🧩',t:'Comisiones y Promotor',pg:[20,25],c:'#58cc02',h:`
+<table><tr><th>Comisión</th><th>Composición</th><th>Mandato</th><th>Qué hace</th></tr>
+<tr><td><b>Permanente</b></td><td>Presidente + 7 (4 + 3)</td><td>anual</td><td>el día a día, «órgano de guardia»</td></tr>
+<tr><td><b>Disciplinaria</b></td><td>7 (4 + 3), sin Presidente</td><td><b>5 años</b></td><td>faltas graves y muy graves (no separación)</td></tr>
+<tr><td><b>Calificación</b></td><td>5 (3 + 2)</td><td>anual</td><td>informa los nombramientos del Pleno</td></tr>
+<tr><td><b>Asuntos Económicos</b></td><td>3</td><td>anual</td><td>gerencia y borrador de presupuesto</td></tr>
+<tr><td><b>Igualdad</b></td><td>3</td><td>anual</td><td>impacto de género y violencia de género</td></tr>
+<tr><td><b>Protección de Datos</b></td><td>3 (2 + 1)</td><td><b>5 años</b></td><td>datos de los tribunales; recurso a la Sala 3.ª del TS</td></tr></table>
+<div class="ap-mn">5 años: «<b>Disciplina</b> con tus <b>Datos</b>». Las demás, anuales. Siempre mayoría de jueces.</div>
+<div class="ap-fl"><div><b>Promotor</b> instruye</div><i></i><div><b>Comisión Disciplinaria</b> resuelve</div><i></i><div><b>Pleno</b> si es separación · alzada en <b>1 mes</b></div></div>
+<div class="ap-prof">Instruir ≠ resolver: como en penal (instructor, enjuiciador, vigilancia penitenciaria). El <b>Promotor</b> lo nombra el <b>Pleno</b> por <b>5 años</b>, en servicios especiales, y <b>no</b> es miembro del CGPJ.</div>`}
+]};
 /* ===== ESPECÍFICO TEMA 1 · La SS en la CE de 1978 y el TRLGSS (libro Adams 1-1 a 1-25 + clase 1 de Paco, 1-oct) ===== */
 APX.e1={prof:'Paco',intro:'Paco: «lo más importante del tema» son los <b>artículos de la CE</b> (aprenderlos <b>literales</b>, «como un poema») y el <b>reparto de competencias</b> Estado-CCAA. Y la <b>estructura del TRLGSS</b> (RDLeg <b>8/2015</b>, de 30 de octubre) «es muy preguntable». En el examen caen 3-4 preguntas por tema.',secs:[
 {id:'e1a',ico:'🕰️',t:'Historia y caracteres del sistema',pg:[1,5],c:'#8aa0ab',h:`
