@@ -5510,6 +5510,81 @@ CHARLA.s5=CHARLA.e2;CHARLA.s6=CHARLA.e4;
 html body[data-bg]:not([data-bg=home])[data-tema=g6]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.12) 30%,rgba(10,16,26,.5) 100%),url(assets/tg_6.jpg)!important}
 html body[data-bg]:not([data-bg=home])[data-tema=s5]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_resp.jpg)!important}
 html body[data-bg]:not([data-bg=home])[data-tema=s6]::before{opacity:1!important;background-image:linear-gradient(180deg,rgba(10,16,26,.45) 0%,rgba(10,16,26,.18) 30%,rgba(10,16,26,.55) 100%),url(assets/tm_biblio.jpg)!important}`;document.head.appendChild(st)})();
+
+/* ===== Apuntes en voz alta: botón «Escuchar» con voz en español (Web Speech API del navegador) ===== */
+(function(){
+const SY=window.speechSynthesis;if(!SY||typeof SpeechSynthesisUtterance==='undefined')return;
+const st=document.createElement('style');st.textContent=`.apv-tts{display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#2ec4ff,#1899d6);color:#fff;border:none;border-radius:12px;height:38px;padding:0 12px;font:900 13px "Nunito",system-ui,sans-serif;box-shadow:0 3px 0 #0f6fa0;cursor:pointer;white-space:nowrap}
+.apv-tts.on{background:linear-gradient(180deg,#ff6b6b,#e04343);box-shadow:0 3px 0 #a52a2a}
+.apv-tts:active{transform:translateY(2px);box-shadow:0 1px 0 #0f6fa0}
+.apv-rate{background:#23333b;border:none;color:#cfe3ea;border-radius:12px;height:38px;min-width:46px;padding:0 8px;font:900 12px "Nunito",system-ui,sans-serif;cursor:pointer}
+.apv .ap-reading{outline:3px solid #ffc800!important;outline-offset:3px;border-radius:8px;background-color:rgba(255,200,0,.13)!important;transition:background-color .2s}
+.apv.tts-on .apv-body [data-tts]{cursor:pointer}`;document.head.appendChild(st);
+
+let voice=null;const pickVoice=()=>{const vs=SY.getVoices().filter(v=>/^es/i.test(v.lang));voice=vs.find(v=>/es[-_]ES/i.test(v.lang)&&/google/i.test(v.name))||vs.find(v=>/es[-_]ES/i.test(v.lang)&&/(m[oó]nica|elvira|alvaro|álvaro|helena|laura|pablo|dalia|natural)/i.test(v.name))||vs.find(v=>/es[-_]ES/i.test(v.lang))||vs[0]||null};
+pickVoice();if('onvoiceschanged' in SY)SY.addEventListener('voiceschanged',pickVoice);
+
+const ORD={1:'primero',2:'segundo',3:'tercero',4:'cuarto',5:'quinto',6:'sexto',7:'séptimo',8:'octavo',9:'noveno',10:'décimo'};
+const ORDA={1:'primera',2:'segunda',3:'tercera',4:'cuarta',5:'quinta',6:'sexta',7:'séptima',8:'octava',9:'novena',10:'décima'};
+const FR={'1/2':'un medio','1/3':'un tercio','2/3':'dos tercios','1/4':'un cuarto','3/4':'tres cuartos','1/5':'un quinto','2/5':'dos quintos','3/5':'tres quintos','4/5':'cuatro quintos','1/10':'un décimo','1/6':'un sexto'};
+const AB=[[/\barts\./g,'artículos'],[/\bart\./gi,'artículo'],[/\bapdo\./g,'apartado'],[/\bpágs\./g,'páginas'],[/\bpág\./g,'página'],[/\bnúm\./g,'número'],[/\bp\. ej\./g,'por ejemplo'],[/\bej\./g,'por ejemplo'],[/\bpres\./gi,'presidente'],
+ [/\bRDLeg\b/g,'real decreto legislativo'],[/\bRD\b/g,'real decreto'],[/\bLO\b/g,'ley orgánica'],[/\bCE\b/g,'Constitución'],[/\bCCAA\b/g,'comunidades autónomas'],[/\bCA\b/g,'comunidad autónoma'],[/\bTS\b/g,'Tribunal Supremo'],[/\bTC\b/g,'Tribunal Constitucional'],[/\bTSJ\b/g,'Tribunal Superior de Justicia'],[/\bAN\b/g,'Audiencia Nacional'],
+ [/\bTRLGSS\b/g,'Ley General de la Seguridad Social'],[/\bLGSS\b/g,'Ley General de la Seguridad Social'],[/\bTGSS\b/g,'Tesorería General'],[/\bITSS\b/g,'Inspección de Trabajo'],[/\bSS\b/g,'Seguridad Social'],[/\bRG\b/g,'Régimen General'],[/\bSMI\b/g,'salario mínimo'],[/\bIT\b/g,'incapacidad temporal'],[/\bCP\b/g,'contingencias profesionales'],[/\bCC\b/g,'contingencias comunes'],[/\bBOCG\b/g,'Boletín de las Cortes'],[/\bDA\b/g,'disposición adicional'],[/\bDT\b/g,'disposición transitoria'],[/\bTRB\b/g,'toneladas de registro bruto'],[/\bLOPJ\b/g,'ley orgánica del Poder Judicial']];
+function say(t){t=String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,' ')
+ .replace(/(\d+)\.º/g,(m,n)=>ORD[n]||m).replace(/(\d+)\.ª/g,(m,n)=>ORDA[n]||m)
+ .replace(/\b(\d+\/\d+)\b/g,(m)=>FR[m]||m.replace('/',' de '))
+ .replace(/(^|[\s(])\+(\d)/g,'$1más de $2').replace(/\+/g,' más ')
+ .replace(/[①②③④⑤⑥⑦⑧⑨]/g,c=>' '+['uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve']['①②③④⑤⑥⑦⑧⑨'.indexOf(c)]+' ').replace(/(\d)\s?h\b/g,'$1 horas').replace(/(\d)\s?€/g,'$1 euros').replace(/€/g,' euros').replace(/→/g,': ').replace(/[·•|]/g,', ').replace(/≠/g,' no es lo mismo que ').replace(/≥/g,' al menos ').replace(/≤/g,' como máximo ').replace(/=/g,' igual a ').replace(/[«»"“”]/g,'').replace(/\s+\/\s+/g,' o ').replace(/[▼▶◀✔✓★☆]/g,' ');
+ AB.forEach(([r,w])=>t=t.replace(r,w));return t.replace(/(\d) (\d)/g,'$1, $2').replace(/\s+,/g,',').replace(/\s+/g,' ').trim()}
+
+/* Unidades de lectura: bloques de texto en orden (párrafos, viñetas, filas, cajas) */
+function units(body){const out=[];const isBlock=el=>{const d=getComputedStyle(el).display;return d!=='inline'&&d!=='contents'&&d!=='none'};
+ const walk=el=>{if(el.nodeType!==1||getComputedStyle(el).display==='none'||/^(BUTTON|SCRIPT|STYLE)$/.test(el.tagName))return;
+  const kids=[...el.children].filter(c=>isBlock(c)&&c.textContent.trim());
+  const small=kids.length&&kids.length<=3&&el.textContent.trim().length<150&&kids.every(c=>![...c.children].some(isBlock));
+  if(small||el.classList.contains('ap-hd')||el.tagName==='TR'||el.tagName==='LI'&&!el.querySelector('ul,ol')||!kids.length){if(el.textContent.trim())out.push(el);return}
+  const own=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()||n.nodeType===1&&!isBlock(n)&&n.textContent.trim());
+  if(own&&el.dataset.t===undefined){/* texto propio mezclado con bloques: se lee entero */out.push(el);return}
+  if(el.dataset.t)out.push({head:el.dataset.t,el});
+  kids.forEach(walk)};
+ [...body.children].forEach(walk);return out}
+function txt(el){return getComputedStyle(el).textTransform==='uppercase'?el.textContent:el.innerText}
+function textOf(u){if(u.head)return 'Esquema: '+u.head+'.';const el=u;
+ if(el.classList.contains('ap-hd')){const sp=el.querySelectorAll('span');return 'Apartado '+(sp[0]?sp[0].textContent:'')+': '+(sp[sp.length-1]?sp[sp.length-1].textContent:'')+'.'}
+ if(el.tagName==='TR')return [...el.children].map(c=>txt(c).trim()).filter(Boolean).join(': ')+'.';
+ let t=txt(el).trim().split(/\n+/).map(x=>x.trim()).filter(Boolean).reduce((a,x)=>!a?x:/[.:;,!?]$/.test(a)?a+' '+x:/^[a-záéíóúñü(]/.test(x)?a+' '+x:a+', '+x,'');
+ if(el.classList.contains('ap-prof'))t='Lo que remarca '+(el.dataset.p||'el profesor')+': '+t;else if(el.classList.contains('ap-trap'))t='Ojo, trampa: '+t;else if(el.classList.contains('ap-mn'))t='Truco: '+t;
+ return /[.:!?]$/.test(t)?t:t+'.'}
+
+let run=null;const RATES=[1,1.15,1.3,0.9];let ri=+(localStorage.getItem('ttsRate')||0)||0;
+function stop(v){if(run){run.stopped=true;run=null}SY.cancel();if(v){v.classList.remove('tts-on');v.querySelectorAll('.ap-reading').forEach(e=>e.classList.remove('ap-reading'));const b=v.querySelector('.apv-tts');if(b){b.classList.remove('on');b.innerHTML='🔊 Escuchar'}}}
+function start(v,from){stop(v);const body=v.querySelector('.apv-body');if(!body)return;const us=units(body);if(!us.length)return;
+ const me={stopped:false};run=me;v.classList.add('tts-on');const b=v.querySelector('.apv-tts');if(b){b.classList.add('on');b.innerHTML='⏹ Parar'}
+ us.forEach((u,k)=>{const el=u.el||u;el.dataset.tts=k});
+ const title=v.querySelector('.apv-tabs .on');let k=Math.max(0,from||0);
+ const next=()=>{if(me.stopped)return;v.querySelectorAll('.ap-reading').forEach(e=>e.classList.remove('ap-reading'));
+  if(k>=us.length){/* fin del apartado: pasa al siguiente y sigue leyendo */const nx=v.querySelector('.apv-foot button[data-d="1"]');if(nx&&!/Terminar/.test(nx.textContent)){v._ttsCont=true;nx.click()}else stop(v);return}
+  const u=us[k],el=u.el||u;el.classList.add('ap-reading');try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
+  const ut=new SpeechSynthesisUtterance(say(textOf(u)));ut.lang='es-ES';if(voice)ut.voice=voice;ut.rate=RATES[ri];
+  ut.onend=()=>{if(me.stopped)return;k++;next()};ut.onerror=e=>{if(me.stopped||e.error==='interrupted'||e.error==='canceled')return;k++;next()};SY.speak(ut)};
+ next()}
+
+function decorate(v){if(v.querySelector('.apv-tts'))return;const x=v.querySelector('.apv-x');if(!x)return;
+ const r=document.createElement('button');r.className='apv-rate';r.title='Velocidad de lectura';r.textContent=RATES[ri]+'x';
+ const b=document.createElement('button');b.className='apv-tts';b.innerHTML='🔊 Escuchar';b.title='Leer en voz alta';
+ x.parentNode.insertBefore(r,x);x.parentNode.insertBefore(b,x);
+ b.onclick=e=>{e.stopPropagation();if(run)stop(v);else start(v)};
+ r.onclick=e=>{e.stopPropagation();ri=(ri+1)%RATES.length;localStorage.setItem('ttsRate',ri);r.textContent=RATES[ri]+'x';if(run){const cur=v.querySelector('.ap-reading');start(v,cur?+cur.dataset.tts:0)}};
+ const body=v.querySelector('.apv-body');if(body)body.addEventListener('click',e=>{if(!run)return;const el=e.target.closest('[data-tts]');if(el&&!e.target.closest('button,a')){start(v,+el.dataset.tts)}});
+ if(v._ttsCont){v._ttsCont=false;setTimeout(()=>start(v),350)}}
+
+const _oa=openApuntes;openApuntes=function(){const r=_oa.apply(this,arguments);const vs=document.querySelectorAll('.apv');const v=vs[vs.length-1];if(v&&!v._tts){v._tts=1;decorate(v);
+  new MutationObserver(()=>{if(!v.querySelector('.apv-tts')){const cont=v._ttsCont;stop(v);v._ttsCont=cont;decorate(v)}}).observe(v,{childList:true});
+  new MutationObserver((ms,o)=>{if(!document.body.contains(v)){stop(null);o.disconnect()}}).observe(document.body,{childList:true})}
+ return r};
+window.addEventListener('pagehide',()=>SY.cancel());document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){const v=document.querySelector('.apv');stop(v)}});
+})();
+
 </script>
 </body>
 </html>
