@@ -1,0 +1,9 @@
+Audio de los apuntes leídos en voz alta.
+
+Voz: Chatterbox Multilingual, versión castellano de España (Resemble AI, licencia MIT):
+https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es
+Voz de referencia: es_es_f1.wav de las muestras de demostración de Resemble AI.
+El audio lleva la marca de agua inaudible PerTh que Chatterbox añade a todo lo que genera.
+Cada archivo <hash>.mp3 es un párrafo de los apuntes; el hash (FNV-1a de 32 bits) es el del
+texto que lee el juego (say(textOf(u))) e index.json lista los que existen y su duración.
+Se genera con .github/workflows/voz.yml (rama voz-chatterbox) y tools/voz/gen_cbx.py.

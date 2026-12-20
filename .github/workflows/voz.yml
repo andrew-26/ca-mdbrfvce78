@@ -1,0 +1,59 @@
+name: Voz de los apuntes (Chatterbox castellano)
+on:
+  push:
+    branches: [voz-chatterbox]
+    paths: ['tools/voz/run.txt']
+permissions:
+  contents: write
+concurrency: { group: voz-chatterbox, cancel-in-progress: false }
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      NSH: '20'
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/voz }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Instalar Chatterbox (CPU), Whisper y ffmpeg
+        working-directory: tools/voz
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 "transformers==4.46.3" "huggingface_hub<1.0" "setuptools<81" sherpa-onnx==1.12.40 soundfile
+          # código de inferencia es-ES del Space oficial de Resemble AI (MIT)
+          while read f; do mkdir -p "cbx_src/$(dirname "$f")"; curl -sfL -o "cbx_src/$f" "https://huggingface.co/spaces/ResembleAI/Chatterbox-Multilingual-TTS-es-es/raw/main/$f"; done < cbx_files.txt
+          curl -sfL -o ref.wav https://storage.googleapis.com/chatterbox-demo-samples/mtl-v3-single-language-prompts/es-es/es_es_f1.wav
+          mkdir -p whisper && curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C whisper
+      - name: Generar audio (trozo ${{ matrix.shard }})
+        working-directory: tools/voz
+        run: python gen_cbx.py ${{ matrix.shard }} $NSH out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'voz-${{ matrix.shard }}', path: tools/voz/out, retention-days: 5 }
+  juntar:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'voz-*', merge-multiple: true, path: nuevos }
+      - name: Subir el audio a la rama voz-chatterbox
+        run: |
+          mkdir -p assets/voz tools/voz/logs
+          cp -r nuevos/*/ assets/voz/ 2>/dev/null || true
+          mv nuevos/log_*.jsonl tools/voz/logs/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/voz tools/voz/logs
+          git commit -m "Voz de los apuntes: audio generado con Chatterbox es-ES" || echo "nada nuevo"
+          git push origin HEAD:voz-chatterbox
