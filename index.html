@@ -2707,6 +2707,22 @@ html body .path .stars.st3{top:30px!important;bottom:auto!important;left:calc(10
 /* etiquetas (TEORÍA, APLICA…) más contrastadas */
 html body .path .nrow .stars.lbl{background:linear-gradient(#16283a,#0c1824)!important;border:2px solid rgba(255,255,255,.85)!important;color:#fff!important;box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 0 3px rgba(8,14,22,.45)!important}
 html body .path .stars.st3.lft{left:auto!important;right:calc(100% + 8px)!important}
+/* Barra superior y selector de temas fijos al bajar (21-dic). overflow-x:hidden en body/html anulaba el sticky */
+html,body{overflow-x:clip!important}
+.topbar{position:sticky!important;top:0!important;z-index:40!important;background:#0c141c!important;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+html body .wrap>.seg:first-child{position:sticky;top:var(--tbh,52px);display:flex!important;width:auto!important;max-width:none!important;box-sizing:border-box;z-index:35;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px 20px!important;padding:8px 12px;background:rgba(12,20,28,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+html body .wrap>.seg:first-child::-webkit-scrollbar{display:none}
+html body .wrap>.seg:first-child button{flex:0 0 auto}
+html body .sect.ub{scroll-margin-top:calc(var(--tbh,52px) + 70px)!important}
+/* Etiquetas largas en dos líneas para que no se salgan; «¡LÉEME!/¡A JUGAR!» al lado del botón (21-dic) */
+html body .path .nrow .stars.lbl{white-space:normal!important;max-width:150px;width:max-content;text-align:center;line-height:1.15!important;padding:4px 12px!important}
+html body .nrow .tipx.tr,html body .nrow .tipx.tl{top:16px!important;transform:none!important;white-space:nowrap;animation:tipside 1.2s ease-in-out infinite!important}
+html body .nrow .tipx.tr{left:calc(100% + 16px)!important;right:auto!important}
+html body .nrow .tipx.tl{right:calc(100% + 16px)!important;left:auto!important}
+html body .nrow .tipx.tr::after,html body .nrow .tipx.tl::after{bottom:auto!important;top:50%!important;margin:-7px 0 0!important}
+html body .nrow .tipx.tr::after{left:-9px!important;transform:rotate(135deg)!important}
+html body .nrow .tipx.tl::after{left:auto!important;right:-9px!important;transform:rotate(-45deg)!important}
+@keyframes tipside{50%{translate:0 -4px}}
 </style>
 </head>
 <body>
@@ -5084,7 +5100,7 @@ function path(){document.body.dataset.bg=cur;
    else if(l.expert||l.exam)btn=`<button class="nd ${l.exam?'exm':'xpt'} ${done?'done':''}" onclick="tapNode('${l.id}',${lock})"><img src="assets/ico_${l.exam?'simulacro':'experto'}.png" alt=""></button><div class="stars">${l.exam?'SIMULACRO':'EXPERTO'} ${'★'.repeat(st)}</div>`;
    else {const isL=/_L\d+$/.test(l.id);if(isL)lnum++;btn=`<button class="nd coin ${l.apl?'apl':''} ${done?'done':lock?'lock':'on'} ${isCur?'curn':''}" onclick="tapNode('${l.id}',${lock})">${done?'✔':lock?'🔒':l.apl?'🧠':'★'}</button>${isL?`<div class="nbadge">${lnum}</div>`:`<div class="stars lbl">${l.name.replace(/ ·.*/,'').slice(0,l.apl?22:18).toUpperCase()}</div>`}${done?`<div class="stars st3 ${off>0?'lft':''}">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>`:''}`}
    const ring=isCur&&l.type!=='chest'&&l.type!=='boss'?`<div class="ring"><i style="--p:${Math.min(100,(st/3)*100)}%"></i></div>`:'';
-   const tip=isCur?`<div class="tipx">${l.type==='chest'?'🎁 ¡ÁBREME!':l.type==='ficha'?'📖 ¡LÉEME!':l.type==='battle'||l.type==='boss'?'⚔️ ¡A LUCHAR!':'▶ ¡A JUGAR!'}</div>`:'';
+   const tip=isCur?`<div class="tipx ${off>0?'tl':'tr'}">${l.type==='chest'?'🎁 ¡ÁBREME!':l.type==='ficha'?'📖 ¡LÉEME!':l.type==='battle'||l.type==='boss'?'⚔️ ¡A LUCHAR!':'▶ ¡A JUGAR!'}</div>`:'';
    const NPCS=['dani','llanos','controlador','magistrado'];const nk=NPCS[(ui*2+(i===5?1:0))%4];const masc=(i===2||i===5)?`<div class="mascot comp" style="left:calc(50% + ${off<=0?70:-200}px);top:-6px" onclick="encounter('${nk}','${u.id}')"><span class="excl">!</span><img src="assets/npc_${nk}.png" alt=""></div>`:'';
    html+=`<div class="nrow" data-lv="${l.id}" style="transform:translateX(${off}px)"><div style="position:relative">${ring}${tip}${btn}</div></div>${masc?`<div style="position:relative;height:0;width:100%">${masc.replace('top:-6px','top:-90px')}</div>`:''}`;
   });html+='</div>'});
@@ -5647,6 +5663,9 @@ window.shop=function(){try{SFX.tap()}catch(e){}const m=document.createElement('d
  draw();m.addEventListener('click',e=>{if(e.target===m){m.remove();try{if(['home','path','perfil','album'].includes(view))render()}catch(e){}}})};
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.topbar .s.gem');if(g&&!document.querySelector('.shopm'))shop()});
 })();
+
+/* altura real de la barra superior para colocar debajo el selector de temas */
+(function(){const set=()=>{const t=document.querySelector('.topbar');if(t)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};new MutationObserver(set).observe(document.getElementById('app'),{childList:true});addEventListener('resize',set);set()})();
 </script>
 </body>
 </html>
