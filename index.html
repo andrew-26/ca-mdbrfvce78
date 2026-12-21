@@ -2691,6 +2691,23 @@ html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient
 .sect.ub .guide.gap{background:linear-gradient(#5fd0ff,#1cb0f6)!important;border-color:#c9eeff!important}
 .sect.ub .guide:active{transform:translateY(3px)}
 </style>
+<style id="nodos-v2">
+/* Botones del camino más legibles sobre fondos ilustrados (21-dic) */
+html body .path .nd.coin,html body .path .nd.fic{border:4px solid rgba(255,255,255,.92)!important;outline:5px solid rgba(8,14,22,.62);outline-offset:0}
+html body .path .nd.coin.on{background:radial-gradient(circle at 35% 28%,#b7ffe2 0,#34d39d 34%,#129165 74%,#0b6a49 100%)!important;box-shadow:0 7px 0 #064d34,0 0 0 9px rgba(52,211,157,.28),0 12px 26px rgba(0,0,0,.55)!important}
+html body .path .nd.coin.apl.on{background:radial-gradient(circle at 35% 28%,#f1d9ff 0,#c47bff 34%,#8a3fd6 74%,#5f22a3 100%)!important;box-shadow:0 7px 0 #45177a,0 0 0 9px rgba(196,123,255,.3),0 12px 26px rgba(0,0,0,.55)!important}
+html body .path .nd.coin.done{background:radial-gradient(circle at 35% 28%,#fff6c8 0,#ffd23f 38%,#e0a000 80%,#b77f00 100%)!important;box-shadow:0 7px 0 #8a5f00,0 12px 26px rgba(0,0,0,.55)!important;color:#fff;text-shadow:0 2px 0 #9a6a00,0 0 6px rgba(120,80,0,.6)}
+html body .path .nd.coin.lock{background:radial-gradient(circle at 35% 28%,#7b8a96 0,#4a5864 45%,#2c3640 100%)!important;box-shadow:0 7px 0 #1a222a,0 12px 26px rgba(0,0,0,.55)!important;border-color:rgba(255,255,255,.45)!important;filter:none!important;color:#c8d3dc;font-size:28px}
+html body .path .nd.fic{background:radial-gradient(circle at 35% 28%,#c9e6ff 0,#5aa0f0 38%,#2563b8 78%,#184a8f 100%)!important;box-shadow:0 7px 0 #0f3466,0 0 0 9px rgba(90,160,240,.25),0 12px 26px rgba(0,0,0,.55)!important}
+html body .path .nd.fic.done{filter:none!important;background:radial-gradient(circle at 35% 28%,#d6e2ec 0,#8aa2b6 40%,#56708a 100%)!important;box-shadow:0 7px 0 #34475a,0 12px 26px rgba(0,0,0,.55)!important}
+/* número de lección: debajo del botón, con contorno oscuro */
+html body .path .nbadge{top:90px!important;background:#0f7a55!important;border:2.5px solid #fff!important;box-shadow:0 3px 0 #064d34,0 0 0 3px rgba(8,14,22,.6)!important;font-size:19px!important;min-width:36px!important;height:32px!important}
+/* estrellas de lección hecha: encima del botón, sin tapar el número */
+html body .path .stars.st3{top:30px!important;bottom:auto!important;left:calc(100% + 8px)!important;transform:none!important;background:rgba(8,14,22,.82)!important;border:1.5px solid rgba(255,210,63,.75)!important;border-radius:999px!important;padding:1px 10px!important;color:#ffd23f!important;font-size:15px!important;line-height:20px!important;letter-spacing:2px!important;box-shadow:0 3px 8px rgba(0,0,0,.45)!important}
+/* etiquetas (TEORÍA, APLICA…) más contrastadas */
+html body .path .nrow .stars.lbl{background:linear-gradient(#16283a,#0c1824)!important;border:2px solid rgba(255,255,255,.85)!important;color:#fff!important;box-shadow:0 3px 0 rgba(0,0,0,.45),0 0 0 3px rgba(8,14,22,.45)!important}
+html body .path .stars.st3.lft{left:auto!important;right:calc(100% + 8px)!important}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -5011,7 +5028,7 @@ function go(v,b){if(b)cur=b;view=v;try{SFX.tap()}catch(e){}render()}
 function render(){document.body.classList.remove('in-battle');clearInterval(window.LTM);if(B&&B.tm&&view!=='battle')clearInterval(B.tm);window.scrollTo(0,0);touchStreak();({home,path,album,perfil})[view]()}
 function chrome(inner){const {r,i}=rankOf(S.xp);
  app.innerHTML=`<div class="topbar"><span class="s" style="cursor:pointer" onclick="go('perfil')"><span class="rkb">${r[2]}</span><span class="rkn">${gtitle(r[1]).replace(/\s*\(.*\)/,'')}</span></span><span class="s fire">🔥 ${S.streak}</span><span class="s gem">💎 ${S.coins}</span><span class="s xp">⚡ ${S.xp}</span><span id="svd" class="svd ok">✓ Guardado</span><span class="s" style="cursor:pointer" onclick="S.snd=!S.snd;save();if(!S.snd)MUS.stop();else MUS.start();render()">${S.snd?'🔊':'🔇'}</span></div>${inner}
- <div class="nav"><div><button class="${view==='home'||view==='path'?'on':''}" onclick="go('home')"><b>🏛️</b>APRENDER</button><button class="${view==='album'?'on':''}" onclick="go('album')"><b>🃏</b>ÁLBUM</button><button class="${view==='perfil'?'on':''}" onclick="go('perfil')"><b>${'👤'}</b>CARRERA</button></div></div>`}
+ <div class="nav"><div><button class="${view==='home'||view==='path'?'on':''}" onclick="go('home')"><b>🏛️</b>APRENDER</button><button class="${view==='album'?'on':''}" onclick="go('album')"><b>🃏</b>ÁLBUM</button><button class="${view==='perfil'?'on':''}" onclick="go('perfil')"><b>${'👤'}</b>CARRERA</button><button class="navshop" onclick="shop()"><b>🛒</b>TIENDA</button></div></div>`}
 
 /* ===== MOTOR DE ENGANCHE: objetivo diario, misiones, doble XP, ascensos ===== */
 const GOAL=200;
@@ -5065,7 +5082,7 @@ function path(){document.body.dataset.bg=cur;
    else if(l.type==='boss')btn=`<button class="nd troph ${lock?'lock':''}" onclick="tapNode('${l.id}',${lock})">${img(l.foe,4,true,l.tint)}</button>${done?'<div class="stars">🏆 VENCIDO</div>':''}`;
    else if(l.type==='battle')btn=`<button class="nd bat icon ${done?'done':''}" onclick="tapNode('${l.id}',${lock})"><img src="assets/ico_combate.png" alt=""></button><div class="stars">EXTRA · COMBATE ${'★'.repeat(st)}</div>`;
    else if(l.expert||l.exam)btn=`<button class="nd ${l.exam?'exm':'xpt'} ${done?'done':''}" onclick="tapNode('${l.id}',${lock})"><img src="assets/ico_${l.exam?'simulacro':'experto'}.png" alt=""></button><div class="stars">${l.exam?'SIMULACRO':'EXPERTO'} ${'★'.repeat(st)}</div>`;
-   else {const isL=/_L\d+$/.test(l.id);if(isL)lnum++;btn=`<button class="nd coin ${l.apl?'apl':''} ${done?'done':lock?'lock':'on'} ${isCur?'curn':''}" onclick="tapNode('${l.id}',${lock})">${done?'✔':l.apl?'🧠':'★'}</button>${isL?`<div class="nbadge">${lnum}</div>`:`<div class="stars lbl">${l.name.replace(/ ·.*/,'').slice(0,l.apl?22:18).toUpperCase()}</div>`}${done?`<div class="stars st3">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>`:''}`}
+   else {const isL=/_L\d+$/.test(l.id);if(isL)lnum++;btn=`<button class="nd coin ${l.apl?'apl':''} ${done?'done':lock?'lock':'on'} ${isCur?'curn':''}" onclick="tapNode('${l.id}',${lock})">${done?'✔':lock?'🔒':l.apl?'🧠':'★'}</button>${isL?`<div class="nbadge">${lnum}</div>`:`<div class="stars lbl">${l.name.replace(/ ·.*/,'').slice(0,l.apl?22:18).toUpperCase()}</div>`}${done?`<div class="stars st3 ${off>0?'lft':''}">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>`:''}`}
    const ring=isCur&&l.type!=='chest'&&l.type!=='boss'?`<div class="ring"><i style="--p:${Math.min(100,(st/3)*100)}%"></i></div>`:'';
    const tip=isCur?`<div class="tipx">${l.type==='chest'?'🎁 ¡ÁBREME!':l.type==='ficha'?'📖 ¡LÉEME!':l.type==='battle'||l.type==='boss'?'⚔️ ¡A LUCHAR!':'▶ ¡A JUGAR!'}</div>`:'';
    const NPCS=['dani','llanos','controlador','magistrado'];const nk=NPCS[(ui*2+(i===5?1:0))%4];const masc=(i===2||i===5)?`<div class="mascot comp" style="left:calc(50% + ${off<=0?70:-200}px);top:-6px" onclick="encounter('${nk}','${u.id}')"><span class="excl">!</span><img src="assets/npc_${nk}.png" alt=""></div>`:'';
