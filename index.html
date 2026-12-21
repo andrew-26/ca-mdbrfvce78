@@ -5097,7 +5097,7 @@ function drawTrails(){document.querySelectorAll('.path').forEach(p=>{p.querySele
  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i],my=(b+e)/2;d+=` C${a} ${my},${c} ${my},${c} ${e}`}
  let sp='';for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[c,e]=pts[i+1];for(let k=0;k<2;k++){const t=.3+k*.4,x=a+(c-a)*t+(k?18:-18),y=b+(e-b)*t;sp+=`<path d="M${x} ${y-5}l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#5fe3b0" opacity=".85"><animate attributeName="opacity" values=".2;.9;.2" dur="${2+k}s" repeatCount="indefinite"/></path>`}}
  p.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${r0.width}" height="${r0.height}"><path d="${d}" fill="none" stroke="rgba(220,235,245,.55)" stroke-width="4" stroke-dasharray="9 11" stroke-linecap="round"/>${sp}</svg>`)})}
-window.addEventListener('resize',()=>{if(view==='path'){fitLbl();drawTrails()}});
+window.addEventListener('resize',()=>{if(view==='path'){fitLbl();drawTrails()}});window.addEventListener('load',()=>{if(view==='path'){fitLbl();drawTrails()}});
 function uProg(u){const lv=u.levels.filter(l=>l.type!=='ficha'&&l.type!=='chest');const d=lv.filter(l=>S.stars[l.id]>0).length;return [d,lv.length]}
 function path(){document.body.dataset.bg=cur;
  const B=BLOCKS[cur];const OFF=[0,-75,-100,-75,0,75,100,75];let html='';
@@ -5125,7 +5125,7 @@ function path(){document.body.dataset.bg=cur;
   });html+='</div>'});
  chrome(`<div class="wrap" style="--C:${B.C};--C2:${B.C2}">${html}</div>`);
  document.body.dataset.tema=B.units[0].id;
- requestAnimationFrame(()=>{fitLbl();drawTrails()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(view==='path'){fitLbl();drawTrails()}});
+ requestAnimationFrame(()=>{fitLbl();drawTrails()});if(window.ResizeObserver){if(window._tro)_tro.disconnect();window._tro=new ResizeObserver(()=>{cancelAnimationFrame(window._trr);window._trr=requestAnimationFrame(()=>{if(view==='path'){fitLbl();drawTrails()}})});document.querySelectorAll('.path,.path .nrow .stars,.path .nrow .nd').forEach(e=>_tro.observe(e))}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(view==='path'){fitLbl();drawTrails()}});
  if(window._tio)_tio.disconnect();
  window._tio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)document.body.dataset.tema=e.target.id.replace(/^[up]_/,'')})},{rootMargin:'-45% 0px -50% 0px'});
  document.querySelectorAll('.sect.ub').forEach(el=>_tio.observe(el));
@@ -5307,7 +5307,7 @@ function quitL(){if(!L||document.querySelector('.qxm'))return;L.pause=1;try{SFX.
  const av=(!S.av||S.av==='chico')?`assets/${(typeof EVO_IMG!=='undefined'&&(EVO_IMG[c]||EVO_IMG[0]))||'hero'}.png`:`assets/av_${S.av}.png`;
  const ani=(left<=2&&done>0?['¡Venga, que ya casi lo tienes!','Un último empujón y la terminas.']:done*2>=n?['Ya llevas más de la mitad. ¡Sigue!','Paco y Fran estarían orgullosos. ¡Sigue!']:['Cada pregunta te acerca a la plaza.','Acabas de empezar, ¡dale una oportunidad!'])[Math.random()*2|0];
  const m=document.createElement('div');m.className='modal qxm';
- m.innerHTML=`<div class="qxb"><div class="qxav"><i class="qxcir"><img src="${av}" alt=""></i><span class="qxsad">🥺</span></div>
+ m.innerHTML=`<div class="qxb"><div class="qxav"><i class="qxcir"><img src="${av}" alt=""></i></div>
   <h3>¿Seguro que quieres salir?</h3>
   <div class="qxst"><div><b>${done}/${n}</b><span>preguntas</span></div><div><b>✔ ${ok}</b><span>aciertos</span></div><div><b>${left}</b><span>te quedan</span></div></div>
   <div class="qxbar"><i style="width:${n?done/n*100:0}%"></i></div>
