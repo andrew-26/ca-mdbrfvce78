@@ -2723,6 +2723,21 @@ html body .nrow .tipx.tr::after,html body .nrow .tipx.tl::after{bottom:auto!impo
 html body .nrow .tipx.tr::after{left:-9px!important;transform:rotate(135deg)!important}
 html body .nrow .tipx.tl::after{left:auto!important;right:-9px!important;transform:rotate(-45deg)!important}
 @keyframes tipside{50%{translate:0 -4px}}
+/* Pantalla «¿Seguro que quieres salir?» (21-dic) */
+.qxm{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.qxb{position:relative;background:linear-gradient(180deg,#22344a,#152231);border:2px solid rgba(255,255,255,.14);border-radius:24px;padding:72px 22px 18px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.55);animation:qxin .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes qxin{from{transform:translateY(30px) scale(.92);opacity:0}}
+.qxav{position:absolute;left:50%;top:-62px;transform:translateX(-50%);width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3d6a9a,#1b2f47);border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.45);overflow:hidden;display:grid;place-items:end center}
+.qxav img{height:150%;margin-bottom:-38%;image-rendering:auto}
+.qxsad{position:absolute;right:-4px;bottom:2px;font-size:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.qxav{overflow:visible}.qxav img{clip-path:circle(50% at 50% 33%)}
+.qxb h3{font-family:Fredoka,Nunito,sans-serif;font-size:23px;font-weight:700;margin:4px 0 14px;color:#fff}
+.qxst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.qxst div{background:rgba(0,0,0,.25);border-radius:14px;padding:8px 4px}.qxst b{display:block;font-size:19px;color:#ffd23f;font-family:Fredoka,Nunito,sans-serif}.qxst span{font-size:11px;color:#9fb3c2;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.qxbar{height:10px;border-radius:6px;background:rgba(0,0,0,.35);overflow:hidden;margin-bottom:14px}.qxbar i{display:block;height:100%;background:linear-gradient(90deg,#34d39d,#7ff0c4);border-radius:6px}
+.qxb p{color:#dbe6ee;font-size:15px;font-weight:700;line-height:1.4;margin:0 0 16px}.qxb p small{display:block;margin-top:6px;color:#8fa4b3;font-size:12.5px;font-weight:600}
+.qxgo{background:linear-gradient(180deg,#5fe08a,#2fb35c)!important;color:#fff!important;box-shadow:0 5px 0 #1d7a3c!important;font-size:16px!important;margin-bottom:10px}
+.qxout{width:100%;background:none;border:2px solid rgba(255,107,107,.55);color:#ff8a8a;border-radius:14px;padding:11px;font:900 14px Nunito,system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
+.qxout:active{background:rgba(255,107,107,.12)}
 </style>
 </head>
 <body>
@@ -5266,7 +5281,7 @@ function lesson(){const x=L.list[L.i];L.sel=null;L.order=x.fix?x.o.map((t,i)=>({
  <div class="foot" id="ft"><div class="in"><button class="b3 gray" id="chk">Comprobar</button></div></div>`;
  app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
  if(L.typed){const inp=document.getElementById('numin');inp.focus();inp.oninput=()=>{const c=document.getElementById('chk');c.className=inp.value.trim()?'b3 green':'b3 gray';c.onclick=inp.value.trim()?check:null}}
- L.TL=TL;if(timed){L.tl=TL;const me=L,qi=L.i;window.LTM=setInterval(()=>{if(L!==me||L.i!==qi||!document.getElementById('chk')){clearInterval(window.LTM);return}L.tl--;const t=L.tl;const b=document.getElementById('tim');if(b)b.style.width=Math.min(100,t/L.TL*100)+'%';if(t<=0){clearInterval(window.LTM);if(!L.locked){L.timeout=true;check()}}},1000)}
+ L.TL=TL;if(timed){L.tl=TL;const me=L,qi=L.i;window.LTM=setInterval(()=>{if(L!==me||L.i!==qi||!document.getElementById('chk')){clearInterval(window.LTM);return}if(L.pause)return;L.tl--;const t=L.tl;const b=document.getElementById('tim');if(b)b.style.width=Math.min(100,t/L.TL*100)+'%';if(t<=0){clearInterval(window.LTM);if(!L.locked){L.timeout=true;check()}}},1000)}
 }
 function pick(k){if(L.locked)return;L.sel=k;SFX.tap();app.querySelectorAll('.ch').forEach((b,j)=>b.classList.toggle('sel',j===k));const c=document.getElementById('chk');c.className='b3 green';c.onclick=check}
 function check(){clearInterval(window.LTM);if(!L||L.locked)return;if(!L.timeout&&!L.typed&&L.sel===null)return;const x=L.list[L.i];let ok;if(L.timeout){ok=false;L.timeout=false}else if(L.typed){const v=document.getElementById('numin').value;ok=normN(v)===normN(numOf(x.o[x.a]));document.getElementById('numin').disabled=true;app.querySelector('.choices').style.display=''}else ok=L.order[L.sel].i===x.a;L.locked=true;
@@ -5283,7 +5298,21 @@ function check(){clearInterval(window.LTM);if(!L||L.locked)return;if(!L.timeout&
  document.getElementById('nx').onclick=()=>{L.locked=false;L.i++;L.i<L.list.length?lesson():finishL()};
 }
 document.addEventListener('keydown',e=>{if(e.repeat||e.isComposing||/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')&&!/^Enter$/.test(e.key))return;if(!L||!document.querySelector('.ch'))return;const n=+e.key||('abcd'.indexOf(e.key.toLowerCase())+1);if(n>=1&&n<=4&&!L.locked&&!L.typed)pick(n-1);if(e.key==='Enter'){const nx=document.getElementById('nx');if(nx)nx.click();else if(!L.locked&&(L.typed?document.getElementById('numin').value.trim():L.sel!==null))check()}});
-function quitL(){modal('🥺','¿Seguro que quieres salir?','Perderás el progreso de esta lección.','Salir',()=>{clearInterval(window.LTM);L=null;go('path')})}
+function quitL(){if(!L||document.querySelector('.qxm'))return;L.pause=1;try{SFX.tap()}catch(e){}
+ const n=L.list.length,done=L.i,left=Math.max(0,n-done),ok=L.ok||0;const c=rankOf(S.xp).i;
+ const av=(!S.av||S.av==='chico')?`assets/${(typeof EVO_IMG!=='undefined'&&(EVO_IMG[c]||EVO_IMG[0]))||'hero'}.png`:`assets/av_${S.av}.png`;
+ const ani=['¡Venga, que ya casi lo tienes!','Cada pregunta te acerca a la plaza.','Un último empujón y la terminas.','Paco y Fran estarían orgullosos. ¡Sigue!'][Math.random()*4|0];
+ const m=document.createElement('div');m.className='modal qxm';
+ m.innerHTML=`<div class="qxb"><div class="qxav"><img src="${av}" alt=""><span class="qxsad">🥺</span></div>
+  <h3>¿Seguro que quieres salir?</h3>
+  <div class="qxst"><div><b>${done}/${n}</b><span>preguntas</span></div><div><b>✔ ${ok}</b><span>aciertos</span></div><div><b>${left}</b><span>te quedan</span></div></div>
+  <div class="qxbar"><i style="width:${n?done/n*100:0}%"></i></div>
+  <p>${left?ani:'¡Ya la tienes casi terminada!'}<br><small>Si sales ahora pierdes el progreso de esta lección y no sumas XP.</small></p>
+  <button class="b3 qxgo">💪 Seguir estudiando</button><button class="qxout">Salir de la lección</button></div>`;
+ document.body.appendChild(m);
+ const stay=()=>{m.remove();if(L)L.pause=0};
+ m.querySelector('.qxgo').onclick=stay;m.addEventListener('click',e=>{if(e.target===m)stay()});
+ m.querySelector('.qxout').onclick=()=>{m.remove();clearInterval(window.LTM);L=null;go('path')}}
 function finishL(){const l=L.l,tot=Math.max(1,L.list.length-(L.blank||0)),acc=Math.round(L.ok/tot*100);if(l.srs)mis('srs',tot);if(acc===100&&tot>=8)mis('perfect');if(l.type==='quiz'&&!l.srs&&!l.exam&&!l.expert&&acc>=85)mis('lessons');if((l.exam||l.expert)&&acc>=70)mis('exam');if(l.type==='boss'&&L.hp<=10)mis('battle');mis('combo',L.maxc||0);const secs=Math.round((Date.now()-L.t0)/1000);let title='¡Lección completada!',extra='';
  if(l.type==='boss'){const win=L.hp<=10;if(win){if(l.id==='boss'){L.xp=150+(S.boss?0:50);S.boss=true}else{L.xp=150+(S.stars[l.id]?0:50);S.stars[l.id]=3}}else L.xp=L.ok*5;title=win?'¡Jefe derrotado!':'Casi lo tienes';extra=win?'':'Déjale por debajo de 10 de vida. Lo fallado te espera en el repaso.'}
  else if(l.exam){const bad=tot-L.ok,nota=Math.max(0,(L.ok-bad/3)/L.list.length*10);const st=nota>=9?3:nota>=8?2:nota>=7?1:0;title=st?'Simulacro aprobado':'Simulacro suspendido';if(l.id==='exam_all')S.bestExam=Math.max(S.bestExam||0,+nota.toFixed(2));extra=`Nota: ${nota.toFixed(2).replace('.',',')} / 10 (cada 3 fallos restan 1 acierto). Necesitas un 7.`;S.stars[l.id]=Math.max(S.stars[l.id]||0,st);L.xp=st?L.xp*2:0}
