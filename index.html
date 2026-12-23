@@ -189,6 +189,7 @@ body{background:radial-gradient(1200px 600px at 10% -10%,rgba(28,176,246,.10),tr
 .hpbar i{transition:width .9s ease,background .9s}.dmg{position:absolute;right:8px;top:-34px;color:#ff4b4b;font-weight:900;font-size:26px;text-shadow:2px 2px 0 #1b2430;animation:dmgup 1.2s forwards}@keyframes dmgup{to{transform:translateY(-30px);opacity:0}}
 body,button,input{font-family:"Nunito","Segoe UI",system-ui,sans-serif}
 #app>*{animation:fadein .35s ease}@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+#app>.battle-screen.seen{animation:none}
 .rkb{font-size:20px}.rkn{font-size:13px;font-weight:900;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg button{position:relative;overflow:hidden}.tp{position:absolute;left:6px;right:6px;bottom:5px;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}.tp i{display:block;height:100%;background:#ffc800;border-radius:2px}
 .sect.ub{position:relative;overflow:hidden;min-height:118px;padding:16px 18px;border-radius:22px;box-shadow:0 6px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.3)}
@@ -5314,7 +5315,8 @@ const hpFil=v=>v>50?'':v>20?'hue-rotate(-60deg) saturate(1.4)':'hue-rotate(-110d
 function bRender(){const x=B.list[B.i],tt=TT[B.l.tk].slice();if(B.l.rival)tt[3]=B.l.rival;clearInterval(B.tm);
  const rk=rankOf(S.xp).r;B.fails=B.fails||0;
  const books=(n,sp)=>`<div class="book-charges">${Array.from({length:n},(_,k)=>`<i class="${k<sp?'spent':''}"></i>`).join('')}</div>`;
- app.innerHTML=`<div class="bt battle-screen"><div class="arena arena-${B.l.tk}">
+ /* La entrada suave solo la primera vez: si se repite en cada turno, tapa el golpe */
+ app.innerHTML=`<div class="bt battle-screen${app.querySelector('.battle-screen')?' seen':''}"><div class="arena arena-${B.l.tk}">
   <div class="hud-enemy">${books(7,Math.min(7,B.ok))}<div class="hpbox"><div class="hpbox-head"><span>${tt[3].toUpperCase()}</span><span>Nv.${50+tt[0].replace(/\D/g,'')*5}</span></div><div class="hpbox-row"><span class="hp-tag">PS</span><div class="hp-bar"><div class="hp-fill" id="hpf" style="width:${B.pf??B.foe}%"></div></div></div></div></div>
   <div class="spf" id="sf">${isProf(B.l.foe)?img(B.l.foe,9,false).replace(/src="[^"]*"/,`data-piz="${B.l.foe+B.l.tk}" src="${pizSrc(B.l.foe,B.l.tk)}"`):img(B.l.foe,9,true)}</div>
   <div class="spm" id="sm">${img('heroBack',11)}</div>
@@ -5336,12 +5338,13 @@ function bRender(){const x=B.list[B.i],tt=TT[B.l.tk].slice();if(B.l.rival)tt[3]=
   B.pm=B.me;B.pf=B.foe;B.dmgM=0},60);
  if(B.phase==='q'){let t=30;B.tAdd=0;B.tm=setInterval(()=>{if(B.tAdd){t+=B.tAdd;B.tAdd=0}t--;const b=document.getElementById('tim');if(b)b.style.width=(Math.min(t,30)/30*100)+'%';if(t<=0){clearInterval(B.tm);bPick(-1)}},1000)}}
 const CIRC={g0:[[65,67],[30,88]],g1:[[68,64],[28,85]],g2:[[78,64],[25,85]],g3:[[73,72],[28,85]],g4:[[68,64],[27,87]],g5:[[68,70],[23,88]],g6:[[73,72],[28,85]],s5:[[73,61],[31,81]],s6:[[68,70],[26,90]],e1:[[76,64],[30,88]],e2:[[73,61],[31,81]],e3:[[77,62],[29,83]],e4:[[68,70],[26,90]],e5:[[80,77],[25,90]],s1:[[77,62],[29,83]],s2:[[68,70],[26,90]],s3:[[80,77],[25,90]],s4:[[68,70],[23,88]]};
+/* Mide y coloca en el mismo paso: si se deja para el fotograma siguiente, el rival asoma un instante arriba a la izquierda */
 function placeFighters(){const ar=document.querySelector('.arena');if(!ar||!B)return;const c=CIRC[B.l.tk]||CIRC.g1;const W=ar.clientWidth,H=ar.clientHeight;const sc=Math.max(W/960,H/540),dw=960*sc,dh=540*sc,ox=(W-dw)/2,oy=H-dh;
  const P=([x,y])=>[ox+x/100*dw,oy+y/100*dh];const [fx,fy]=P(c[0]),[mx,my]=P(c[1]);
  const f=document.getElementById('sf'),m=document.getElementById('sm');
  const fh=Math.round(Math.min(H*.42,W*.5)),mh=Math.round(Math.min(H*.66,W*.78));
- if(f){const im=f.querySelector('img');if(im)im.style.setProperty('height',fh+'px','important');Object.assign(f.style,{position:'absolute',left:'0',top:'0',right:'auto',bottom:'auto'});requestAnimationFrame(()=>{const fim=f.querySelector('img'),fw=Math.max(f.offsetWidth,fim&&fim.naturalWidth?fh*fim.naturalWidth/fim.naturalHeight:fh*.55),he=document.querySelector('.hud-enemy'),hb=he?he.offsetTop+he.offsetHeight:0;f.style.setProperty('left',Math.max(6,Math.min(W-fw-6,fx-fw/2))+'px','important');f.style.setProperty('top',Math.min(H*.5,Math.max(hb+2,fy-fh+fh*.04))+'px','important');f.style.setProperty('right','auto','important');f.style.setProperty('bottom','auto','important')})}
- if(m){const im=m.querySelector('img');if(im)im.style.setProperty('height',mh+'px','important');requestAnimationFrame(()=>{const mw=m.offsetWidth;m.style.setProperty('left',Math.max(-mw*.06,Math.min(W*.5-mw*.5,mx-mw*.55))+'px','important');m.style.setProperty('top',(H-mh+1)+'px','important');m.style.setProperty('right','auto','important');m.style.setProperty('bottom','auto','important')})}}
+ if(f){const im=f.querySelector('img');if(im)im.style.setProperty('height',fh+'px','important');Object.assign(f.style,{position:'absolute',left:'0',top:'0',right:'auto',bottom:'auto'});{const fim=f.querySelector('img'),fw=Math.max(f.offsetWidth,fim&&fim.naturalWidth?fh*fim.naturalWidth/fim.naturalHeight:fh*.55),he=document.querySelector('.hud-enemy'),hb=he?he.offsetTop+he.offsetHeight:0;f.style.setProperty('left',Math.max(6,Math.min(W-fw-6,fx-fw/2))+'px','important');f.style.setProperty('top',Math.min(H*.5,Math.max(hb+2,fy-fh+fh*.04))+'px','important');f.style.setProperty('right','auto','important');f.style.setProperty('bottom','auto','important')}}
+ if(m){const im=m.querySelector('img');if(im)im.style.setProperty('height',mh+'px','important');{const mw=m.offsetWidth;m.style.setProperty('left',Math.max(-mw*.06,Math.min(W*.5-mw*.5,mx-mw*.55))+'px','important');m.style.setProperty('top',(H-mh+1)+'px','important');m.style.setProperty('right','auto','important');m.style.setProperty('bottom','auto','important')}}}
 window.addEventListener('resize',()=>{if(B&&document.querySelector('.arena'))placeFighters()});
 function fitBattle(){const sc=document.querySelector('.battle-screen'),ar=document.querySelector('.arena'),bq=document.querySelector('.bq');if(!sc||!ar)return;sc.classList.toggle('qmode',B.phase==='q');ar.style.minHeight='';if(!bq)return;let mh=30;while(bq.scrollHeight>bq.clientHeight+1&&mh>18){mh-=2;ar.style.setProperty('min-height',mh+'dvh','important');ar.style.setProperty('max-height',mh+'dvh','important')}}
 let _aro=null;function watchArena(){const ar=document.querySelector('.arena');if(!ar||!window.ResizeObserver)return;if(_aro)_aro.disconnect();let raf=0;_aro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(placeFighters)});_aro.observe(ar)}
