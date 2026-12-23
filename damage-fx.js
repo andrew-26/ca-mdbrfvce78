@@ -18,7 +18,8 @@
  *   hpMax      PS máximos (100).
  *   hpTextEl   elemento con la cifra de PS; baja a la vez que la barra.
  *   hpText     (valor) => texto de esa cifra. Por defecto, el número.
- *   palette    colores de las chispas, del más claro al más oscuro.
+ *   palette    colores del destello y las chispas, del más claro al más oscuro.
+ *   trio       colores [claro, vivo] de las tres esquirlas: rayo, hielo y fuego por defecto.
  *   speed      velocidad (1 = normal, 0.25 = cámara lenta).
  *   zIndex     capa de las chispas dentro del contenedor (5).
  *   onPhase    (fase) => {}   'impact' | 'recoil' | 'drain' | 'end'. Para sonidos o vibración.
@@ -56,6 +57,8 @@
   };
 
   const PALETTE = ['#ffffff', '#fff3a6', '#ffd23f', '#ff9a2e'];
+  /* Rayo, hielo y fuego: una pareja [claro, vivo] por esquirla */
+  const TRIO = [['#fff3a6', '#ffd21f'], ['#d6f4ff', '#3fa9ff'], ['#ffc79a', '#ff4a26']];
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -116,7 +119,7 @@
   }
 
   /* ───────── Chispas y destello: un canvas a baja resolución, ampliado sin suavizar ───────── */
-  function createSparks(host, box, center, size, level, colors, zIndex) {
+  function createSparks(host, box, center, size, level, colors, trio, zIndex) {
     const px = clamp(Math.round(size / 40), 2, 4);
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.ceil(box.width / px));
@@ -142,8 +145,12 @@
       }
     };
 
-    const sparks = Array.from({ length: level.sparks }, (_, i) => ({
-      angle: (i + Math.random() * 0.8) / level.sparks * Math.PI * 2,
+    /* Las tres esquirlas salen a 120 grados. Cada chispa toma el color de la que le queda más cerca */
+    const turn = Math.random() * 0.6 - 0.3, third = Math.PI * 2 / 3;
+    const nearest = a => ((Math.round((a + Math.PI / 2 - turn) / third) % 3) + 3) % 3;
+    const sparks = Array.from({ length: level.sparks }, (_, i) => (i + Math.random() * 0.8) / level.sparks * Math.PI * 2).map(angle => ({
+      angle,
+      hue: trio[nearest(angle) % trio.length],
       reach: radius * (0.9 + Math.random() * 1.1),
       born: Math.random() * 40,
       life: 180 + Math.random() * (TIME.sparksEnd - 220),
@@ -164,16 +171,16 @@
       }
     }
 
-    /* Tres esquirlas triangulares que salen despedidas a 120 grados, cada una con su estela */
-    const turn = Math.random() * 0.6 - 0.3;
+    /* Tres esquirlas triangulares, cada una con su color y su estela */
     function shards(p) {
       const far = radius * (0.35 + 1.25 * (1 - Math.pow(1 - p, 2.4))), r = Math.max(1.5, radius * 0.34 * (1 - p * 0.75));
       for (let i = 0; i < 3; i++) {
-        const a = -Math.PI / 2 + turn + i * Math.PI * 2 / 3;
+        const a = -Math.PI / 2 + turn + i * third, [pale, vivid] = trio[i % trio.length];
         const at = d => [cx + Math.cos(a) * d, cy + Math.sin(a) * d];
         const [x2, y2] = at(far - r * 1.7), [x1, y1] = at(far);
-        if (p < 0.8) shard(x2, y2, a, r * 0.6, colors[3] || colors[0]);
-        shard(x1, y1, a, r, colors[p < 0.3 ? 0 : p < 0.65 ? 1 : 2] || colors[0]);
+        if (p < 0.8) shard(x2, y2, a, r * 0.6, pale);
+        shard(x1, y1, a, r, vivid);
+        if (p < 0.75) shard(x1, y1, a, r * 0.45, p < 0.35 ? '#ffffff' : pale);
       }
     }
 
@@ -196,7 +203,7 @@
           if (p <= 0 || p >= 1) continue;
           const d = radius * 0.25 + s.reach * (1 - Math.pow(1 - p, 2.2));
           const x = cx + Math.cos(s.angle) * d, y = cy + Math.sin(s.angle) * d + p * p * radius * 0.35;
-          const c = colors[Math.min(colors.length - 1, Math.floor(p * colors.length))];
+          const c = p < 0.2 ? colors[0] : p < 0.45 ? s.hue[0] : s.hue[1];
           if (s.big && p < 0.55) { dot(x - 1, y, 3, c); dot(x, y - 1, 1, c); dot(x, y + 3, 1, c); }
           else dot(x, y, p < 0.7 ? 2 : 1, c);
         }
@@ -251,7 +258,7 @@
   const running = new Map(), byRect = { player: new Map(), enemy: new Map() };
 
   function triggerDamageEffect(config) {
-    const c = Object.assign({ side: 'enemy', intensity: 'normal', hpMax: 100, speed: 1, zIndex: 5, palette: PALETTE }, config);
+    const c = Object.assign({ side: 'enemy', intensity: 'normal', hpMax: 100, speed: 1, zIndex: 5, palette: PALETTE, trio: TRIO }, config);
     const target = c.targetEl || null;
     if (!target && !c.targetRect) throw new TypeError('triggerDamageEffect: hace falta targetEl o targetRect');
 
@@ -282,7 +289,7 @@
     const center = { x: (rx - ox) / zoom + w / 2, y: (ry - oy) / zoom + h / 2 };
     const size = Math.min(w, h) || 48;
     const knockPx = clamp(size * level.knock, 3, 40);
-    const fx = reduced ? null : createSparks(host, box, center, size, level, c.palette, c.zIndex);
+    const fx = reduced ? null : createSparks(host, box, center, size, level, c.palette, c.trio, c.zIndex);
 
     /* Objetivo: se guarda su estilo para devolverlo intacto */
     let saved = null, baseFilter = '', baseMove = ['0px', '0px'];
@@ -375,5 +382,5 @@
     return promise;
   }
 
-  return { triggerDamageEffect, sampleDamage, LEVELS, TIME, PALETTE };
+  return { triggerDamageEffect, sampleDamage, LEVELS, TIME, PALETTE, TRIO };
 });
