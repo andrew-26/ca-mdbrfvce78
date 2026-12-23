@@ -436,7 +436,7 @@ APX.g6={prof:'Fran',intro:'Título VI de la CE (<b>arts. 117-127</b>) y LOPJ (<b
 <table><tr><td><b>Tribunal Constitucional</b></td><td>intérprete supremo de la CE; solo a instancia de parte. No es una 3.ª instancia</td></tr><tr><td><b>Tribunal de Cuentas</b> (136)</td><td>fiscaliza el sector público; depende de las <b>Cortes</b></td></tr><tr><td><b>Consuetudinarios</b> (art. 19 LOPJ)</td><td>Tribunal de las Aguas de Valencia y Consejo de Hombres Buenos de Murcia</td></tr><tr><td><b>Eclesiásticos</b></td><td>nulidad del matrimonio canónico (luego la valida la Sección de Familia)</td></tr></table>
 <div class="ap-prof">En <b>amparo</b> el TC solo mira si se vulneró un <b>derecho fundamental</b> (ej. tutela judicial, art. 24), no los hechos.</div>`},
 {id:'g6c',ico:'🏛️',t:'CGPJ: concepto y composición',pg:[7,8],c:'#ffc800',h:`
-<div class="ap-lead"><b>Art. 122.2 CE</b>: el CGPJ es el <b>órgano de gobierno</b> del Poder Judicial. Regulado en el <b>Libro VIII</b> de la LOPJ (<b>arts. 558-642</b>, LO 4/2013). Sede: <b>Madrid</b>.</div>
+<div class="ap-lead"><b>Art. 122.2 CE</b>: el CGPJ es el <b>órgano de gobierno</b> del Poder Judicial. Regulado en el <b>Libro VIII</b> de la LOPJ (<b>arts. 558-642</b>, LO 4/2013). Sede: <b>la villa de Madrid</b>.</div>
 <div class="ap-k"><div><b>21</b><span>Presidente del TS + 20 vocales</span></div><div><b>5 años</b><span>los nombra el Rey · renovación total</span></div><div><b>3/5</b><span>de cada Cámara</span></div></div>
 <div class="ap-sch" data-t="Quién elige a los 20 vocales"><div class="ap-tree"><span class="r">CGPJ = Presidente + 20</span><ul>
 <li><b class="nd">Congreso: 10</b> 6 del turno judicial + 4 juristas</li>
