@@ -9,6 +9,7 @@ import sherpa_onnx as so
 
 shard, nsh = int(sys.argv[1]), int(sys.argv[2]); OUT = sys.argv[3]; os.makedirs(OUT, exist_ok=True)
 items = json.load(open('list_norm.json'))
+TRIES, OKS = (6, 0.95) if len(items) < 60 else (3, 0.88)  # con pocos fragmentos, más exigente
 items = [it for i, it in enumerate(items) if i % nsh == shard]
 m = ChatterboxTTS.from_pretrained('cpu'); m.prepare_conditionals('ref.wav', exaggeration=0.5)
 W = 'whisper/sherpa-onnx-whisper-small/'
@@ -58,7 +59,7 @@ for n, (key, txt) in enumerate(items):
     mp3 = f'{OUT}/{key[:2]}/{key}.mp3'
     if os.path.exists(mp3): continue
     best = None
-    for tr in range(3):
+    for tr in range(TRIES):
         x = post(synth(txt), m.sr); dur = len(x) / m.sr; exp = len(txt) / 17.6
         ok_dur = 0.45 * exp - 0.6 < dur < 1.9 * exp + 1.2
         # Whisper solo admite 30 s: comprobar por trozos de 25 s
@@ -67,7 +68,7 @@ for n, (key, txt) in enumerate(items):
         h = ' '.join(hs); s = sim(txt, h) if len(txt) > 14 else (1.0 if ok_dur else 0.0)
         score = s - (0 if ok_dur else 0.5)
         if not best or score > best[0]: best = (score, x, h, dur)
-        if score >= 0.88: break
+        if score >= OKS: break
     os.makedirs(os.path.dirname(mp3), exist_ok=True)
     sf.write('/tmp/x.wav', best[1], m.sr)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/x.wav', '-ac', '1', '-ar', '24000', '-codec:a', 'libmp3lame', '-b:a', '48k', '-id3v2_version', '0', mp3], check=True)
