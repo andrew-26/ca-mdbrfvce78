@@ -23,12 +23,12 @@ APX.g0={prof:'Fran',intro:'Tema de base para leer cualquier norma: qué rango ti
 <div class="ap-lead">Las dos tienen <b>el mismo rango</b>. Las separa la <b>materia</b> (principio de <b>competencia</b>, no de jerarquía) y la <b>mayoría</b> para aprobarlas.</div>
 <div class="ap-sch" data-t="Orgánica vs ordinaria"><div class="ap-vs">
 <div style="--k:#ff4b4b"><h6>LEY ORGÁNICA<small>art. 81 CE</small></h6><ul>
-<li><b class="nd">Materias</b>: derechos fundamentales y libertades públicas · <b>Estatutos de Autonomía</b> · régimen electoral general · las demás que diga la CE</li>
-<li><b class="nd">Mayoría absoluta del Congreso</b> en una <b>votación final</b> sobre el conjunto (aprobar, modificar o derogar)</li>
+<li><b class="tlb">Materias</b>: derechos fundamentales y libertades públicas · <b>Estatutos de Autonomía</b> · régimen electoral general · las demás que diga la CE</li>
+<li><b class="tlb">Mayoría absoluta del Congreso</b> en una <b>votación final</b> sobre el conjunto (aprobar, modificar o derogar)</li>
 <li>El Senado no necesita mayoría reforzada</li></ul></div>
 <div style="--k:#58cc02"><h6>LEY ORDINARIA</h6><ul>
 <li>Todo lo que no está reservado a LO (p. ej., los <b>Presupuestos</b>)</li>
-<li><b class="nd">Mayoría simple</b></li>
+<li><b class="tlb">Mayoría simple</b></li>
 <li>No puede invadir materia orgánica; una LO sí puede llevar preceptos ordinarios</li></ul></div></div></div>
 <h5>Iniciativa legislativa popular (art. 87.3)</h5>
 <div class="ap-star"><b>500.000</b><span>firmas acreditadas como mínimo. <b>No</b> cabe en materias de <b>LO</b>, tributarias, internacionales ni en la prerrogativa de <b>gracia</b>.</span></div>
@@ -52,10 +52,10 @@ APX.g0={prof:'Fran',intro:'Tema de base para leer cualquier norma: qué rango ti
 <div style="--k:#58cc02"><h6>Ley ORDINARIA</h6><p>→ <b>texto refundido</b> (une varios textos legales en uno)</p><p>Ej.: <b>RDLeg 8/2015</b> (TRLGSS), RDLeg 5/2015 (TREBEP), RDLeg 2/2015 (ET).</p></div></div></div>
 <h5>Límites de la delegación (art. 82)</h5>
 <div class="ap-tree"><span class="r">La delegación…</span><ul>
-<li><b class="nd ko">NO</b> en materias de <b>Ley Orgánica</b> (82.1)</li>
-<li><b class="nd">Expresa</b>, para materia <b>concreta</b> y con <b>plazo</b> fijado</li>
-<li><b class="nd ko">NO</b> implícita ni por tiempo indeterminado</li>
-<li><b class="nd ko">NO</b> subdelegar en autoridades distintas del propio Gobierno</li>
+<li><b class="tlb ko">NO</b> en materias de <b>Ley Orgánica</b> (82.1)</li>
+<li><b class="tlb">Expresa</b>, para materia <b>concreta</b> y con <b>plazo</b> fijado</li>
+<li><b class="tlb ko">NO</b> implícita ni por tiempo indeterminado</li>
+<li><b class="tlb ko">NO</b> subdelegar en autoridades distintas del propio Gobierno</li>
 <li>Control: los <b>Tribunales</b> + fórmulas adicionales que fije la ley de delegación (82.6)</li>
 <li>Si una proposición de ley va contra la delegación, el Gobierno puede <b>oponerse</b>; cabe una proposición para <b>derogar</b> la ley de delegación (art. 84)</li></ul></div>
 <div class="ap-vs"><div style="--k:#ce82ff"><h6>RD Legislativo</h6><p>Cortes <b>ANTES</b> (delegan) → Gobierno</p></div><div style="--k:#ff9600"><h6>RD-ley</h6><p>Gobierno → Congreso <b>DESPUÉS</b> (convalida)</p></div></div>
@@ -92,11 +92,11 @@ APX.g1={prof:'Fran',intro:'Constitución española de <b>1978</b> · Título X (
 <div class="ap-vs"><div style="--k:#1cb0f6"><h6>Sentido MATERIAL<small>qué contiene</small></h6><p>La norma que establece los <b>principios fundamentadores</b> del orden <b>social, político y económico</b>.</p></div><div style="--k:#ce82ff"><h6>Sentido FORMAL<small>quién la hace</small></h6><p>La <b>norma suprema</b> elaborada por el <b>poder constituyente</b>: el propio pueblo, en ejercicio de su soberanía.</p></div></div>
 <h5>Los 5 caracteres (libro)</h5>
 <div class="ap-sch" data-t="Caracteres de la CE de 1978"><div class="ap-tree"><span class="r">CE 1978 es…</span><ul>
-<li><b class="nd hot">Rígida</b> su reforma exige un procedimiento más severo y difícil que el de cualquier otra norma</li>
-<li><b class="nd">Consensuada</b> buscó el acuerdo de <b>todos</b>, no la voluntad de la mayoría → por eso es algo <b>ambigua</b> e indefinida</li>
-<li><b class="nd">De origen popular</b> la hizo una Asamblea elegida y el pueblo la <b>ratificó en referéndum</b> (frente a las «otorgadas» del s. XIX)</li>
-<li><b class="nd">Extensa</b> la más larga salvo la de <b>1812</b></li>
-<li><b class="nd">Codificada</b> en un solo texto</li>
+<li><b class="tlb hot">Rígida</b> su reforma exige un procedimiento más severo y difícil que el de cualquier otra norma</li>
+<li><b class="tlb">Consensuada</b> buscó el acuerdo de <b>todos</b>, no la voluntad de la mayoría → por eso es algo <b>ambigua</b> e indefinida</li>
+<li><b class="tlb">De origen popular</b> la hizo una Asamblea elegida y el pueblo la <b>ratificó en referéndum</b> (frente a las «otorgadas» del s. XIX)</li>
+<li><b class="tlb">Extensa</b> la más larga salvo la de <b>1812</b></li>
+<li><b class="tlb">Codificada</b> en un solo texto</li>
 </ul></div></div>
 <div class="ap-mn">«<b>R-C-O-E-C</b>»: <b>R</b>ígida, <b>C</b>onsensuada, de <b>O</b>rigen popular, <b>E</b>xtensa y <b>C</b>odificada. Las Ideas clave añaden: de <b>aplicación directa</b>.</div>
 <h5>🕰️ Cronología</h5>
@@ -127,17 +127,17 @@ APX.g1={prof:'Fran',intro:'Constitución española de <b>1978</b> · Título X (
 {id:'g1c',ico:'⚖️',t:'Título Preliminar: principios y valores',pg:[6,8],c:'#ffc800',h:`
 <div class="ap-lead">Los arts. <b>1 a 9</b> fijan qué es el Estado, de quién es la soberanía y sus garantías. Las Ideas clave del libro: «la memorización de los <b>dos primeros artículos es decisiva</b>».</div>
 <div class="ap-sch" data-t="Arts. 1 a 9 de un vistazo"><div class="ap-tree"><span class="r">Título Preliminar</span><ul>
-<li><b class="nd hot">Art. 1.1</b> Estado <b>social y democrático de Derecho</b> · valores superiores: <b>libertad, justicia, igualdad y pluralismo político</b></li>
-<li><b class="nd hot">Art. 1.2</b> <b>soberanía nacional</b> en el pueblo español, del que emanan los poderes</li>
-<li><b class="nd hot">Art. 1.3</b> forma política: <b>Monarquía parlamentaria</b> (principios monárquico y parlamentario)</li>
-<li><b class="nd">Art. 2</b> <b>unidad</b> de la Nación · <b>autonomía</b> de nacionalidades y regiones · <b>solidaridad</b></li>
-<li><b class="nd">Art. 3</b> castellano oficial (deber de conocerlo, derecho a usarlo) · demás lenguas según Estatutos</li>
-<li><b class="nd">Art. 4</b> bandera roja-amarilla-roja (amarilla doble)</li>
-<li><b class="nd">Art. 5</b> capital: villa de <b>Madrid</b></li>
-<li><b class="nd">Art. 6</b> <b>partidos</b> políticos → pluralismo <b>político</b></li>
-<li><b class="nd">Art. 7</b> <b>sindicatos</b> y asociaciones empresariales → pluralismo <b>social</b></li>
-<li><b class="nd">Art. 8</b> Fuerzas Armadas (Tierra, Armada, Aire)</li>
-<li><b class="nd hot">Art. 9.3</b> las 6 garantías (abajo)</li>
+<li><b class="tlb hot">Art. 1.1</b> Estado <b>social y democrático de Derecho</b> · valores superiores: <b>libertad, justicia, igualdad y pluralismo político</b></li>
+<li><b class="tlb hot">Art. 1.2</b> <b>soberanía nacional</b> en el pueblo español, del que emanan los poderes</li>
+<li><b class="tlb hot">Art. 1.3</b> forma política: <b>Monarquía parlamentaria</b> (principios monárquico y parlamentario)</li>
+<li><b class="tlb">Art. 2</b> <b>unidad</b> de la Nación · <b>autonomía</b> de nacionalidades y regiones · <b>solidaridad</b></li>
+<li><b class="tlb">Art. 3</b> castellano oficial (deber de conocerlo, derecho a usarlo) · demás lenguas según Estatutos</li>
+<li><b class="tlb">Art. 4</b> bandera roja-amarilla-roja (amarilla doble)</li>
+<li><b class="tlb">Art. 5</b> capital: villa de <b>Madrid</b></li>
+<li><b class="tlb">Art. 6</b> <b>partidos</b> políticos → pluralismo <b>político</b></li>
+<li><b class="tlb">Art. 7</b> <b>sindicatos</b> y asociaciones empresariales → pluralismo <b>social</b></li>
+<li><b class="tlb">Art. 8</b> Fuerzas Armadas (Tierra, Armada, Aire)</li>
+<li><b class="tlb hot">Art. 9.3</b> las 6 garantías (abajo)</li>
 </ul></div></div>
 <h5>Estado social y democrático de Derecho (art. 1.1)</h5>
 <div class="ap-vs"><div style="--k:#1cb0f6"><h6>de DERECHO</h6><ul><li>el poder sometido a los límites de la CE</li><li>la ley, marco y límite de la Administración</li><li>tribunales que garantizan la legalidad</li></ul></div><div style="--k:#58cc02"><h6>DEMOCRÁTICO</h6><ul><li>los titulares del poder se eligen por <b>sufragio universal</b></li></ul></div><div style="--k:#ff9600"><h6>SOCIAL</h6><ul><li>el Estado regula el orden social con servicios: sanidad, <b>pensiones</b>, desempleo…</li></ul></div></div>
@@ -154,15 +154,15 @@ APX.g1={prof:'Fran',intro:'Constitución española de <b>1978</b> · Título X (
 <h5>② Qué parte se reforma</h5>
 <div class="ap-sch" data-t="Procedimiento ordinario vs agravado"><div class="ap-vs">
 <div style="--k:#1cb0f6"><h6>ORDINARIO<small>art. 167 · regla general</small></h6><p>Cualquier parte que <b>no</b> sea esencial.</p><ol>
-<li><b class="nd">3/5 de cada Cámara</b> (Congreso y Senado)</li>
+<li><b class="tlb">3/5 de cada Cámara</b> (Congreso y Senado)</li>
 <li>¿Sin acuerdo? <b>Comisión paritaria</b> de Diputados y Senadores → nuevo texto, se vota en ambas</li>
 <li>¿Sigue sin salir? Si el <b>Senado</b> votó a favor por <b>mayoría absoluta</b>, el <b>Congreso por 2/3</b> la aprueba</li>
-<li><b class="nd">Referéndum solo si se pide</b>: <b>1/10</b> de los miembros de <b>cualquiera</b> de las Cámaras, en los <b>15 días</b> siguientes</li></ol></div>
+<li><b class="tlb">Referéndum solo si se pide</b>: <b>1/10</b> de los miembros de <b>cualquiera</b> de las Cámaras, en los <b>15 días</b> siguientes</li></ol></div>
 <div style="--k:#ff4b4b"><h6>AGRAVADO<small>art. 168 · partes esenciales</small></h6><p>Reforma <b>total</b> o que afecte al <b>Título Preliminar</b>, la <b>Sección 1.ª, Cap. II, Título I</b> (derechos fundamentales) o el <b>Título II</b> (Corona).</p><ol>
-<li><b class="nd">2/3 de cada Cámara</b> aprueban el <b>principio</b> de reforma</li>
-<li><b class="nd">Disolución inmediata</b> de las Cortes y elecciones</li>
+<li><b class="tlb">2/3 de cada Cámara</b> aprueban el <b>principio</b> de reforma</li>
+<li><b class="tlb">Disolución inmediata</b> de las Cortes y elecciones</li>
 <li>Las nuevas Cámaras <b>ratifican</b> y aprueban el texto por <b>2/3</b> de ambas</li>
-<li><b class="nd">Referéndum obligatorio</b> de ratificación</li></ol></div>
+<li><b class="tlb">Referéndum obligatorio</b> de ratificación</li></ol></div>
 </div></div>
 <div class="ap-k"><div><b>3/5</b><span>ordinaria (≈ 210 diputados de 350)</span></div><div><b>2/3</b><span>agravada (≈ 234 diputados)</span></div><div><b>1/10</b><span>pide referéndum (35 diputados)</span></div><div><b>15 días</b><span>para pedirlo tras la aprobación</span></div></div>
 <div class="ap-vs"><div style="--k:#1cb0f6"><h6>Referéndum ordinario</h6><p><b>Facultativo</b> (potestativo): solo si se pide.</p></div><div style="--k:#ff4b4b"><h6>Referéndum agravado</h6><p><b>Preceptivo</b> (obligatorio). Basta mayoría simple.</p></div></div>
@@ -185,22 +185,22 @@ APX.g2={prof:'Fran',intro:'Título I de la CE (<b>arts. 10-55</b>). La clave del
 {id:'g2a',ico:'🗺️',t:'El mapa del Título I',pg:[1,3],c:'#1cb0f6',h:`
 <div class="ap-lead">El Título I se ordena en escalones: <b>cuanto más arriba, más garantías</b>. Si sabes dónde está un artículo, sabes cómo se protege.</div>
 <div class="ap-sch" data-t="Estructura del Título I (arts. 10-55)"><div class="ap-tree"><span class="r">Título I</span><ul>
-<li><b class="nd">Art. 10</b> introductorio: <b>dignidad</b> y libre desarrollo de la personalidad · se interpreta conforme a la <b>Declaración Universal</b> y los tratados</li>
-<li><b class="nd">Cap. I · 11-13</b> españoles y extranjeros</li>
-<li><b class="nd">Cap. II</b> derechos y libertades<ul>
-<li><b class="nd hot">Art. 14</b> igualdad: <b>principio</b>, con las garantías máximas</li>
-<li><b class="nd hot">Sección 1.ª · 15-29</b> derechos <b>fundamentales</b> y libertades públicas · MÁXIMO</li>
-<li><b class="nd">Sección 2.ª · 30-38</b> derechos y deberes de los ciudadanos · inferior</li></ul></li>
-<li><b class="nd ko">Cap. III · 39-52</b> <b>principios rectores</b> de la política social y económica · mínimo (el <b>41</b> es la Seguridad Social)</li>
-<li><b class="nd">Cap. IV · 53-54</b> garantías</li>
-<li><b class="nd">Cap. V · 55</b> suspensión</li></ul></div></div>
+<li><b class="tlb">Art. 10</b> introductorio: <b>dignidad</b> y libre desarrollo de la personalidad · se interpreta conforme a la <b>Declaración Universal</b> y los tratados</li>
+<li><b class="tlb">Cap. I · 11-13</b> españoles y extranjeros</li>
+<li><b class="tlb">Cap. II</b> derechos y libertades<ul>
+<li><b class="tlb hot">Art. 14</b> igualdad: <b>principio</b>, con las garantías máximas</li>
+<li><b class="tlb hot">Sección 1.ª · 15-29</b> derechos <b>fundamentales</b> y libertades públicas · MÁXIMO</li>
+<li><b class="tlb">Sección 2.ª · 30-38</b> derechos y deberes de los ciudadanos · inferior</li></ul></li>
+<li><b class="tlb ko">Cap. III · 39-52</b> <b>principios rectores</b> de la política social y económica · mínimo (el <b>41</b> es la Seguridad Social)</li>
+<li><b class="tlb">Cap. IV · 53-54</b> garantías</li>
+<li><b class="tlb">Cap. V · 55</b> suspensión</li></ul></div></div>
 <div class="ap-k"><div><b>15-29</b><span>Sección 1.ª: fundamentales</span></div><div><b>30-38</b><span>Sección 2.ª</span></div><div><b>39-52</b><span>principios rectores</span></div><div><b>53-54</b><span>garantías</span></div></div>
 <div class="ap-mn">Fíjate en los límites: <b>14 · 29 · 38 · 52 · 55</b>. «14 igualdad, 29 petición, 38 empresa, 52 organizaciones profesionales, 55 suspensión».</div>`},
 {id:'g2b',ico:'🇪🇸',t:'Españoles y extranjeros (arts. 11-13)',pg:[4,4],c:'#ff9600',h:`
 <div class="ap-lead">Quién es español, desde cuándo es mayor de edad y qué derechos tienen los extranjeros.</div>
 <div class="ap-star"><b>18</b><span><b>años</b>: mayoría de edad (art. 12). Plenos derechos civiles (comprar y vender sin permiso paterno) y políticos (votar).</span></div>
-<div class="ap-vs"><div style="--k:#ff9600"><h6>Art. 11 · Nacionalidad</h6><ul><li>Se adquiere, conserva y pierde según la ley</li><li>Los españoles <b>de origen</b> no pueden ser privados de ella</li><li><b class="nd">Doble nacionalidad</b> por tratado: países <b>iberoamericanos</b> o con particular vinculación</li></ul></div>
-<div style="--k:#1cb0f6"><h6>Art. 13 · Extranjeros</h6><ul><li>Libertades del Título I según tratados y ley</li><li>Art. 23 solo para españoles, salvo sufragio <b>activo y pasivo</b> en <b>municipales</b> por <b>reciprocidad</b></li><li><b class="nd">Extradición</b>: por tratado o ley, con reciprocidad; <b>no</b> por delitos <b>políticos</b> (el terrorismo no cuenta como político)</li><li><b class="nd">Asilo</b>: lo regula la ley</li></ul></div></div>`},
+<div class="ap-vs"><div style="--k:#ff9600"><h6>Art. 11 · Nacionalidad</h6><ul><li>Se adquiere, conserva y pierde según la ley</li><li>Los españoles <b>de origen</b> no pueden ser privados de ella</li><li><b class="tlb">Doble nacionalidad</b> por tratado: países <b>iberoamericanos</b> o con particular vinculación</li></ul></div>
+<div style="--k:#1cb0f6"><h6>Art. 13 · Extranjeros</h6><ul><li>Libertades del Título I según tratados y ley</li><li>Art. 23 solo para españoles, salvo sufragio <b>activo y pasivo</b> en <b>municipales</b> por <b>reciprocidad</b></li><li><b class="tlb">Extradición</b>: por tratado o ley, con reciprocidad; <b>no</b> por delitos <b>políticos</b> (el terrorismo no cuenta como político)</li><li><b class="tlb">Asilo</b>: lo regula la ley</li></ul></div></div>`},
 {id:'g2c',ico:'🕊️',t:'Igualdad y libertades personales (14-19)',pg:[5,7],c:'#58cc02',h:`
 <div class="ap-lead">Los derechos de la <b>autonomía individual</b>: vida, religión, libertad, intimidad y circulación.</div>
 <div class="ap-c"><h6>⚖️ Art. 14 · Igualdad</h6>Sin discriminación por nacimiento, raza, sexo, religión, opinión… Es un <b>principio</b>, no un derecho, pero tiene las <b>mismas garantías</b> que los fundamentales.</div>
@@ -221,7 +221,7 @@ APX.g2={prof:'Fran',intro:'Título I de la CE (<b>arts. 10-55</b>). La clave del
 <div class="ap-chips"><span>a) expresión</span><span>b) creación literaria y científica</span><span class="hot">c) libertad de cátedra</span><span class="hot">d) información veraz</span></div>
 <div class="ap-2"><div class="ap-c"><h6>20.2</h6>Prohibida la <b>censura previa</b> (cabe control posterior).</div><div class="ap-c"><h6>20.5</h6><b>Secuestro</b> de publicaciones: solo por <b>resolución judicial</b>.</div></div>
 <div class="ap-sch" data-t="Reunión vs asociación"><div class="ap-vs">
-<div style="--k:#ffc800"><h6>Art. 21 · REUNIÓN<small>LO 9/1983</small></h6><ul><li>Pacífica y sin armas</li><li><b class="nd">NO necesita autorización previa</b> (sistema de plena libertad)</li><li>En tránsito público o manifestaciones: <b>comunicación previa</b></li><li>Prohibible solo por alteración del orden público con peligro</li><li>Derecho individual de ejercicio <b>colectivo</b></li></ul></div>
+<div style="--k:#ffc800"><h6>Art. 21 · REUNIÓN<small>LO 9/1983</small></h6><ul><li>Pacífica y sin armas</li><li><b class="tlb">NO necesita autorización previa</b> (sistema de plena libertad)</li><li>En tránsito público o manifestaciones: <b>comunicación previa</b></li><li>Prohibible solo por alteración del orden público con peligro</li><li>Derecho individual de ejercicio <b>colectivo</b></li></ul></div>
 <div style="--k:#ce82ff"><h6>Art. 22 · ASOCIACIÓN<small>LO 1/2002</small></h6><ul><li>Asociarse, no hacerlo o salirse</li><li>Registro solo a efectos de <b>publicidad</b></li><li>Disolución o suspensión: <b>resolución judicial motivada</b></li><li>Prohibidas: <b>secretas</b> y <b>paramilitares</b></li></ul></div></div></div>
 <div class="ap-prof">«<b>Comunicar no es pedir permiso</b>»: a «¿requiere autorización previa la reunión?» se responde <b>NO</b>. Asociación (art. 22) <b>sí</b> es fundamental; <b>fundación</b> (art. 34) <b>no</b>.</div>
 <div class="ap-2"><div class="ap-c"><h6>🗳️ Art. 23 · Participación</h6>Sufragio activo y pasivo + acceso en igualdad a funciones y cargos públicos.</div><div class="ap-c"><h6>✉️ Art. 29 · Petición</h6>Individual y colectiva, por escrito (<b>LO 4/2001</b>). Militares: <b>solo individualmente</b>.</div></div>`},
@@ -260,9 +260,9 @@ APX.g2={prof:'Fran',intro:'Título I de la CE (<b>arts. 10-55</b>). La clave del
 {id:'g2h',ico:'🚨',t:'Suspensión de derechos (art. 55)',pg:[19,22],c:'#ffc800',h:`
 <div class="ap-lead">El art. <b>55</b> permite suspender derechos de forma <b>general</b> (excepción y sitio) o <b>individual</b> (terrorismo). Se completa con el art. <b>116</b> y la <b>LO 4/1981</b>.</div>
 <div class="ap-sch" data-t="Alarma, excepción y sitio"><div class="ap-vs">
-<div style="--k:#58cc02"><h6>ALARMA</h6><ul><li><b class="nd">Gobierno</b>, dando cuenta al Congreso</li><li><span class="big">15 días</span>prórroga con autorización del Congreso</li><li><b class="nd">No suspende</b> ningún derecho: solo limita</li></ul></div>
-<div style="--k:#ffc800"><h6>EXCEPCIÓN</h6><ul><li><b class="nd">Gobierno</b>, previa autorización del Congreso</li><li><span class="big">30 + 30</span>días (una prórroga igual)</li><li>Suspende 17.1-2, 18.2-3, 19, 20.1 a) y d), 20.5, 21, 28.2, 37.2</li></ul></div>
-<div style="--k:#ff4b4b"><h6>SITIO</h6><ul><li><b class="nd">Congreso</b> por <b>mayoría absoluta</b>, a propuesta del Gobierno</li><li><span class="big">lo que fije</span>el Congreso</li><li>Lo mismo que excepción <b>+ 17.3</b> (garantías del detenido)</li></ul></div></div></div>
+<div style="--k:#58cc02"><h6>ALARMA</h6><ul><li><b class="tlb">Gobierno</b>, dando cuenta al Congreso</li><li><span class="big">15 días</span>prórroga con autorización del Congreso</li><li><b class="tlb">No suspende</b> ningún derecho: solo limita</li></ul></div>
+<div style="--k:#ffc800"><h6>EXCEPCIÓN</h6><ul><li><b class="tlb">Gobierno</b>, previa autorización del Congreso</li><li><span class="big">30 + 30</span>días (una prórroga igual)</li><li>Suspende 17.1-2, 18.2-3, 19, 20.1 a) y d), 20.5, 21, 28.2, 37.2</li></ul></div>
+<div style="--k:#ff4b4b"><h6>SITIO</h6><ul><li><b class="tlb">Congreso</b> por <b>mayoría absoluta</b>, a propuesta del Gobierno</li><li><span class="big">lo que fije</span>el Congreso</li><li>Lo mismo que excepción <b>+ 17.3</b> (garantías del detenido)</li></ul></div></div></div>
 <div class="ap-c"><h6>👤 Suspensión individual (55.2)</h6>Personas concretas investigadas por <b>bandas armadas o terrorismo</b>: <b>17.2</b>, <b>18.2</b> y <b>18.3</b>. Con ley orgánica, intervención judicial y control parlamentario.</div>
 <div class="ap-prof">El <b>17.3</b> solo se suspende en estado de <b>sitio</b>. La <b>alarma no suspende</b> ningún derecho.</div>
 <div class="ap-mn">Alarma <b>15</b> · Excepción <b>30+30</b> · Sitio <b>mayoría absoluta</b>. Quién decide sube de nivel: Gobierno → Gobierno con permiso → Congreso.</div>`}
@@ -298,8 +298,8 @@ APX.g3={prof:'Fran',intro:'Título IX de la CE (<b>arts. 159-165</b>) · <b>LOTC
 {id:'g3c',ico:'⚙️',t:'Funcionamiento y competencias',pg:[5,5],c:'#00b386',h:`
 <div class="ap-lead">Pleno → 2 Salas → 4 Secciones. El <b>Pleno</b> lo ve casi todo; las <b>Salas</b>, el <b>amparo</b>; las <b>Secciones</b>, la admisión.</div>
 <div class="ap-sch" data-t="Organización del TC"><div class="ap-tree"><span class="r">PLENO · 12</span><ul>
-<li><b class="nd">Sala Primera · 6</b> la preside el <b>Presidente</b><ul><li>Sección · 3</li><li>Sección · 3</li></ul></li>
-<li><b class="nd">Sala Segunda · 6</b> la preside el <b>Vicepresidente</b><ul><li>Sección · 3</li><li>Sección · 3</li></ul></li></ul></div></div>
+<li><b class="tlb">Sala Primera · 6</b> la preside el <b>Presidente</b><ul><li>Sección · 3</li><li>Sección · 3</li></ul></li>
+<li><b class="tlb">Sala Segunda · 6</b> la preside el <b>Vicepresidente</b><ul><li>Sección · 3</li><li>Sección · 3</li></ul></li></ul></div></div>
 <table><tr><th>Nivel</th><th>Qué hace</th></tr><tr><td><b>Pleno</b></td><td>todo salvo amparo: recursos y cuestiones de inconstitucionalidad, aprobar su <b>Reglamento</b>, elegir Presidente y Vice, repartir asuntos</td></tr><tr><td><b>Salas</b></td><td><b>recursos de amparo</b></td></tr><tr><td><b>Secciones</b></td><td>Presidente + 2 magistrados: <b>admisión</b> o inadmisión</td></tr></table>
 <h5>Competencias (arts. 161 y 163 CE)</h5>
 <div class="ap-chips"><span class="hot">Recurso de inconstitucionalidad</span><span class="hot">Cuestión de inconstitucionalidad</span><span class="hot">Amparo</span><span>Conflictos Estado-CCAA</span><span>Conflictos entre órganos constitucionales</span><span>Autonomía local</span><span>Tratados</span><span>Control previo de Estatutos (art. 79)</span><span>Impugnaciones 161.2</span><span>Normas Forales fiscales (DA 5.ª)</span></div>
@@ -345,11 +345,11 @@ APX.g4={prof:'Fran',intro:'Título II de la CE (<b>arts. 56-65</b>). Fran: lo qu
 {id:'g4a',ico:'👑',t:'La Corona y el Rey',pg:[1,3],c:'#ffc800',h:`
 <div class="ap-lead"><b>Corona</b> = el órgano (la Jefatura del Estado). <b>Rey</b> = su titular. Es <b>hereditaria</b> en los sucesores de <b>Juan Carlos I</b>, legítimo heredero de la dinastía histórica.</div>
 <div class="ap-sch" data-t="Art. 56 · el Rey es…"><div class="ap-tree"><span class="r">El Rey (56.1)</span><ul>
-<li><b class="nd hot">Jefe del Estado</b> símbolo de su <b>unidad y permanencia</b></li>
-<li><b class="nd">Árbitro y moderador</b> del funcionamiento regular de las instituciones</li>
-<li><b class="nd">Máxima representación</b> internacional, en especial con las naciones de su <b>comunidad histórica</b></li>
-<li><b class="nd">Funciones expresas</b> de la CE y las leyes (no dirige la política exterior: eso es del Gobierno)</li>
-<li><b class="nd hot">56.3</b> persona <b>inviolable</b> y <b>no sujeta a responsabilidad</b>: sus actos van <b>refrendados</b></li></ul></div></div>
+<li><b class="tlb hot">Jefe del Estado</b> símbolo de su <b>unidad y permanencia</b></li>
+<li><b class="tlb">Árbitro y moderador</b> del funcionamiento regular de las instituciones</li>
+<li><b class="tlb">Máxima representación</b> internacional, en especial con las naciones de su <b>comunidad histórica</b></li>
+<li><b class="tlb">Funciones expresas</b> de la CE y las leyes (no dirige la política exterior: eso es del Gobierno)</li>
+<li><b class="tlb hot">56.3</b> persona <b>inviolable</b> y <b>no sujeta a responsabilidad</b>: sus actos van <b>refrendados</b></li></ul></div></div>
 <div class="ap-c"><h6>⚖️ LECrim</h6>Rey, Reina, sus consortes, Príncipe heredero y Regentes: <b>exentos del deber de declarar</b>. El resto de la Familia Real no tiene que acudir, pero declara (puede hacerlo por escrito).</div>
 <div class="ap-prof">La irresponsabilidad cubre <b>solo al Rey reinante</b> y en su <b>faceta de Rey</b> (actos refrendados). No a herederos, consorte ni emérito (para el emérito hay un fuero ante el Supremo).</div>
 <h5>Mapa del Título II</h5>
@@ -372,17 +372,17 @@ APX.g4={prof:'Fran',intro:'Título II de la CE (<b>arts. 56-65</b>). Fran: lo qu
 {id:'g4c',ico:'🏰',t:'Familia, Casa del Rey, heredero y cese',pg:[5,6],c:'#00b386',h:`
 <div class="ap-lead">El Rey recibe de los <b>PGE</b> una <b>cantidad global</b> para su Familia y Casa y la distribuye <b>libremente, sin refrendo</b> (art. 65).</div>
 <div class="ap-2"><div class="ap-c"><h6>🏢 Casa del Rey (RD 434/1988)</h6>Jefatura · Secretaría General · Cuarto Militar · Guardia Real. Oficina del Jefe: hasta <b>5</b> miembros. El Rey nombra y releva <b>libremente</b> a sus miembros (65.2).</div><div class="ap-c"><h6>📖 Registro Civil (RD 2917/1981)</h6>Lo lleva el <b>Ministro de Justicia</b>: nacimientos, matrimonios, defunciones…</div></div>
-<div class="ap-vs"><div style="--k:#1cb0f6"><h6>🌟 Heredero (57.2)</h6><ul><li>Príncipe/Princesa de Asturias desde su <b>nacimiento</b> o llamamiento</li><li>Jura al ser mayor de edad</li><li>Asume la Regencia si el Rey se inhabilita</li></ul></div><div style="--k:#ce82ff"><h6>💍 Consortes (58)</h6><ul><li><b class="nd">No</b> asumen funciones constitucionales</li><li>Salvo lo previsto para la <b>Regencia</b></li></ul></div></div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>🌟 Heredero (57.2)</h6><ul><li>Príncipe/Princesa de Asturias desde su <b>nacimiento</b> o llamamiento</li><li>Jura al ser mayor de edad</li><li>Asume la Regencia si el Rey se inhabilita</li></ul></div><div style="--k:#ce82ff"><h6>💍 Consortes (58)</h6><ul><li><b class="tlb">No</b> asumen funciones constitucionales</li><li>Salvo lo previsto para la <b>Regencia</b></li></ul></div></div>
 <h5>⏹️ Fin del reinado</h5>
 <div class="ap-k"><div><b>Vitalicio</b><span>se extingue por fallecimiento</span></div><div><b>59.2</b><span>inhabilitación → Regencia</span></div><div><b>57.5</b><span>abdicación → <b>ley orgánica</b></span></div><div><b>LO 3/2014</b><span>de 18 de junio: Juan Carlos I → Felipe VI</span></div></div>`},
 {id:'g4d',ico:'📜',t:'Funciones del Rey (arts. 62 y 63)',pg:[7,8],c:'#1cb0f6',h:`
 <div class="ap-lead">El Rey <b>no tiene poder efectivo</b>: sus funciones son <b>regladas</b> y, por lo general, <b>actos debidos</b>, siempre refrendados.</div>
 <div class="ap-sch" data-t="Funciones del Rey por ámbitos"><div class="ap-tree"><span class="r">El Rey…</span><ul>
-<li><b class="nd">Cortes</b><ul><li><b class="nd">Sanciona y promulga</b> las leyes</li><li>Convoca y disuelve las Cortes y convoca elecciones</li><li>Convoca <b>referéndum</b></li></ul></li>
-<li><b class="nd">Gobierno</b><ul><li><b class="nd">Propone</b> candidato a Presidente, lo nombra y cesa</li><li>Nombra y separa ministros <b>a propuesta del Presidente</b></li><li>Expide los decretos del Consejo de Ministros</li><li>Preside el Consejo «<b>cuando lo estime oportuno, a petición del Presidente</b>»</li><li>Empleos civiles y militares, honores · <b>mando supremo</b> de las FFAA · Alto Patronazgo de las <b>Reales Academias</b></li></ul></li>
-<li><b class="nd">Exterior (63)</b><ul><li>Acredita embajadores</li><li>Consentimiento del Estado en los <b>tratados</b></li><li>Declara la <b>guerra</b> y hace la <b>paz</b>, <b>previa autorización de las Cortes</b></li></ul></li>
-<li><b class="nd">Justicia</b><ul><li>Se administra en su nombre</li><li><b class="nd ko">Gracia</b> nunca <b>indultos generales</b></li><li>Nombra Pte. del <b>TS</b>, <b>Fiscal General</b>, vocales del <b>CGPJ</b> y miembros del <b>TC</b></li></ul></li>
-<li><b class="nd">CCAA</b><ul><li>Nombra a los Presidentes autonómicos · sanciona los Estatutos · convoca sus referendos</li></ul></li></ul></div></div>
+<li><b class="tlb">Cortes</b><ul><li><b class="tlb">Sanciona y promulga</b> las leyes</li><li>Convoca y disuelve las Cortes y convoca elecciones</li><li>Convoca <b>referéndum</b></li></ul></li>
+<li><b class="tlb">Gobierno</b><ul><li><b class="tlb">Propone</b> candidato a Presidente, lo nombra y cesa</li><li>Nombra y separa ministros <b>a propuesta del Presidente</b></li><li>Expide los decretos del Consejo de Ministros</li><li>Preside el Consejo «<b>cuando lo estime oportuno, a petición del Presidente</b>»</li><li>Empleos civiles y militares, honores · <b>mando supremo</b> de las FFAA · Alto Patronazgo de las <b>Reales Academias</b></li></ul></li>
+<li><b class="tlb">Exterior (63)</b><ul><li>Acredita embajadores</li><li>Consentimiento del Estado en los <b>tratados</b></li><li>Declara la <b>guerra</b> y hace la <b>paz</b>, <b>previa autorización de las Cortes</b></li></ul></li>
+<li><b class="tlb">Justicia</b><ul><li>Se administra en su nombre</li><li><b class="tlb ko">Gracia</b> nunca <b>indultos generales</b></li><li>Nombra Pte. del <b>TS</b>, <b>Fiscal General</b>, vocales del <b>CGPJ</b> y miembros del <b>TC</b></li></ul></li>
+<li><b class="tlb">CCAA</b><ul><li>Nombra a los Presidentes autonómicos · sanciona los Estatutos · convoca sus referendos</li></ul></li></ul></div></div>
 <div class="ap-prof">El mando supremo de las FFAA es <b>honorífico</b>. Indulto (individual, el delito existe) ≠ <b>amnistía</b> (borra el delito; la CE no la menciona). Sin sanción, la ley no entra en vigor.</div>`},
 {id:'g4e',ico:'🧬',t:'La sucesión a la Corona',pg:[9,9],c:'#ff9600',h:`
 <div class="ap-lead">Orden regular de <b>primogenitura y representación</b> (art. 57.1). El libro avisa: la «<b>representación</b>» es la que se olvida.</div>
@@ -398,8 +398,8 @@ APX.g4={prof:'Fran',intro:'Título II de la CE (<b>arts. 56-65</b>). Fran: lo qu
 {id:'g4f',ico:'🪑',t:'La Regencia',pg:[10,10],c:'#ff4b4b',h:`
 <div class="ap-lead">Hay Regencia si el Rey es <b>menor de edad</b> o queda <b>inhabilitado</b> (reconocido por las Cortes). Se ejerce siempre <b>en nombre del Rey</b>.</div>
 <div class="ap-sch" data-t="¿Quién es Regente?"><div class="ap-vs">
-<div style="--k:#1cb0f6"><h6>Rey MENOR</h6><ol><li><b class="nd">Padre o madre</b> del Rey</li><li>Pariente mayor de edad <b>más próximo</b> a suceder</li><li><b class="nd">Dativa</b>: Cortes</li></ol></div>
-<div style="--k:#ff9600"><h6>Rey INHABILITADO</h6><ol><li><b class="nd">Príncipe heredero</b>, si es mayor de edad</li><li>Si no, el orden del Rey menor hasta que lo sea</li><li><b class="nd">Dativa</b>: Cortes</li></ol></div></div>
+<div style="--k:#1cb0f6"><h6>Rey MENOR</h6><ol><li><b class="tlb">Padre o madre</b> del Rey</li><li>Pariente mayor de edad <b>más próximo</b> a suceder</li><li><b class="tlb">Dativa</b>: Cortes</li></ol></div>
+<div style="--k:#ff9600"><h6>Rey INHABILITADO</h6><ol><li><b class="tlb">Príncipe heredero</b>, si es mayor de edad</li><li>Si no, el orden del Rey menor hasta que lo sea</li><li><b class="tlb">Dativa</b>: Cortes</li></ol></div></div>
 <div class="ap-star"><b>1·3·5</b><span>personas en la Regencia <b>dativa</b> que nombran las Cortes (59.3). No «de 1 a 3».</span></div></div>
 <div class="ap-vs"><div style="--k:#58cc02"><h6>Regente</h6><p><b>Español</b> y mayor de edad</p></div><div style="--k:#ce82ff"><h6>Tutor testamentario</h6><p>Español <b>de nacimiento</b> y mayor de edad</p></div></div>
 <div class="ap-c">Tratamiento: <b>Alteza</b>, con los honores del Príncipe de Asturias. Jura ante las Cortes + <b>fidelidad al Rey</b>.</div>`},
@@ -407,7 +407,7 @@ APX.g4={prof:'Fran',intro:'Título II de la CE (<b>arts. 56-65</b>). Fran: lo qu
 <div class="ap-lead">Los actos del Rey van <b>siempre refrendados</b>: otro firma con él y <b>asume la responsabilidad</b>. Sin refrendo, <b>no valen</b> (art. 56.3).</div>
 <div class="ap-sch" data-t="¿Quién refrenda?"><div class="ap-vs">
 <div style="--k:#1cb0f6"><h6>Presidente del Gobierno o Ministros<small>regla general</small></h6><p>Todos los demás actos (p. ej., las leyes).</p></div>
-<div style="--k:#ffc800"><h6>Presidente del Congreso</h6><ul><li><b class="nd">Propuesta y nombramiento</b> del Presidente del Gobierno</li><li><b class="nd">Disolución</b> si nadie logra la investidura en <b>2 meses</b> desde la 1.ª votación</li></ul></div>
+<div style="--k:#ffc800"><h6>Presidente del Congreso</h6><ul><li><b class="tlb">Propuesta y nombramiento</b> del Presidente del Gobierno</li><li><b class="tlb">Disolución</b> si nadie logra la investidura en <b>2 meses</b> desde la 1.ª votación</li></ul></div>
 <div style="--k:#ff4b4b"><h6>NADIE<small>única excepción, 65.2</small></h6><ul><li>Nombrar y relevar a la <b>Casa del Rey</b></li><li>Repartir la <b>cantidad global</b></li></ul></div></div></div>
 <div class="ap-k"><div><b>Validez</b><span>el refrendo da validez al acto</span></div><div><b>Responsabilidad</b><span>pasa del Rey a quien refrenda</span></div><div><b>2 meses</b><span>investidura fallida → disolución</span></div></div>
 <div class="ap-trap">Fran dijo que el Presidente del Congreso refrenda «un solo caso»; el libro da <b>dos</b> (nombramiento del Presidente y disolución por investidura fallida): estudia los dos.</div>
@@ -415,15 +415,15 @@ APX.g4={prof:'Fran',intro:'Título II de la CE (<b>arts. 56-65</b>). Fran: lo qu
 <table><tr><td>Fallece el Rey, heredero <b>mayor</b></td><td>proclamación ante las Cortes + juramento</td></tr><tr><td>Fallece el Rey, heredero <b>menor</b></td><td>Regente + tutor</td></tr><tr><td>Nadie con derecho</td><td>las Cortes proveen</td></tr><tr><td>Inhabilitación</td><td>Regente: Príncipe heredero mayor de edad</td></tr><tr><td>Abdicación</td><td>ley orgánica</td></tr></table>`}
 ]};
 Object.assign(APX_FIX,{g4_12:'g4b',g4_20:'g4b',g4_21:'g4b',g4_35:'g4c',g4_36:'g4c',g4_37:'g4c',g4_38:'g4c',g4_67:'g4a',g4_68:'g4e',g4_10:'g4b'});
-/* ===== GENERAL TEMA 6 · El Poder Judicial y el CGPJ (libro Adams 6-3 a 6-29 + clases 10 y 11 de Fran) ===== */
-APX.g6={prof:'Fran',intro:'Título VI de la CE (<b>arts. 117-127</b>) y LOPJ (<b>LO 6/1985</b>), reformada para el CGPJ por la <b>LO 4/2013</b>. Fran: los artículos de la CE sí hay que saberlos; los de la LOPJ, «pasando». Lo que más cae: <b>21 miembros</b>, el <b>«truco» de los 12 jueces</b>, el <b>570 bis</b> y que la <b>separación la resuelve el Pleno</b>. La organización judicial (TS, AN, TSJ…) llega en la clase del 23-dic.',secs:[
+/* ===== GENERAL TEMA 6 · El Poder Judicial, el CGPJ y la organización judicial (libro Adams 6-3 a 6-43 + clases 10, 11 y 12 de Fran) ===== */
+APX.g6={prof:'Fran',intro:'Título VI de la CE (<b>arts. 117-127</b>) y LOPJ (<b>LO 6/1985</b>), reformada para el CGPJ por la <b>LO 4/2013</b>. Fran: los artículos de la CE sí hay que saberlos; los de la LOPJ, «pasando». Lo que más cae: <b>21 miembros</b>, el <b>«truco» de los 12 jueces</b>, el <b>570 bis</b> y que la <b>separación la resuelve el Pleno</b>. De la <b>organización judicial</b> ya están los órdenes, los niveles, el Tribunal Supremo, la Audiencia Nacional y el Tribunal Central de Instancia. El resto (Tribunales Superiores de Justicia, Audiencias Provinciales, Tribunales de Instancia y Ministerio Fiscal) llega con la clase del 30 de diciembre.',secs:[
 {id:'g6a',ico:'⚖️',t:'El Poder Judicial y sus principios',pg:[3,4],c:'#1cb0f6',h:`
 <div class="ap-lead"><b>Función jurisdiccional</b>: <b>juzgar y hacer ejecutar lo juzgado</b> (117.3). «La justicia <b>emana del pueblo</b> y se administra <b>en nombre del Rey</b> por Jueces y Magistrados…» (117.1).</div>
 <div class="ap-sch" data-t="Art. 117.1 · los jueces son…"><div class="ap-tree"><span class="r">Jueces y Magistrados</span><ul>
-<li><b class="nd hot">Independientes</b> nadie corrige su interpretación salvo por recursos; ni el CGPJ les da instrucciones al juzgar</li>
-<li><b class="nd">Inamovibles</b> solo cesan por separación, suspensión o jubilación</li>
-<li><b class="nd">Responsables</b> civil, penal y disciplinariamente (≠ responsabilidad del Estado, <b>art. 121</b>)</li>
-<li><b class="nd hot">Sometidos únicamente al imperio de la ley</b> (LOPJ art. 1: «a la Constitución y al imperio de la ley»)</li></ul></div></div>
+<li><b class="tlb hot">Independientes</b> nadie corrige su interpretación salvo por recursos; ni el CGPJ les da instrucciones al juzgar</li>
+<li><b class="tlb">Inamovibles</b> solo cesan por separación, suspensión o jubilación</li>
+<li><b class="tlb">Responsables</b> civil, penal y disciplinariamente (≠ responsabilidad del Estado, <b>art. 121</b>)</li>
+<li><b class="tlb hot">Sometidos únicamente al imperio de la ley</b> (LOPJ art. 1: «a la Constitución y al imperio de la ley»)</li></ul></div></div>
 <h5>Principios y su artículo</h5>
 <table><tr><td><b>117.3</b></td><td>Exclusividad: solo ellos juzgan y ejecutan</td></tr><tr><td><b>117.4</b></td><td>Monopolio: no hacen otra cosa salvo lo que diga la ley (Registro Civil). Compatibles: <b>docencia y creación literaria o artística</b></td></tr><tr><td><b>117.5</b></td><td>Unidad jurisdiccional</td></tr><tr><td><b>118</b></td><td>Colaboración: todos deben cumplir las sentencias</td></tr><tr><td><b>119</b></td><td>Gratuidad: cuando lo diga la ley y siempre si faltan recursos para litigar</td></tr><tr><td><b>120</b></td><td>Publicidad y oralidad</td></tr><tr><td><b>125</b></td><td>Participación popular: jurado, acción popular, tribunales consuetudinarios</td></tr></table>
 <div class="ap-prof">«En nombre del Rey» es <b>protocolario</b>. Se entra como <b>juez</b> y se asciende a <b>magistrado</b>: por eso se dice «jueces y magistrados» y «juzgados y tribunales». El juez es independiente <b>solo al juzgar</b>: como funcionario depende del CGPJ.</div>
@@ -439,23 +439,23 @@ APX.g6={prof:'Fran',intro:'Título VI de la CE (<b>arts. 117-127</b>) y LOPJ (<b
 <div class="ap-lead"><b>Art. 122.2 CE</b>: el CGPJ es el <b>órgano de gobierno</b> del Poder Judicial. Regulado en el <b>Libro VIII</b> de la LOPJ (<b>arts. 558-642</b>, LO 4/2013). Sede: <b>la villa de Madrid</b>.</div>
 <div class="ap-k"><div><b>21</b><span>Presidente del TS + 20 vocales</span></div><div><b>5 años</b><span>los nombra el Rey · renovación total</span></div><div><b>3/5</b><span>de cada Cámara</span></div></div>
 <div class="ap-sch" data-t="Quién elige a los 20 vocales"><div class="ap-tree"><span class="r">CGPJ = Presidente + 20</span><ul>
-<li><b class="nd">Congreso: 10</b> 6 del turno judicial + 4 juristas</li>
-<li><b class="nd">Senado: 10</b> 6 del turno judicial + 4 juristas</li>
-<li><b class="nd">12 turno judicial</b> jueces y magistrados de todas las categorías, en activo</li>
-<li><b class="nd">8 juristas</b> abogados y juristas de reconocida competencia con <b>+15 años</b></li>
-<li><b class="nd hot">40 %</b> mínimo de cada sexo entre los 10 de cada Cámara</li></ul></div></div>
+<li><b class="tlb">Congreso: 10</b> 6 del turno judicial + 4 juristas</li>
+<li><b class="tlb">Senado: 10</b> 6 del turno judicial + 4 juristas</li>
+<li><b class="tlb">12 turno judicial</b> jueces y magistrados de todas las categorías, en activo</li>
+<li><b class="tlb">8 juristas</b> abogados y juristas de reconocida competencia con <b>+15 años</b></li>
+<li><b class="tlb hot">40 %</b> mínimo de cada sexo entre los 10 de cada Cámara</li></ul></div></div>
 <div class="ap-trap"><b>El truco (Fran)</b>: la <b>CE</b> solo dice cómo se eligen los <b>8 juristas</b> (4 Congreso + 4 Senado, por 3/5). Los <b>12 jueces</b> los deja a la <b>LOPJ</b>, y la LOPJ dice que también los eligen <b>las Cortes</b>. Como los diputados: la CE dice 300-400; los 350, la LOREG.</div>
 <div class="ap-prof">El <b>Presidente no es vocal</b>: lo eligen los 20. Y el CGPJ <b>no tiene vicepresidente</b>.</div>`},
 {id:'g6d',ico:'🔄',t:'Elección, renovación y CGPJ en funciones',pg:[9,10],c:'#ce82ff',h:`
 <div class="ap-fl"><div><b>Comparecencia</b> ante la Comisión de Nombramientos de cada Cámara</div><i></i><div><b>Votación</b> por 3/5 en cada Cámara</div><i></i><div><b>Real Decreto</b> del Rey</div><i></i><div><b>Juramento</b> ante el Rey</div><i></i><div><b>Sesión constitutiva</b> en los <b>5 días</b> siguientes a expirar el anterior</div></div>
 <h5>Requisitos del turno de juristas</h5>
-<ul><li><b class="nd">+15 años</b> de ejercicio profesional.</li><li>Un juez en activo solo si lleva <b>1 año</b> en otra situación.</li><li>Nadie que en los <b>5 años</b> anteriores haya sido Ministro, Secretario de Estado, consejero autonómico, diputado, senador, eurodiputado o parlamentario autonómico.</li><li><b class="nd">No</b> se repite en el Consejo siguiente (sí en otro posterior).</li></ul>
+<ul><li><b class="tlb">+15 años</b> de ejercicio profesional.</li><li>Un juez en activo solo si lleva <b>1 año</b> en otra situación.</li><li>Nadie que en los <b>5 años</b> anteriores haya sido Ministro, Secretario de Estado, consejero autonómico, diputado, senador, eurodiputado o parlamentario autonómico.</li><li><b class="tlb">No</b> se repite en el Consejo siguiente (sí en otro posterior).</li></ul>
 <h5>¿Y si las Cámaras no votan?</h5>
 <table><tr><td>Solo una ha elegido</td><td>10 nuevos + 10 salientes de la otra, con todas las atribuciones</td></tr><tr><td>Ninguna ha elegido</td><td>sigue el Consejo saliente <b>en funciones</b></td></tr><tr><td>Vocales que llegan tarde</td><td><b>no</b> amplían su mandato</td></tr></table>
 <div class="ap-star"><b>570 bis</b><span>(2021) El CGPJ <b>en funciones NO</b> hace <b>nombramientos discrecionales</b> (TS, AN, TSJ…). Sí puede proponer a los <b>2 magistrados del TC</b>, ser oído sobre el Fiscal General, disciplina, inspección…</span></div>
 <div class="ap-prof">Bloqueo: mandato vencido en <b>diciembre de 2018</b>, renovado en <b>2024</b>; mandato actual hasta <b>2029</b>.</div>`},
 {id:'g6e',ico:'🧰',t:'Atribuciones del CGPJ',pg:[11,13],c:'#ff9600',h:`
-<div class="ap-vs"><div style="--k:#1cb0f6"><h6>👤 Nombramientos</h6><ul><li>Propone al <b>Presidente del TS y del CGPJ</b></li><li>Propone a jueces y magistrados («la llave»)</li><li>Propone <b>2 magistrados del TC</b></li><li><b class="nd">Oído</b> antes del Fiscal General</li><li>Nombra al Vicepresidente del TS y al Promotor</li></ul></div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>👤 Nombramientos</h6><ul><li>Propone al <b>Presidente del TS y del CGPJ</b></li><li>Propone a jueces y magistrados («la llave»)</li><li>Propone <b>2 magistrados del TC</b></li><li><b class="tlb">Oído</b> antes del Fiscal General</li><li>Nombra al Vicepresidente del TS y al Promotor</li></ul></div>
 <div style="--k:#58cc02"><h6>⚖️ Gobierno</h6><ul><li>Selección, <b>formación</b>, destinos, ascensos</li><li>Régimen <b>disciplinario</b> e inspección</li><li>Instrucciones a órganos de gobierno (nunca sobre cómo juzgar)</li><li>Publicación de sentencias · quejas</li></ul></div>
 <div style="--k:#ffc800"><h6>🏢 Autonomía</h6><ul><li>Reglamentos (sin afectar a terceros)</li><li>Presupuesto propio: control externo del <b>Tribunal de Cuentas</b></li><li>RPT y oposición a Letrados del CGPJ</li></ul></div></div>
 <div class="ap-k"><div><b>30 días</b><span>informe de anteproyectos (improrrogable)</span></div><div><b>15 días</b><span>si es urgente</span></div><div><b>+15 / +10</b><span>prórroga excepcional</span></div></div>
@@ -481,7 +481,112 @@ APX.g6={prof:'Fran',intro:'Título VI de la CE (<b>arts. 117-127</b>) y LOPJ (<b
 <tr><td><b>Protección de Datos</b></td><td>3 (2 + 1)</td><td><b>5 años</b></td><td>datos de los tribunales; recurso a la Sala 3.ª del TS</td></tr></table>
 <div class="ap-mn">5 años: «<b>Disciplina</b> con tus <b>Datos</b>». Las demás, anuales. Siempre mayoría de jueces.</div>
 <div class="ap-fl"><div><b>Promotor</b> instruye</div><i></i><div><b>Comisión Disciplinaria</b> resuelve</div><i></i><div><b>Pleno</b> si es separación · alzada en <b>1 mes</b></div></div>
-<div class="ap-prof">Instruir ≠ resolver: como en penal (instructor, enjuiciador, vigilancia penitenciaria). El <b>Promotor</b> lo nombra el <b>Pleno</b> por <b>5 años</b>, en servicios especiales, y <b>no</b> es miembro del CGPJ.</div>`}
+<div class="ap-prof">Instruir ≠ resolver: como en penal (instructor, enjuiciador, vigilancia penitenciaria). El <b>Promotor</b> lo nombra el <b>Pleno</b> por <b>5 años</b>, en servicios especiales, y <b>no</b> es miembro del CGPJ.</div>`},
+{id:'g6i',ico:'🧭',t:'Órdenes jurisdiccionales y fases del juicio',pg:[26,28],c:'#ce82ff',h:`
+<div class="ap-lead">La jurisdicción es <b>única</b>, pero los tribunales <b>se especializan por materias</b>. Cada orden tiene su ley procesal.</div>
+<table><tr><th>Orden</th><th>De qué se ocupa</th><th>Su ley</th></tr>
+<tr><td><b>Civil</b></td><td>Litigios entre particulares</td><td>Ley de Enjuiciamiento Civil</td></tr>
+<tr><td><b>Penal</b> (preferente)</td><td>Hechos que son delito según el Código Penal</td><td>Ley de Enjuiciamiento Criminal</td></tr>
+<tr><td><b>Contencioso-administrativo</b></td><td>Litigios sobre la actividad de la Administración</td><td>Ley de la Jurisdicción Contencioso-Administrativa</td></tr>
+<tr><td><b>Social</b></td><td>Conflictos laborales y derechos colectivos de los trabajadores</td><td>Ley de la Jurisdicción Social</td></tr></table>
+<div class="ap-c"><h6>¿Y la militar?</h6>Va aparte (<b>LO 4/1987</b>). Dentro del Poder Judicial solo aparece en la <b>Sala 5.ª del Tribunal Supremo</b>: no hay sala militar en los Tribunales Superiores de Justicia ni en las Audiencias Provinciales.</div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>Estado</h6><p>Es el <b>único</b> que regula el Poder Judicial.</p></div><div style="--k:#ffc800"><h6>Comunidades Autónomas</h6><p>Solo organizan el <b>personal</b> y los <b>medios materiales</b>.</p></div></div>
+<div class="ap-prof">Las Comunidades Autónomas <b>no tienen Poder Judicial</b>. Un Tribunal Superior de Justicia es del <b>Estado</b>: lo único autonómico es el mapa. «Pensad en el Poder Judicial como si fuera administración estatal».</div>
+<h5>Lo penal siempre tiene 2 fases</h5>
+<div class="ap-fl"><div><b>Instrucción</b>: un juez investiga y reúne las pruebas</div><i></i><div><b>Enjuiciamiento</b>: otro juez o tribunal distinto juzga y dicta sentencia</div></div>
+<div class="ap-mn">El juez que ha visto las pruebas podría estar «contaminado»: por eso <b>el que instruye no juzga</b>. Son de instrucción el juzgado de guardia y los antiguos juzgados de violencia sobre la mujer, hoy Secciones.</div>`},
+{id:'g6j',ico:'🗺️',t:'Niveles, demarcación y partido judicial',pg:[29,30],c:'#58cc02',h:`
+<div class="ap-sch" data-t="De arriba abajo"><div class="ap-tree"><span class="r">Organización judicial</span><ul>
+<li><b class="tlb hot">Tribunal Supremo</b> toda España</li>
+<li><b class="tlb">Audiencia Nacional</b> toda España</li>
+<li><b class="tlb">Tribunal Central de Instancia</b> toda España</li>
+<li><b class="tlb">Tribunales Superiores de Justicia</b> uno por Comunidad Autónoma</li>
+<li><b class="tlb">Audiencias Provinciales</b> la provincia · solo civil y penal</li>
+<li><b class="tlb">Tribunales de Instancia</b> el partido judicial</li>
+<li><b class="tlb">Jueces de Paz</b> el municipio donde no hay Tribunal de Instancia</li></ul></div></div>
+<div class="ap-c"><h6>Excepción con ámbito nacional fuera de Madrid</h6>Las secciones mercantiles de <b>Alicante</b> actúan como <b>Tribunales de Marca de la Unión Europea</b> para toda España.</div>
+<div class="ap-c"><h6>Partido judicial</h6>Uno o más municipios <b>limítrofes</b> de la <b>misma provincia</b>. Puede coincidir con la provincia entera.</div>
+<h5>Quién decide qué</h5>
+<table><tr><td>Demarcación judicial</td><td>por <b>ley</b>; se revisa cada <b>5 años</b> (o antes)</td></tr><tr><td>Propuesta de partidos judiciales</td><td>la Comunidad Autónoma, <b>si el Gobierno se la pide</b></td></tr><tr><td>Capitalidad del partido</td><td>la <b>Comunidad Autónoma</b>, por ley</td></tr><tr><td>Crear Secciones y Juzgados</td><td>el <b>Gobierno</b>, oídos la Comunidad Autónoma y el CGPJ, si no cambia la demarcación</td></tr></table>
+<div class="ap-trap">Las <b>Secciones</b> de una Sala se numeran con <b>ordinal</b> (Sección Primera). Las <b>plazas</b> de los Tribunales de Instancia, con <b>cardinal</b> (plaza número 1).</div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>Juzgado</h6><p>Órgano <b>unipersonal</b>: un solo juez.</p></div><div style="--k:#ce82ff"><h6>Tribunal</h6><p>Órgano <b>colegiado</b>: varios magistrados.</p></div></div>
+<div class="ap-c"><h6>Doble instancia</h6>La primera sentencia se puede recurrir en <b>apelación</b> ante un tribunal superior, que vuelve a ver el asunto. Por eso decimos <b>primera</b> y <b>segunda</b> instancia.</div>
+<div class="ap-prof">El <b>juez de paz</b> no tiene que ser juez de carrera, ni siquiera licenciado en Derecho. Tiene competencias muy limitadas, aunque puede <b>casar</b> y ver algunos delitos leves. Desde <b>2015</b> ya no existen las faltas.</div>`},
+{id:'g6k',ico:'🏛️',t:'Tribunal Supremo: Salas y casación',pg:[31,31],c:'#ffc800',h:`
+<div class="ap-lead">«El órgano jurisdiccional <b>superior en todos los órdenes</b>, <b>salvo</b> lo dispuesto en materia de <b>garantías constitucionales</b>», que son del Tribunal Constitucional. Sede: <b>la villa de Madrid</b>. Ningún otro puede llamarse «Supremo».</div>
+<div class="ap-sch" data-t="Art. 55 · las 5 Salas"><div class="ap-tree"><span class="r">Presidente + 5 Presidentes de Sala + Magistrados</span><ul>
+<li><b class="tlb">Primera</b> Civil</li>
+<li><b class="tlb">Segunda</b> Penal</li>
+<li><b class="tlb hot">Tercera</b> Contencioso-administrativo, la que más magistrados tiene</li>
+<li><b class="tlb">Cuarta</b> Social</li>
+<li><b class="tlb">Quinta</b> Militar</li></ul></div></div>
+<div class="ap-mn">«Un <b>ci</b>vil <b>pe</b>león <b>con</b> <b>so</b>mbrero <b>mi</b>litar»: Civil, Penal, Contencioso, Social y Militar.</div>
+<h5>Casación no es instancia</h5>
+<div class="ap-vs"><div style="--k:#ffc800"><h6>Casación (lo normal)</h6><ul><li>Fija la <b>interpretación última</b> de la ley</li><li>Unifica si los tribunales superiores dicen cosas distintas</li><li><b class="tlb">No</b> mira los hechos ni las pruebas</li></ul></div><div style="--k:#ff4b4b"><h6>Instancia (la excepción)</h6><ul><li>Celebra el juicio, con hechos y pruebas</li><li>Cuando juzga a <b>aforados</b></li></ul></div></div>
+<div class="ap-star"><b>2 o más</b><span>sentencias de casación en el mismo sentido forman <b>jurisprudencia</b>.</span></div>
+<div class="ap-prof">Ejemplo: con el caso de «La Manada» el Supremo no volvió a tomar declaración a nadie. <b>Reinterpretó la norma</b>: para que haya violación no hace falta que la víctima se resista físicamente.</div>
+<div class="ap-trap">El <b>Tribunal Constitucional</b> no es una instancia por encima del Supremo: ni siquiera forma parte del Poder Judicial.</div>`},
+{id:'g6l',ico:'⚖️',t:'Tribunal Supremo: qué ve cada Sala',pg:[32,34],c:'#1cb0f6',h:`
+<table><tr><th>Sala</th><th>Además de la casación y la revisión</th></tr>
+<tr><td><b>1.ª Civil</b></td><td>Demandas de <b>responsabilidad civil</b> contra aforados por hechos de su cargo</td></tr>
+<tr><td><b>2.ª Penal</b></td><td><b>Instruye y juzga</b> las causas penales contra aforados</td></tr>
+<tr><td><b>3.ª Contencioso</b></td><td>En <b>única instancia</b>: actos del <b>Consejo de Ministros</b>, de las Comisiones Delegadas, del <b>CGPJ</b> y de los órganos del Congreso, Senado, Tribunal Constitucional, Tribunal de Cuentas y Defensor del Pueblo</td></tr>
+<tr><td><b>4.ª Social</b></td><td>Nada más: <b>solo recursos</b></td></tr>
+<tr><td><b>5.ª Militar</b></td><td>Recursos contra los tribunales militares y causas contra altos cargos militares</td></tr></table>
+<h5>¿Quién está aforado?</h5>
+<div class="ap-chips"><span>Presidente y miembros del Gobierno</span><span>Presidentes de las Cámaras</span><span>Diputados y senadores</span><span>Presidente y vocales del CGPJ</span><span>Magistrados del TC y del TS</span><span>Fiscal General del Estado</span><span>Defensor del Pueblo</span><span>Presidente y consejeros del Tribunal de Cuentas y del Consejo de Estado</span><span>Presidente de una Comunidad, si lo dice su Estatuto</span></div>
+<div class="ap-star"><b>55 bis</b><span>También la <b>Reina consorte</b> o el consorte de la Reina, la <b>Princesa de Asturias</b> y su consorte, y el <b>Rey que abdicó</b> y su consorte. El <b>Rey</b> que reina, no: es <b>inviolable</b>.</span></div>
+<div class="ap-fl"><div><b>Instructor</b>: un miembro de la Sala, por <b>turno fijado de antemano</b></div><i></i><div>Ese magistrado <b>no forma parte</b> de la Sala que juzga</div><i></i><div>La <b>Sala Segunda</b> dicta sentencia</div></div>
+<div class="ap-prof">El turno preestablecido es una garantía: nadie puede decir «me han puesto al instructor al que peor le caigo». Si hay motivo, además, se le puede <b>recusar</b>.</div>
+<div class="ap-c"><h6>Decomiso autónomo</h6>El juez puede quitar bienes ligados a un delito <b>sin que haya todavía una condena</b>.</div>
+<div class="ap-c"><h6>Responsabilidad civil</h6>El daño que causas a otro se paga en dinero. Si lo causa la Administración, se llama <b>responsabilidad patrimonial</b>.</div>`},
+{id:'g6m',ico:'🪤',t:'Sala Especial de Revisión y Sala de Gobierno',pg:[35,36],c:'#ff4b4b',h:`
+<div class="ap-trap">Las dos llevan al Presidente del Supremo y a los 5 Presidentes de Sala. <b>Cambia el resto</b>, y con él el total.</div>
+<div class="ap-vs"><div style="--k:#ff4b4b"><h6>Sala Especial de Revisión (art. 61)</h6><p><span class="big">16</span>1 Presidente + 5 Presidentes de Sala + <b>10</b>: el <b>más antiguo</b> y el <b>más moderno</b> de cada Sala.</p></div><div style="--k:#ffc800"><h6>Sala de Gobierno</h6><p><span class="big">11</span>1 Presidente + 5 Presidentes de Sala + <b>5</b> Magistrados, tantos como Presidentes de Sala.</p></div></div>
+<h5>¿Qué hace la Sala Especial?</h5>
+<ul><li><b class="tlb">Ilegalizar y disolver partidos políticos</b> (LO 6/2002).</li><li><b class="tlb">Recusación</b> del Presidente del Supremo, de los Presidentes de Sala o de <b>más de 2 Magistrados</b> de una Sala.</li><li>Causas civiles y penales contra Presidentes de Sala, o contra todos o la mayoría de los Magistrados de una Sala.</li><li><b class="tlb">Error judicial</b> imputado a una Sala del Supremo.</li><li>Revisión de sentencias de la Sala Tercera en única instancia y de la Sala Quinta.</li></ul>
+<h5>¿Y la Sala de Gobierno?</h5>
+<ul><li>Aprueba las <b>normas de reparto</b> de asuntos y fija los <b>turnos</b>.</li><li>Tiene facultades <b>disciplinarias</b> sobre los Magistrados.</li><li>Recibe su <b>juramento</b> y les da <b>posesión</b>.</li></ul>
+<div class="ap-mn">A la de <b>Revisión</b> van <b>dos</b> magistrados por Sala: 6 + 10 = <b>16</b>. A la de <b>Gobierno</b>, <b>uno</b> por Sala: 6 + 5 = <b>11</b>.</div>
+<div class="ap-vs"><div style="--k:#58cc02"><h6>Abstención</h6><p><b>Te apartas tú</b>.</p></div><div style="--k:#ce82ff"><h6>Recusación</h6><p><b>Te aparta la otra parte</b>, porque tú no lo hiciste.</p></div></div>
+<div class="ap-prof">Las causas son <b>las mismas</b> en las dos, y también valen para los funcionarios: su pareja trabaja en la Agencia Tributaria y no puede revisar su declaración de la renta.</div>
+<div class="ap-c"><h6>Gabinete Técnico (LO 7/2015)</h6>Letrados que <b>asisten</b> a la Presidencia y a las Salas en la admisión de asuntos y con estudios e informes. Hay tantas áreas como órdenes jurisdiccionales.</div>`},
+{id:'g6n',ico:'🚨',t:'Audiencia Nacional: origen y Salas',pg:[37,38],c:'#ff9600',h:`
+<div class="ap-lead">Creada por un <b>Real Decreto-ley de 4 de enero de 1977</b>: es <b>anterior a la Constitución</b>. Hoy la regula la LOPJ. Sede: <b>la villa de Madrid</b>, con jurisdicción en toda España.</div>
+<div class="ap-sch" data-t="Las 4 Salas"><div class="ap-tree"><span class="r">Audiencia Nacional</span><ul>
+<li><b class="tlb hot">Apelación</b> 2.ª instancia de lo penal</li>
+<li><b class="tlb">Penal</b> delitos muy graves con efecto en toda España</li>
+<li><b class="tlb">Contencioso-administrativo</b></li>
+<li><b class="tlb">Social</b></li>
+<li><b class="tlb ko">Civil</b> no existe en la Audiencia Nacional</li></ul></div></div>
+<div class="ap-fl"><div><b>Sala de lo Penal</b> dicta la sentencia en primera instancia</div><i></i><div><b>Sala de Apelación</b> la revisa: es la segunda instancia</div><i></i><div><b>Tribunal Supremo</b>: solo casación</div></div>
+<div class="ap-c"><h6>Su Presidente</h6>Tiene la <b>consideración de Presidente de Sala del Tribunal Supremo</b> y es el presidente nato de todas las Salas de la Audiencia Nacional.</div>
+<h5>¿Supremo o Audiencia Nacional?</h5>
+<div class="ap-vs"><div style="--k:#ffc800"><h6>Tribunal Supremo</h6><p>Mira <b>quién eres</b>: personas <b>aforadas</b>.</p></div><div style="--k:#ff9600"><h6>Audiencia Nacional</h6><p>Mira <b>qué has hecho</b>: <b>materias</b> concretas.</p></div></div>
+<div class="ap-prof">Ábalos era aforado cuando se abrió su causa: <b>Supremo</b>. El exministro del caso Kitchen ya no lo era: <b>Audiencia Nacional</b>.</div>
+<div class="ap-c"><h6>Por qué se creó</h6>Para juzgar el <b>terrorismo</b> en Madrid, lejos de las amenazas y la presión social que sufrían los jueces de las Audiencias Provinciales.</div>`},
+{id:'g6o',ico:'📋',t:'Audiencia Nacional: qué juzga',pg:[39,41],c:'#ff4b4b',h:`
+<h5>Sala de lo Penal (art. 65)</h5>
+<ul><li>Delitos contra la <b>Corona</b>, altos organismos de la Nación y forma de Gobierno.</li><li><b class="tlb">Falsificación de moneda</b>, y de tarjetas si lo hacen grupos criminales.</li><li><b class="tlb">Defraudaciones</b> con grave repercusión en la economía nacional o en más de una Audiencia.</li><li><b class="tlb">Drogas</b> y fraudes alimentarios o farmacéuticos de <b>bandas organizadas</b>, con efectos en varias Audiencias.</li><li>Delitos cometidos <b>fuera de España</b>, cuando corresponda juzgarlos aquí.</li><li>Delitos de la <b>Fiscalía Europea</b> y contrabando de material de defensa.</li><li>Y siempre, los delitos <b>conexos</b>, es decir, relacionados con los anteriores.</li></ul>
+<div class="ap-trap">El <b>terrorismo NO está en el artículo 65</b>. Lo juzga la Audiencia Nacional porque se lo da la <b>Ley de Enjuiciamiento Criminal</b>, reformada por la <b>LO 4/1988</b>.</div>
+<div class="ap-c"><h6>También en lo penal</h6><b>Extradición pasiva</b>, recursos sobre la <b>euroorden</b> y ejecución de sentencias penales extranjeras (el <b>exequátur</b>).</div>
+<div class="ap-vs"><div style="--k:#1cb0f6"><h6>Sala de lo Contencioso</h6><ul><li>Actos de <b>Ministros</b> y <b>Secretarios de Estado</b></li><li>Comisión de Vigilancia de la Financiación del Terrorismo</li><li>Convenios <b>entre Administraciones</b></li><li>Resoluciones del Tribunal Económico-Administrativo Central</li></ul></div><div style="--k:#58cc02"><h6>Sala de lo Social</h6><ul><li><b class="tlb">Convenios colectivos</b> de ámbito superior a una Comunidad</li><li><b class="tlb">Conflictos colectivos</b> con efectos en más de una Comunidad</li></ul></div></div>
+<div class="ap-mn"><b>Consejo de Ministros</b> (todos juntos) → Tribunal Supremo. <b>Un ministro</b> solo → Audiencia Nacional.</div>
+<div class="ap-prof">Un conflicto de los <b>controladores aéreos</b> afecta a todos los aeropuertos: va a la Sala de lo Social de la Audiencia Nacional. Y ojo: la de lo Contencioso ve convenios entre Administraciones, <b>no convenios colectivos</b>.</div>`},
+{id:'g6p',ico:'🏢',t:'Tribunal Central de Instancia',pg:[42,43],c:'#58cc02',h:`
+<div class="ap-lead">Art. 95 LOPJ. Lo crea la <b>LO 1/2025</b> y <b>sustituye a los antiguos Juzgados Centrales</b>. Sede: la villa de Madrid, con jurisdicción en toda España.</div>
+<div class="ap-sch" data-t="Las 5 Secciones"><div class="ap-tree"><span class="r">Tribunal Central de Instancia</span><ul>
+<li><b class="tlb hot">Instrucción</b> instruye <b>todo</b> lo que juzga la Audiencia Nacional; órdenes europeas de detención</li>
+<li><b class="tlb">Penal</b> juzga delitos del artículo 65 que no van a la Sala</li>
+<li><b class="tlb">Menores</b> responsabilidad penal del menor</li>
+<li><b class="tlb">Vigilancia Penitenciaria</b> control de los presos de la Audiencia Nacional</li>
+<li><b class="tlb">Contencioso-administrativo</b> organismos con competencia en toda España</li></ul></div></div>
+<h5>Una causa de la Audiencia Nacional, paso a paso</h5>
+<div class="ap-fl"><div><b>Sección de Instrucción</b> del Tribunal Central: busca las pruebas</div><i></i><div>Se decide <b>a quién le toca juzgar</b></div><i></i><div>Juzga la <b>Sala de lo Penal</b> de la Audiencia Nacional o la <b>Sección de lo Penal</b> del Tribunal Central</div></div>
+<div class="ap-prof">Un mismo juez instruye para varios tribunales: por eso eran tan famosos los antiguos jueces centrales de instrucción, como <b>Garzón</b> o <b>Marlaska</b>. En el <b>Supremo</b> es distinto: allí el instructor sale de la propia Sala.</div>
+<div class="ap-trap">La competencia de la Sección de <b>Vigilancia Penitenciaria</b> es <b>preferente y excluyente</b>, aunque el preso cumpla también condenas que no puso la Audiencia Nacional. Sus funciones están en la Ley General Penitenciaria (<b>LO 1/1979</b>).</div>
+<div class="ap-c"><h6>Sección de lo Contencioso</h6>Autoriza <b>por auto</b> medidas en internet, como <b>retirar contenidos</b> que vulneran la propiedad intelectual, y las peticiones de información de la <b>Agencia Española de Protección de Datos</b>.</div>
+<div class="ap-vs"><div style="--k:#ce82ff"><h6>5 Salas</h6><p>Tribunal Supremo</p></div><div style="--k:#ff9600"><h6>4 Salas</h6><p>Audiencia Nacional</p></div><div style="--k:#58cc02"><h6>5 Secciones</h6><p>Tribunal Central de Instancia</p></div></div>`}
 ]};
 /* ===== ESPECÍFICO TEMA 1 · La SS en la CE de 1978 y el TRLGSS (libro Adams 1-1 a 1-25 + clase 1 de Paco, 1-oct) ===== */
 APX.e1={prof:'Paco',intro:'Paco: «lo más importante del tema» son los <b>artículos de la CE</b> (aprenderlos <b>literales</b>, «como un poema») y el <b>reparto de competencias</b> Estado-CCAA. Y la <b>estructura del TRLGSS</b> (RDLeg <b>8/2015</b>, de 30 de octubre) «es muy preguntable». En el examen caen 3-4 preguntas por tema.',secs:[
@@ -497,15 +602,15 @@ APX.e1={prof:'Paco',intro:'Paco: «lo más importante del tema» son los <b>art�
 <div class="ap-lead">Siempre cae al menos <b>1 pregunta</b> de estos artículos. Cambian una palabra y dejan 4 opciones: hay que saberlos <b>literales</b>.</div>
 <div class="ap-c" style="--sc:#ffc800"><h6>⭐ Art. 41 · el más importante</h6>«Los poderes públicos mantendrán un <b>régimen público</b> de Seguridad Social <b>para todos los ciudadanos</b>, que garantice la asistencia y prestaciones sociales <b>suficientes</b> ante situaciones de necesidad, especialmente en caso de <b>desempleo</b>. La asistencia y prestaciones complementarias serán <b>libres</b>.»</div>
 <div class="ap-sch" data-t="Los artículos de la CE sobre SS"><div class="ap-tree"><span class="r">CE y Seguridad Social</span><ul>
-<li><b class="nd hot">25.2</b> el condenado a prisión: trabajo remunerado y <b>beneficios de la SS</b>. Único que es <b>derecho fundamental</b></li>
-<li><b class="nd">39.1</b> protección social, económica y jurídica de la <b>familia</b></li>
-<li><b class="nd">40</b> formación, seguridad e higiene, descanso</li>
-<li><b class="nd hot">41</b> <b>régimen público</b> de SS · complementarias <b>libres</b></li>
-<li><b class="nd">42</b> trabajadores españoles en el <b>extranjero</b></li>
-<li><b class="nd">43</b> protección de la <b>salud</b></li>
-<li><b class="nd hot">49</b> personas con <b>discapacidad</b> · reformado el <b>15-2-2024</b> (antes «disminuidos»)</li>
-<li><b class="nd">50</b> <b>tercera edad</b>: pensiones adecuadas y periódicamente actualizadas</li>
-<li><b class="nd">129.1</b> <b>participación</b> de los interesados en la SS</li></ul></div></div>
+<li><b class="tlb hot">25.2</b> el condenado a prisión: trabajo remunerado y <b>beneficios de la SS</b>. Único que es <b>derecho fundamental</b></li>
+<li><b class="tlb">39.1</b> protección social, económica y jurídica de la <b>familia</b></li>
+<li><b class="tlb">40</b> formación, seguridad e higiene, descanso</li>
+<li><b class="tlb hot">41</b> <b>régimen público</b> de SS · complementarias <b>libres</b></li>
+<li><b class="tlb">42</b> trabajadores españoles en el <b>extranjero</b></li>
+<li><b class="tlb">43</b> protección de la <b>salud</b></li>
+<li><b class="tlb hot">49</b> personas con <b>discapacidad</b> · reformado el <b>15-2-2024</b> (antes «disminuidos»)</li>
+<li><b class="tlb">50</b> <b>tercera edad</b>: pensiones adecuadas y periódicamente actualizadas</li>
+<li><b class="tlb">129.1</b> <b>participación</b> de los interesados en la SS</li></ul></div></div>
 <div class="ap-mn">«<b>25 reos · 39 familia · 41 régimen público · 43 salud · 49 discapacidad · 50 mayores · 129 participación</b>».</div>
 <div class="ap-c"><h6>⚖️ Fuerza jurídica (art. 53)</h6>El <b>25.2</b> es fundamental. El resto (Cap. III, <b>principios rectores</b>) vinculan a los poderes públicos, pero solo se alegan ante la jurisdicción ordinaria según las leyes que los desarrollen. Por eso hace falta el TRLGSS.</div>
 <div class="ap-prof">Aprenderlos «<b>como un poema</b>». En el art. 41 fíjate en tres palabras: «<b>todos</b>», «<b>desempleo</b>» y «<b>libres</b>».</div>`},
@@ -521,8 +626,8 @@ APX.e1={prof:'Paco',intro:'Paco: «lo más importante del tema» son los <b>art�
 {id:'e1d',ico:'🗺️',t:'Estado vs Comunidades Autónomas',pg:[11,12],c:'#ffc800',h:`
 <div class="ap-lead">El <b>Estado legisla</b> (bases y régimen económico); las <b>CCAA ejecutan</b> los servicios. Paco: «<b>lo más importante del tema</b>», con los números de apartado literales.</div>
 <div class="ap-sch" data-t="Reparto de competencias"><div class="ap-vs">
-<div style="--k:#1cb0f6"><h6>🏛 ESTADO</h6><ul><li><b class="nd">149.1.17.ª</b> legislación <b>básica</b> y <b>régimen económico</b> de la SS, sin perjuicio de que las CCAA ejecuten sus servicios</li><li><b class="nd">149.1.16.ª</b> sanidad <b>exterior</b>, bases y coordinación de la sanidad, productos <b>farmacéuticos</b></li><li>Art. 4.1 TRLGSS: <b>ordenación, jurisdicción e inspección</b></li></ul></div>
-<div style="--k:#58cc02"><h6>🏘 CCAA</h6><ul><li><b class="nd">148.1.20.ª</b> asistencia <b>social</b></li><li><b class="nd">148.1.21.ª</b> <b>sanidad</b> e higiene</li><li><b class="nd">Ejecutan</b> los servicios de la SS</li><li>Ceuta y Melilla: sanidad del <b>INGESA</b></li></ul></div></div></div>
+<div style="--k:#1cb0f6"><h6>🏛 ESTADO</h6><ul><li><b class="tlb">149.1.17.ª</b> legislación <b>básica</b> y <b>régimen económico</b> de la SS, sin perjuicio de que las CCAA ejecuten sus servicios</li><li><b class="tlb">149.1.16.ª</b> sanidad <b>exterior</b>, bases y coordinación de la sanidad, productos <b>farmacéuticos</b></li><li>Art. 4.1 TRLGSS: <b>ordenación, jurisdicción e inspección</b></li></ul></div>
+<div style="--k:#58cc02"><h6>🏘 CCAA</h6><ul><li><b class="tlb">148.1.20.ª</b> asistencia <b>social</b></li><li><b class="tlb">148.1.21.ª</b> <b>sanidad</b> e higiene</li><li><b class="tlb">Ejecutan</b> los servicios de la SS</li><li>Ceuta y Melilla: sanidad del <b>INGESA</b></li></ul></div></div></div>
 <div class="ap-c"><h6>Legislación básica estatal (6 materias)</h6><div class="ap-chips"><span>Campo de aplicación</span><span>Afiliación, cotización y recaudación</span><span>Acción protectora</span><span>Gestión</span><span>Régimen económico</span><span>Régimen sancionador</span></div></div>
 <div class="ap-star"><b>66</b><span>TRLGSS: <b>unidad de caja</b>. Un único titular, el <b>Estado</b>, de todos los recursos y obligaciones. El patrimonio es <b>único</b>, afecto a sus fines y distinto del del Estado.</span></div>
 <div class="ap-trap">Sanidad <b>exterior</b> = Estado (149.1.<b>16</b>.ª). Sanidad e higiene que pueden asumir las CCAA = 148.1.<b>21</b>.ª. Y la asistencia social <b>no</b> es legislación básica de SS.</div>
@@ -531,8 +636,8 @@ APX.e1={prof:'Paco',intro:'Paco: «lo más importante del tema» son los <b>art�
 <div class="ap-lead">Los arts. <b>1 a 4</b> conectan la ley con la CE. Paco avisó: <b>caen</b> en el test.</div>
 <div class="ap-k"><div><b>Art. 1</b><span>remite al <b>art. 41 CE</b></span></div><div><b>Art. 2</b><span><b>universalidad, unidad, solidaridad e igualdad</b></span></div><div><b>Art. 3</b><span><b>irrenunciabilidad</b>: nulo todo pacto de renuncia</span></div><div><b>Art. 4.1</b><span>Estado: <b>ordenación, jurisdicción e inspección</b></span></div></div>
 <div class="ap-sch" data-t="Quién gestiona la SS"><div class="ap-vs">
-<div style="--k:#1cb0f6"><h6>Entidades gestoras<small>las 4 empiezan por «I»</small></h6><ul><li><b class="nd">INSS</b> prestaciones económicas</li><li><b class="nd">ISM</b> Régimen Especial del Mar</li><li><b class="nd">IMSERSO</b> mayores y dependencia</li><li><b class="nd">INGESA</b> sanidad en Ceuta y Melilla</li></ul></div>
-<div style="--k:#ffc800"><h6>Servicios comunes</h6><ul><li><b class="nd">TGSS</b> el más importante: caja única, recauda y paga</li><li><b class="nd">GISS</b> informática</li><li><b class="nd">SJSS</b> servicio jurídico</li></ul></div></div></div>
+<div style="--k:#1cb0f6"><h6>Entidades gestoras<small>las 4 empiezan por «I»</small></h6><ul><li><b class="tlb">INSS</b> prestaciones económicas</li><li><b class="tlb">ISM</b> Régimen Especial del Mar</li><li><b class="tlb">IMSERSO</b> mayores y dependencia</li><li><b class="tlb">INGESA</b> sanidad en Ceuta y Melilla</li></ul></div>
+<div style="--k:#ffc800"><h6>Servicios comunes</h6><ul><li><b class="tlb">TGSS</b> el más importante: caja única, recauda y paga</li><li><b class="tlb">GISS</b> informática</li><li><b class="tlb">SJSS</b> servicio jurídico</li></ul></div></div></div>
 <div class="ap-trap">Mutuas Colaboradoras con la SS ≠ mutualidades (MUFACE…). Las Mutuas se ven en el Tema 3.</div>
 <h5>De dónde viene el texto de 2015</h5>
 <div class="ap-fl"><div>1966 texto articulado (Decreto 907/1966)</div><i>3 refundidos</i><div><b>1974</b> (Decreto 2065/1974) · <b>1994</b> (RDLeg 1/1994) · <b>2015</b> (RDLeg 8/2015)</div><i></i><div>Habilitación: <b>Ley 20/2014</b>, plazo de <b>12 meses</b> (la Ley 27/2011 dio 2 años y no se usó)</div></div>`},
@@ -557,10 +662,10 @@ APX.e2={prof:'Paco',intro:'Paco lo llama «<b>el peor tema</b>»: estúdialo <b>
 {id:'e2a',ico:'🗺️',t:'El sistema y su campo de aplicación',pg:[1,6],c:'#1cb0f6',h:`
 <div class="ap-lead">El <b>campo de aplicación</b> es el conjunto de personas que entran en el sistema, con sus derechos y obligaciones. El sistema se organiza en un <b>Régimen General</b> (art. <b>9</b>) y <b>Regímenes Especiales</b> (art. <b>10</b>), y estos pueden tener <b>sistemas especiales</b> (art. <b>11</b>).</div>
 <div class="ap-sch" data-t="Composición del sistema"><div class="ap-tree"><span class="r">Sistema de SS</span><ul>
-<li><b class="nd">Nivel contributivo</b> españoles y extranjeros que residan legalmente y trabajen en España<ul>
-<li><b class="nd hot">Régimen General</b> cuenta ajena <b>≥ 16 años</b> (arts. 136-137) · sistemas especiales: agrarios, hogar…</li>
-<li><b class="nd">Regímenes Especiales</b> (art. 10)<ul><li><b class="nd">RETA</b> autónomos <b>≥ 18 años</b> · sistema especial agrario (SETA)</li><li><b class="nd">REMar</b> trabajadores del mar (ISM)</li><li><b class="nd">REMC</b> minería del carbón</li><li><b class="nd">Estudiantes</b> (Seguro Escolar)</li><li>Funcionarios: MUFACE, ISFAS, MUGEJU (externos)</li></ul></li></ul></li>
-<li><b class="nd">Nivel no contributivo</b> residentes en España · prestaciones uniformes (IMSERSO o CCAA)</li></ul></div></div>
+<li><b class="tlb">Nivel contributivo</b> españoles y extranjeros que residan legalmente y trabajen en España<ul>
+<li><b class="tlb hot">Régimen General</b> cuenta ajena <b>≥ 16 años</b> (arts. 136-137) · sistemas especiales: agrarios, hogar…</li>
+<li><b class="tlb">Regímenes Especiales</b> (art. 10)<ul><li><b class="tlb">RETA</b> autónomos <b>≥ 18 años</b> · sistema especial agrario (SETA)</li><li><b class="tlb">REMar</b> trabajadores del mar (ISM)</li><li><b class="tlb">REMC</b> minería del carbón</li><li><b class="tlb">Estudiantes</b> (Seguro Escolar)</li><li>Funcionarios: MUFACE, ISFAS, MUGEJU (externos)</li></ul></li></ul></li>
+<li><b class="tlb">Nivel no contributivo</b> residentes en España · prestaciones uniformes (IMSERSO o CCAA)</li></ul></div></div>
 <div class="ap-vs"><div style="--k:#1cb0f6"><h6>Especial INTERNO</h6><p>Lo gestiona la propia SS: <b>RETA, Mar y Carbón</b> (los que estudiamos).</p></div><div style="--k:#8aa0ab"><h6>Especial EXTERNO</h6><p>Mutualidades: <b>MUFACE</b> (RDLeg 4/2000), <b>ISFAS</b> (RDLeg 1/2000), <b>MUGEJU</b> (RDLeg 3/2000).</p></div></div>
 <div class="ap-k"><div><b>16</b><span>años: cuenta ajena (RG)</span></div><div><b>18</b><span>años: autónomos (RETA)</span></div><div><b>1-1-2011</b><span>nuevos funcionarios de Clases Pasivas → RG</span></div><div><b>Art. 7.5</b><span>se puede excluir el trabajo <b>marginal</b></span></div></div>
 <div class="ap-mn">Artículos en cadena: <b>7</b> campo · <b>8</b> prohibición de inclusión múltiple · <b>9</b> Régimen General · <b>10</b> especiales · <b>11</b> sistemas especiales.</div>
@@ -568,10 +673,10 @@ APX.e2={prof:'Paco',intro:'Paco lo llama «<b>el peor tema</b>»: estúdialo <b>
 {id:'e2b',ico:'👔',t:'Régimen General: incluidos y asimilados',pg:[7,13],c:'#58cc02',h:`
 <div class="ap-lead">Entran los trabajadores por <b>cuenta ajena</b> mayores de <b>16 años</b> y los <b>asimilados</b> (art. <b>136</b>); las exclusiones, en el art. <b>137</b>.</div>
 <div class="ap-sch" data-t="Asimilados a cuenta ajena (ejemplos)"><div class="ap-tree"><span class="r">Asimilados</span><ul>
-<li><b class="nd">Consejeros y administradores</b> de sociedades de capital con funciones de dirección, sin control: <b>sin desempleo ni FOGASA</b></li>
-<li><b class="nd">Socios trabajadores</b> de sociedades laborales con dirección: sin desempleo ni FOGASA, salvo que haya <b>≤ 25 socios</b> (Ley 44/2015)</li>
-<li><b class="nd">Cargos de corporaciones locales</b> con dedicación exclusiva o parcial</li>
-<li><b class="nd">Personal de notarías</b> y registros</li>
+<li><b class="tlb">Consejeros y administradores</b> de sociedades de capital con funciones de dirección, sin control: <b>sin desempleo ni FOGASA</b></li>
+<li><b class="tlb">Socios trabajadores</b> de sociedades laborales con dirección: sin desempleo ni FOGASA, salvo que haya <b>≤ 25 socios</b> (Ley 44/2015)</li>
+<li><b class="tlb">Cargos de corporaciones locales</b> con dedicación exclusiva o parcial</li>
+<li><b class="tlb">Personal de notarías</b> y registros</li>
 <li>Presos que trabajan, desempleados en <b>colaboración social</b>, <b>becarios</b> de investigación</li></ul></div></div>
 <h5>🎭 Artistas en espectáculos públicos</h5>
 <div class="ap-k"><div><b>60 años</b><span>jubilación con <b>8 %</b> por año de anticipación</span></div><div><b>8 en 21</b><span>cantantes, bailarines y trapecistas: a los 60 sin reducción</span></div><div><b>Art. 249 ter</b><span>situación de inactividad (voluntaria)</span></div><div><b>9 meses</b><span>subsidio a embarazada o lactante en inactividad (100 %)</span></div></div>
@@ -600,15 +705,15 @@ APX.e2={prof:'Paco',intro:'Paco lo llama «<b>el peor tema</b>»: estúdialo <b>
 <div class="ap-prof">Socios de sociedades de capital que solo <b>administran su patrimonio</b> no van a ningún régimen. Los <b>religiosos</b> de la Iglesia Católica pueden entrar en el RETA si no deben ir a otro.</div>`},
 {id:'e2e',ico:'⚓',t:'Mar y Carbón: quién entra',pg:[25,33],c:'#00b386',h:`
 <div class="ap-lead">El <b>REMar</b> se rige por la <b>Ley 47/2015</b> y lo gestiona el <b>ISM</b>. El <b>REMC</b> (minería del carbón), por el <b>Decreto 298/1973</b>.</div>
-<div class="ap-vs"><div style="--k:#00b386"><h6>⚓ REMar</h6><ul><li>Campo: <b>art. 2</b> Ley 47/2015 · cuenta ajena art. 3 · propia art. 4</li><li>Extracción de productos del mar: solo <b>cuenta ajena</b></li><li>Cuenta propia: mariscadores, percebeiros…</li><li><b class="nd">Estibadores</b> portuarios → REMar</li><li>Jubilación: RD 1311/2007</li></ul></div>
+<div class="ap-vs"><div style="--k:#00b386"><h6>⚓ REMar</h6><ul><li>Campo: <b>art. 2</b> Ley 47/2015 · cuenta ajena art. 3 · propia art. 4</li><li>Extracción de productos del mar: solo <b>cuenta ajena</b></li><li>Cuenta propia: mariscadores, percebeiros…</li><li><b class="tlb">Estibadores</b> portuarios → REMar</li><li>Jubilación: RD 1311/2007</li></ul></div>
 <div style="--k:#8aa0ab"><h6>⛏️ REMC</h6><ul><li>Origen: Decreto de <b>28-3-1933</b></li><li>Provisional: Decreto 574/1967 · definitivo: 384/1969</li><li>Vigente: <b>Decreto 298/1973</b> + OM 3-4-1973</li></ul></div></div>
 <div class="ap-sch" data-t="Historia del ISM"><div class="ap-fl"><div><b>1919</b> Caja central de crédito marítimo y pesquero</div><i></i><div><b>Ley de 18-10-1941</b>: constituye el ISM</div><i></i><div>RDL 36/1978: entidad gestora</div><i></i><div>Convenio OIT <b>188</b> (pesca), en vigor el <b>29-2-2024</b></div></div></div>
 <div class="ap-c">Reglamentos de referencia: cotización <b>RD 2064/1995</b> · recaudación <b>RD 1415/2004</b>.</div>`},
 {id:'e2f',ico:'🧾',t:'RETA: altas, bajas y cotización',pg:[34,51],c:'#ffc800',h:`
 <div class="ap-lead">El autónomo se da de alta <b>él mismo</b> (art. 307), <b>antes</b> de empezar, y cotiza según sus <b>rendimientos netos</b> previstos desde el <b>1-1-2023</b> (art. 308).</div>
 <div class="ap-sch" data-t="Altas y bajas en el RETA"><div class="ap-vs">
-<div style="--k:#58cc02"><h6>ALTA</h6><ul><li>Con <b>antelación</b> al inicio (desde 2018)</li><li><b class="nd">Hasta 3 altas/año</b> en plazo: efectos desde que se cumplen los requisitos</li><li>4.ª en adelante o fuera de plazo: <b>día 1 del mes</b></li></ul></div>
-<div style="--k:#ff4b4b"><h6>BAJA y variaciones</h6><ul><li><b class="nd">6 días naturales</b> tras el cese</li><li><b class="nd">3 bajas/año</b> con efectos desde el cese</li><li>4.ª en adelante: <b>último día del mes</b></li><li>Fuera de plazo: sigue cotizando, pero no cuenta como alta para prestaciones</li></ul></div></div></div>
+<div style="--k:#58cc02"><h6>ALTA</h6><ul><li>Con <b>antelación</b> al inicio (desde 2018)</li><li><b class="tlb">Hasta 3 altas/año</b> en plazo: efectos desde que se cumplen los requisitos</li><li>4.ª en adelante o fuera de plazo: <b>día 1 del mes</b></li></ul></div>
+<div style="--k:#ff4b4b"><h6>BAJA y variaciones</h6><ul><li><b class="tlb">6 días naturales</b> tras el cese</li><li><b class="tlb">3 bajas/año</b> con efectos desde el cese</li><li>4.ª en adelante: <b>último día del mes</b></li><li>Fuera de plazo: sigue cotizando, pero no cuenta como alta para prestaciones</li></ul></div></div></div>
 <div class="ap-prof">«<b>Afiliación + hasta 3 altas al año</b> → desde que se cumplen los requisitos; a partir de la 4.ª, día 1 del mes». Pregunta típica.</div>
 <h5>💶 Cotización por rendimientos</h5>
 <div class="ap-fl"><div>Prevé sus rendimientos netos → elige base dentro de su <b>tramo</b> (tabla general o reducida)</div><i>al año siguiente, con Hacienda</i><div><b>Regularización</b>: si cotizó de menos, paga hasta el <b>último día del mes siguiente</b> sin recargo; si de más, devolución de oficio antes del <b>30 de abril</b></div></div>
@@ -650,10 +755,10 @@ APX.e2={prof:'Paco',intro:'Paco lo llama «<b>el peor tema</b>»: estúdialo <b>
 {id:'e2j',ico:'🌾',t:'Sistemas especiales y agrarios',pg:[89,96],c:'#58cc02',h:`
 <div class="ap-lead">Un <b>sistema especial</b> (art. <b>11</b>) vive dentro de un régimen con peculiaridades solo en encuadramiento, afiliación y cotización. Paco: de los pequeños basta saber que <b>existen</b>; a fondo, <b>3</b>.</div>
 <div class="ap-sch" data-t="Sistemas especiales"><div class="ap-tree"><span class="r">Sistemas especiales</span><ul>
-<li><b class="nd hot">Agrarios cuenta AJENA (SEA)</b> RG · desde 1-1-2012 (Ley 28/2011)</li>
-<li><b class="nd hot">Empleados de HOGAR (SEEH)</b> RG · desde 1-1-2012</li>
-<li><b class="nd hot">Agrarios cuenta PROPIA (SETA)</b> el único del <b>RETA</b> · 1-1-2008</li>
-<li><b class="nd">Solo saber que existen</b><ul><li>Estudios de mercado (OM 1989)</li><li>Exhibición cinematográfica, salas de fiesta (OM 1980)</li><li>Resinera (OM 1973)</li><li>Hostelería extraordinaria (OM 1973)</li><li>Frutas, hortalizas y conservas (OM 1991; campaña 1-ene a 31-dic)</li><li>Tomate fresco (OM 1976)</li></ul></li></ul></div></div>
+<li><b class="tlb hot">Agrarios cuenta AJENA (SEA)</b> RG · desde 1-1-2012 (Ley 28/2011)</li>
+<li><b class="tlb hot">Empleados de HOGAR (SEEH)</b> RG · desde 1-1-2012</li>
+<li><b class="tlb hot">Agrarios cuenta PROPIA (SETA)</b> el único del <b>RETA</b> · 1-1-2008</li>
+<li><b class="tlb">Solo saber que existen</b><ul><li>Estudios de mercado (OM 1989)</li><li>Exhibición cinematográfica, salas de fiesta (OM 1980)</li><li>Resinera (OM 1973)</li><li>Hostelería extraordinaria (OM 1973)</li><li>Frutas, hortalizas y conservas (OM 1991; campaña 1-ene a 31-dic)</li><li>Tomate fresco (OM 1976)</li></ul></li></ul></div></div>
 <div class="ap-vs"><div style="--k:#58cc02"><h6>🚜 SEA · quién entra</h6><ul><li>Labores agrarias por cuenta ajena: cultivo, ganadería, forestal, almacenar y 1.ª transformación</li><li>Pastores, guardas, riego…</li><li>❌ Familiares hasta <b>3.er grado</b> que convivan y estén a cargo</li><li>❌ Mecánicos de maquinaria alquilada, fitopatológicas</li></ul></div>
 <div style="--k:#ffc800"><h6>🌱 SETA · requisitos</h6><ul><li>≥ <b>18 años</b>, titular de explotación</li><li>≥ <b>50 %</b> de su renta de lo agrario (≥ 25 % directo)</li><li>Rendimientos ≤ <b>75 %</b> de la base máxima del RG</li><li>Hasta <b>2</b> trabajadores fijos o <b>546</b> jornadas/año</li><li>Art. <b>324</b> · cotiza <b>18,75 %</b> (120 % base mínima) · IT y AT/EP <b>voluntarias</b></li></ul></div></div>`},
 {id:'e2k',ico:'🚜',t:'Agrarios por cuenta ajena: inactividad y cotización',pg:[101,116],c:'#ff9600',h:`
@@ -676,7 +781,7 @@ APX.e2={prof:'Paco',intro:'Paco lo llama «<b>el peor tema</b>»: estúdialo <b>
 <div class="ap-star"><b>2,24 €</b><span>por curso: <b>50 %</b> el estudiante y <b>50 %</b> la Administración educativa (RD 1633/1985). Una sola cuota aunque se matricule en varios centros.</span></div>
 <div class="ap-sch" data-t="Quién está protegido"><div class="ap-k"><div><b>&lt; 28</b><span>años</span></div><div><b>3.º ESO</b><span>en adelante: Bachillerato, FP, universidad, doctorado</span></div><div><b>Españoles</b><span>+ hispanoamericanos, portugueses, filipinos… por tratado</span></div></div>
 <div class="ap-fl"><div><b>Matrícula</b> = afiliación y alta</div><i>mes siguiente al cierre de matrícula</i><div>El centro envía la relación de alumnos a la TGSS e ingresa las cuotas en <b>1 mes</b></div></div></div>
-<div class="ap-vs"><div style="--k:#ff4b4b"><h6>Accidente escolar</h6><ul><li>Asistencia sanitaria</li><li>Pensión vitalicia por <b>gran invalidez para los estudios</b></li><li>Sepelio</li></ul></div><div style="--k:#1cb0f6"><h6>Enfermedad</h6><ul><li>Si no la cubre otra vía: hospitalización, farmacia…</li></ul></div><div style="--k:#ce82ff"><h6>Infortunio familiar</h6><ul><li><b class="nd">Exclusivo</b> de este régimen: muere el cabeza de familia o ruina familiar</li></ul></div></div>
+<div class="ap-vs"><div style="--k:#ff4b4b"><h6>Accidente escolar</h6><ul><li>Asistencia sanitaria</li><li>Pensión vitalicia por <b>gran invalidez para los estudios</b></li><li>Sepelio</li></ul></div><div style="--k:#1cb0f6"><h6>Enfermedad</h6><ul><li>Si no la cubre otra vía: hospitalización, farmacia…</li></ul></div><div style="--k:#ce82ff"><h6>Infortunio familiar</h6><ul><li><b class="tlb">Exclusivo</b> de este régimen: muere el cabeza de familia o ruina familiar</li></ul></div></div>
 <div class="ap-c">Carencia general: <b>1 año</b> (no en accidente). Incompatible con la misma prestación como trabajador: se paga la diferencia. Fechas: Estatutos 1953 · Neuropsiquiatría 1958 · FP 1971 · Pacto de Toledo pidió revisarlo en <b>2011</b>.</div>`}
 ]};
 Object.assign(APX_FIX,{e2_5:'e2e',e2_6:'e2e',e2_62:'e2e',e2_63:'e2e',e2_143:'e2f',e2_145:'e2g',e2_132:'e2f',e2_45:'e2m',e2_46:'e2m',e2_517:'e2l',e2_518:'e2l',e2_519:'e2l',e2_520:'e2l',e2_521:'e2l',e2_522:'e2l',e2_523:'e2l',e2_525:'e2l',e2_526:'e2l',e2_527:'e2l',e2_528:'e2l',e2_529:'e2l',e2_313:'e2l',e2_314:'e2l',e2_315:'e2l',e2_316:'e2l',e2_317:'e2l',e2_318:'e2l',e2_319:'e2l',e2_320:'e2l',e2_321:'e2l',e2_311:'e2j',e2_312:'e2j',e2_60:'e2d',e2_61:'e2d'});
