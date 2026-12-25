@@ -48,7 +48,7 @@
     const m = document.createElement('div'); m.className = 'dsn ' + (win ? 'gana' : 'pierde'); m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', win ? 'Victoria' : 'Derrota');
     m.style.setProperty('--c1', win ? tono[0] : '26,14,24'); m.style.setProperty('--c2', win ? tono[1] : '232,112,98');
     const tit = win ? '¡VICTORIA!' : o.empate ? '¡POR POCO!' : 'DERROTA';
-    m.innerHTML = `<div class="fin-bg"></div>${win ? '<div class="fin-ray"></div>' : ''}<div class="fin-velo"></div><canvas class="fin-cv"></canvas>
+    m.innerHTML = `<div class="fin-bg"></div><div class="fin-velo"></div><canvas class="fin-cv"></canvas>
       <div class="fin-top"><h2>${[...tit].map((c, i) => `<b style="--n:${i}">${c === ' ' ? '&nbsp;' : c}</b>`).join('')}</h2>
       ${win ? `<div class="fin-st">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= o.st ? 'si' : ''}" style="--n:${i - 1}"><path d="${ESTR}"/></svg>`).join('')}</div>` : ''}</div>
       <div class="fin-esc"><i class="fin-pl"></i></div>
@@ -88,6 +88,11 @@
         if (xp) { const q = Math.max(0, Math.min(1, (t - 1000) / 800)); const v = '+' + nf(o.xp * (1 - (1 - q) ** 3)); if (xp.textContent !== v) xp.textContent = v; }
         if (per && t < 2600) { const q = t - 620; pz.pinta(q < 0 ? 0 : q, t < 260 ? 1 - t / 260 : 0, 0); ev.forEach((x, i) => { if (x[4] && q >= x[0] && !hechos.has(i)) { hechos.add(i); son && son.toca(x[4]); } }); }
         g.clearRect(0, 0, cw, ch);
+        if (win) {   /* rayos: en el lienzo pequeño, que en el móvil no pesan */
+          const x = cw / 2, y = ch * .42, R = cw + ch, a0 = t / 7000; g.globalAlpha = Math.min(1, t / 500) * .17; g.fillStyle = `rgb(${tono[1]})`; g.beginPath();
+          for (let i = 0; i < 16; i++) { const a = a0 + i * Math.PI / 8; g.moveTo(x, y); g.lineTo(x + Math.cos(a) * R, y + Math.sin(a) * R); g.lineTo(x + Math.cos(a + .19) * R, y + Math.sin(a + .19) * R); g.closePath(); }
+          g.fill();
+        }
         for (const p of par) {
           p.y += p.v * dt; if (p.y > ch + 4) { p.y = -4; p.x = Math.random() * cw; }
           if (win) { const s = Math.sin(t / 190 + p.a), x = p.x + Math.sin(t / 700 + p.a) * 5; g.globalAlpha = t < 6500 ? .95 : .55; g.fillStyle = p.c; g.fillRect(x | 0, p.y | 0, p.w, Math.max(1, Math.abs(s) * 4 | 0)); }

@@ -3038,7 +3038,6 @@ html body .wrap>.seg:first-child button.on .tp{background:rgba(29,44,64,.22)}htm
 .pre-on #sf img,.pre-on #sm img,.pre-on #foe img{opacity:0!important}.pre-pa .battle-screen .fc{animation-play-state:paused!important}
 /* Desenlace del combate (final.js) */.dsn{position:fixed;inset:0;z-index:900;overflow:hidden;display:flex;flex-direction:column;background:#0a0f18;animation:fnA .35s ease-out both}@keyframes fnA{from{opacity:0}}
 .fin-bg{position:absolute;inset:0;background-size:cover;background-position:50% 100%}.dsn.pierde .fin-bg{filter:grayscale(.75) brightness(.6)}.fin-velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--c1),.96) 0,rgba(var(--c1),.55) 26%,rgba(var(--c1),.12) 46%,rgba(var(--c1),.8) 70%,rgba(var(--c1),.98) 100%)}
-.fin-ray{position:absolute;left:50%;top:41%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(rgba(var(--c2),.3) 0 9deg,rgba(var(--c2),0) 9deg 20deg);will-change:transform;animation:fnR 50s linear infinite}@keyframes fnR{to{transform:rotate(360deg)}}
 .fin-cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 .fin-top{position:relative;padding:max(26px,calc(env(safe-area-inset-top) + 14px)) 12px 0;text-align:center}.fin-top h2{margin:0;display:flex;justify-content:center}.fin-top h2 b{display:block;font:400 clamp(54px,19vw,92px)/.92 Jersey,Inter,sans-serif!important;color:#ffe07a;-webkit-text-stroke:8px #14090a;paint-order:stroke fill;filter:drop-shadow(0 5px 0 #9c2a17);animation:fnL .38s calc(.12s + var(--n)*.045s) cubic-bezier(.2,.9,.3,1.35) both}.dsn.pierde .fin-top h2 b{color:#e6e9ef;filter:drop-shadow(0 5px 0 #5a2230)}@keyframes fnL{0%{opacity:0;transform:translateY(-70px) scale(1.4)}100%{opacity:1;transform:none}}
 .fin-st{display:flex;justify-content:center;gap:10px;margin-top:8px}.fin-st svg{width:48px;height:48px;overflow:visible}.fin-st svg:nth-child(2){transform:translateY(7px)}.fin-st path{fill:#1a2533;stroke:#0a0f18;stroke-width:2.4;stroke-linejoin:round;paint-order:stroke fill}.fin-st .si path{fill:#ffd23f;animation:fnS .42s calc(.76s + var(--n)*.23s) cubic-bezier(.3,0,.3,1.6) both;transform-origin:12px 12px}@keyframes fnS{0%{fill:#1a2533;transform:scale(1)}30%{fill:#fff;transform:scale(1.7) rotate(-18deg)}100%{fill:#ffd23f;transform:none}}
@@ -6478,6 +6477,6 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 /* altura real de la barra superior para colocar debajo el selector de temas */
 (function(){const set=()=>{const t=document.querySelector('.topbar');if(t)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')};new MutationObserver(set).observe(document.getElementById('app'),{childList:true});addEventListener('resize',set);set()})();
 </script>
-<script src="final.js?v=3"></script>
+<script src="final.js?v=4"></script>
 </body>
 </html>
