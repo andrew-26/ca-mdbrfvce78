@@ -2583,6 +2583,7 @@ html body[data-bg=gen]:not([data-tema])::before{background-image:linear-gradient
 .ld-bar{position:relative;height:18px;border-radius:99px;padding:4.5px;box-sizing:border-box;background:linear-gradient(180deg,#f7f9fa,#c3cbd2 20%,#7b8791 55%,#4c5761 85%,#8d98a2);box-shadow:0 0 0 1.8px #071510,0 3px 6px rgba(0,0,0,.4)}.ld-bar>div{height:100%;border-radius:99px;overflow:hidden;background:#0a0e12;box-shadow:0 0 0 1px #0a0e12}.ld-bar i{display:block;height:100%;width:100%;transform:translateX(-100%);will-change:transform;background:linear-gradient(180deg,#b4ff94 0 26%,#3ddd3f 26% 64%,#13a325 64%)}
 .ldbw{position:absolute;inset:0;will-change:transform}.ld-bar img{position:absolute;top:50%;left:0;width:24.44px;height:30px;margin:-15px 0 0 -12px;image-rendering:pixelated;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));animation:ldlib .62s cubic-bezier(.3,0,.6,1) infinite alternate}@keyframes ldlib{to{transform:translateY(-3px) rotate(5deg)}}
 @media(max-height:620px){.ld-card{min-height:84px}.ld-panel{padding:12px 16px 15px}.ld-card p{font-size:14.5px}}
+.chi{opacity:.5}.chi.vis{animation:chi 2s ease-in-out infinite}@keyframes chi{0%,100%{opacity:.2}50%{opacity:.9}}@media (prefers-reduced-motion:reduce){.chi.vis{animation:none}}
 /* La portada espera quieta debajo de la carga hasta que toca destaparla */
 .ttl.esp *,.ttl.esp *::before,.ttl.esp *::after{animation-play-state:paused!important}
 /* Portada: ficha con la partida guardada */
@@ -5696,8 +5697,10 @@ function fitLbl(){document.querySelectorAll('.path').forEach(p=>{const pr=p.getB
  p.querySelectorAll('.nrow .stars').forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;let dx=0;if(q.left<pr.left+6)dx=pr.left+6-q.left;else if(q.right>pr.right-6)dx=pr.right-6-q.right;if(dx)e.style.marginLeft=dx+'px'})})}
 function drawTrails(){document.querySelectorAll('.path').forEach(p=>{p.querySelectorAll('svg.trail').forEach(x=>x.remove());const r0=p.getBoundingClientRect();const pts=[...p.querySelectorAll('.nrow .nd')].map(b=>{const r=b.getBoundingClientRect();return [r.left+r.width/2-r0.left,r.top+r.height/2-r0.top]});if(pts.length<2)return;
  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i],my=(b+e)/2;d+=` C${a} ${my},${c} ${my},${c} ${e}`}
- let sp='';for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[c,e]=pts[i+1];for(let k=0;k<2;k++){const t=.3+k*.4,x=a+(c-a)*t+(k?18:-18),y=b+(e-b)*t;sp+=`<path d="M${x} ${y-5}l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#5fe3b0" opacity=".85"><animate attributeName="opacity" values=".2;.9;.2" dur="${2+k}s" repeatCount="indefinite"/></path>`}}
- p.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${r0.width}" height="${r0.height}"><path d="${d}" fill="none" stroke="rgba(220,235,245,.55)" stroke-width="4" stroke-dasharray="9 11" stroke-linecap="round"/>${sp}</svg>`)})}
+ let sp='';for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[c,e]=pts[i+1];for(let k=0;k<2;k++){const t=.3+k*.4,x=a+(c-a)*t+(k?18:-18),y=b+(e-b)*t;sp+=`<path d="M${x} ${y-5}l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#5fe3b0" class="chi"${k?' style="animation-duration:3s"':''}/>`}}
+ p.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${r0.width}" height="${r0.height}"><path d="${d}" fill="none" stroke="rgba(220,235,245,.55)" stroke-width="4" stroke-dasharray="9 11" stroke-linecap="round"/>${sp}</svg>`)});verChispas()}
+/* Solo brillan las chispas que están en pantalla: con todas a la vez, el móvil iba lento en todo lo que se abría encima del camino */
+let _chi=null;function verChispas(){if(_chi)_chi.disconnect();if(!('IntersectionObserver' in window))return;_chi=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{rootMargin:'60px 0px'});document.querySelectorAll('.trail .chi').forEach(e=>_chi.observe(e))}
 window.addEventListener('resize',()=>{if(view==='path'){fitLbl();drawTrails()}});window.addEventListener('load',()=>{if(view==='path'){fitLbl();drawTrails()}});
 function uProg(u){const lv=u.levels.filter(l=>l.type!=='ficha'&&l.type!=='chest');const d=lv.filter(l=>S.stars[l.id]>0).length;return [d,lv.length]}
 /* Iconos propios de la interfaz: sustituyen a los emojis, que cada móvil dibuja a su manera. emo() los cambia solo en los textos, nunca dentro de las etiquetas */
@@ -5825,12 +5828,17 @@ paco:{n:'Paco',t:'Profesor del Temario Específico',l:[['r','${N}, un momento an
 magistrado:{n:'El Magistrado',t:'Tribunal de oposición',l:[['r','Silencio en la sala.'],['r','${N}, aspirante. ¿Está preparado para responder ante el tribunal?'],['p','Preparado.'],['r','Eso lo decidiré yo. ¡Comienza la prueba!']]}};
 ASSET_BOSS.dani='npc_dani';ASSET_BOSS.fran='prof_fran_piz';ASSET_BOSS.paco='prof_paco_piz';ASSET_BOSS.llanos='npc_llanos';ASSET_BOSS.controlador='npc_controlador';ASSET_BOSS.magistrado='npc_magistrado';
 function lessonProgress(tk){let u=null;for(const b in BLOCKS)for(const x of BLOCKS[b].units)if(x.id===tk)u=x;if(!u||!u.levels)return{pct:0,ids:[]};const ls=u.levels.filter(l=>/_L\d+$/.test(l.id));const dn=ls.filter(isDone);return{pct:ls.length?dn.length/ls.length*100:0,ids:[].concat(...dn.map(l=>l.ids||[]))}}
-function encounter(k,tk,ids,pctMark){try{MUS.stop()}catch(e){}const R=RIVALS[k],N=esc(S.name||'Andrés'),av=S.av||'chico';const lines=R.l.map(([w,t])=>[w,t.replace('${N}',N)]);if(pctMark&&(k==='fran'||k==='paco'))lines.splice(1,0,['r',`Llevas el ${pctMark} % del tema. Vamos a ver qué se te ha quedado de lo que ya has estudiado.`]);let i=-1,typing=null;
+/* Texto de los diálogos: va por tiempo (unas 110 letras por segundo, 0,8 s como mucho), así no se frena aunque el móvil vaya cargado.
+   Lo que falta ya ocupa su sitio, invisible, para que las palabras no salten de renglón. Devuelve {on, fin()}: fin() lo enseña entero */
+function escribe(el,t,son){const a=document.createElement('span'),b=document.createElement('span'),T=Math.min(800,t.length*9),t0=performance.now();let c=0,ult=0;b.style.visibility='hidden';b.textContent=t;el.replaceChildren(a,b);
+ const w={on:true,fin(){w.on=false;el.textContent=t}};if(matchMedia('(prefers-reduced-motion:reduce)').matches){w.fin();return w}
+ requestAnimationFrame(function f(){if(!w.on||!el.isConnected)return;const p=performance.now()-t0;if(p>=T)return w.fin();const n=Math.ceil(t.length*p/T);if(n>c){c=n;a.textContent=t.slice(0,c);b.textContent=t.slice(c);if(son&&p-ult>55){ult=p;son()}}requestAnimationFrame(f)});return w}
+function encounter(k,tk,ids,pctMark){try{MUS.stop()}catch(e){}const R=RIVALS[k],N=esc(S.name||'Andrés'),av=S.av||'chico';const lines=R.l.map(([w,t])=>[w,t.replace('${N}',N)]);if(pctMark&&(k==='fran'||k==='paco'))lines.splice(1,0,['r',`Llevas el ${pctMark} % del tema. Vamos a ver qué se te ha quedado de lo que ya has estudiado.`]);let i=-1,esc1=null;
  const m=document.createElement('div');m.className='enc';m.innerHTML=`<div class="enc-bars"></div><img class="enc-r" ${isProf(k)?`data-piz="${k+tk}"`:''} src="${isProf(k)?pizSrc(k,tk):'assets/npc_'+k+'.png'}" alt=""><img class="enc-p" src="assets/av_${av}.png" alt=""><div class="enc-box"><div class="enc-name" id="ecn"></div><div class="enc-tx" id="ect"></div><div class="enc-arr">▼</div></div>`;document.body.appendChild(m);if(isProf(k))pizPaint(k,tk,m);try{SFX.boss()}catch(e){}
  const tx=m.querySelector('#ect'),nm=m.querySelector('#ecn');
  const show=()=>{i++;if(i>=lines.length){if(i===lines.length){m.classList.add('vs');nm.textContent='';tx.innerHTML=`<b>¡${esc(R.n)}</b> te reta a un combate!`;return}m.remove();const l=findLevel(tk+'_bat');startBattle(Object.assign({},l,{id:tk+'_bat',foe:k,rival:R.n},ids&&ids.length>=4?{ids,n:Math.min(l.n||10,ids.length)}:{}));return}
-  const [w,t]=lines[i];m.classList.toggle('pt',w==='p');nm.textContent=w==='p'?(S.name||'Andrés'):R.n;let c=0;clearInterval(typing);tx.textContent='';typing=setInterval(()=>{c++;tx.textContent=t.slice(0,c);if(c>=t.length)clearInterval(typing)},22)};
- m.onclick=()=>{const cur=lines[i];if(cur&&tx.textContent.length<cur[1].length){clearInterval(typing);tx.textContent=cur[1];return}show()};setTimeout(show,700)}
+  const [w,t]=lines[i];m.classList.toggle('pt',w==='p');nm.textContent=w==='p'?(S.name||'Andrés'):R.n;esc1=escribe(tx,t)};
+ m.onclick=()=>{if(i<0)return;if(esc1&&esc1.on)return esc1.fin();show()};setTimeout(show,300)}
 /* Pizarra de Fran y Paco: se escribe el tema del combate sobre el sprite sin rótulo */
 const PIZ_N={g0:'NORMAS',g1:'CONSTITUCIÓN',g2:'DERECHOS',g3:'TRIB. CONST.',g4:'LA CORONA',g5:'LAS CORTES',g6:'P. JUDICIAL',e1:'LA SS Y EL TRLGSS',e2:'REGÍMENES',e3:'AFILIACIÓN',e4:'COTIZACIÓN',e5:'RECAUDACIÓN',s1:'ENCUADRAMIENTO',s2:'COTIZACIÓN',s3:'RECAUDACIÓN',s4:'UNA LEY',s5:'REGÍMENES',s6:'NÓMINA',s7:'EMPRESA NUEVA',s8:'ENCUADRAMIENTO',s9:'SUCESIÓN'};
 const PIZ_P={fran:{x:40,y:58,w:86,h1:20,h2:14,top:1},paco:{x:23,y:60,w:84,h1:24,h2:15}},_piz={};
@@ -6184,17 +6192,17 @@ const GIROS={
 };
 
 /* Motor de diálogos (mismo estilo que los retos de la academia) */
-function story(o){try{MUS.stop()}catch(e){}const N=esc(S.name||'Andrés');const lines=o.lines.map(([w,t])=>[w,t.split('${N}').join(N)]);let i=-1,typing=null,cur=null;
+function story(o){try{MUS.stop()}catch(e){}const N=esc(S.name||'Andrés');const lines=o.lines.map(([w,t])=>[w,t.split('${N}').join(N)]);let i=-1,esc1=null,cur=null;
  const m=document.createElement('div');m.className='enc story';m.innerHTML=`<div class="enc-bars"></div><button class="enc-skip">Saltar ⏭</button><img class="enc-r" alt=""><img class="enc-p" src="${heroSrc()}" alt=""><div class="enc-box"><div class="enc-name" id="ecn"></div><div class="enc-tx" id="ect"></div><div class="enc-arr">▼</div></div>`;document.body.appendChild(m);try{SFX.boss()}catch(e){}
  const tx=m.querySelector('#ect'),nm=m.querySelector('#ecn'),rim=m.querySelector('.enc-r');
  const setR=k=>{if(cur===k)return;const c=o.who[k];cur=k;rim.classList.remove('sil');const ph=SPR_PH[c.k];rim.onerror=ph?()=>{rim.onerror=null;rim.src='assets/'+ph+'.png';rim.classList.add('sil')}:null;rim.style.animation='none';void rim.offsetWidth;rim.style.animation='';rim.src=sprSrc(c.k)};
  setR(o.first);
- const end=()=>{clearInterval(typing);m.remove();o.done()};
- const vs=()=>{i=lines.length;m.classList.remove('pt','nar');m.classList.add('vs');if(o.last)setR(o.last);nm.textContent='';tx.innerHTML=o.vs};
+ const end=()=>{if(esc1)esc1.on=false;m.remove();o.done()};
+ const vs=()=>{if(esc1)esc1.on=false;i=lines.length;m.classList.remove('pt','nar');m.classList.add('vs');if(o.last)setR(o.last);nm.textContent='';tx.innerHTML=o.vs};
  const show=()=>{i++;if(i>=lines.length){if(i===lines.length)return vs();return end()}
-  const [w,t]=lines[i];if(w!=='p'&&w!=='x')setR(w);m.classList.toggle('pt',w==='p');m.classList.toggle('nar',w==='x');nm.textContent=w==='p'?(S.name||'Andrés'):w==='x'?'':o.who[w].n;let c=0;clearInterval(typing);tx.textContent='';typing=setInterval(()=>{c++;tx.textContent=t.slice(0,c);if(c%3===0&&/\S/.test(t[c-1]||''))try{beep([[w==='p'?980:w==='x'?620:1240+Math.random()*120,.018]])}catch(e){}if(c>=t.length)clearInterval(typing)},20)};
- m.querySelector('.enc-skip').onclick=e=>{e.stopPropagation();clearInterval(typing);if(i<lines.length)vs();else end()};
- m.onclick=()=>{const c=lines[i];if(c&&tx.textContent.length<c[1].length){clearInterval(typing);tx.textContent=c[1];return}show()};setTimeout(show,600)}
+  const [w,t]=lines[i];if(w!=='p'&&w!=='x')setR(w);m.classList.toggle('pt',w==='p');m.classList.toggle('nar',w==='x');nm.textContent=w==='p'?(S.name||'Andrés'):w==='x'?'':o.who[w].n;esc1=escribe(tx,t,()=>{try{beep([[w==='p'?980:w==='x'?620:1240+Math.random()*120,.018]])}catch(e){}})};
+ m.querySelector('.enc-skip').onclick=e=>{e.stopPropagation();if(i<lines.length)vs();else end()};
+ m.onclick=()=>{if(i<0)return;if(esc1&&esc1.on)return esc1.fin();show()};setTimeout(()=>{if(i<0)show()},300)}
 
 /* Antes de cada jefe o combate del tema: el rival te explica un concepto */
 (function(){const _sl=startLevel;startLevel=function(l){
