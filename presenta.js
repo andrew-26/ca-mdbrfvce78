@@ -168,6 +168,9 @@
       vs() { n(0, 220, .3, 'sawtooth', .08, 55); n(0, 110, .4, 'square', .05, 41); r(0, .4, 900, .22, 160); [659, 784, 988].forEach((f, i) => n(.05 + i * .06, f, .16, 'square', .035)); },
       sale() { r(0, .34, 700, .1, 5000); [392, 523, 659, 784].forEach((f, i) => n(i * .055, f, .09, 'square', .035)); },
       zas() { n(0, 420, .12, 'square', .05, 1500); r(0, .14, 3500, .1, 900); }, mazo() { n(0, 210, .13, 'square', .09, 82); r(0, .09, 1300, .24, 400); }, campana() { [1319, 1976, 2637].forEach((f, i) => n(i * .012, f, .7, 'sine', .05)); },
+      gloria() { [[0, 523], [.11, 523], [.22, 523], [.33, 698], [.55, 622], [.72, 784], [.88, 1047]].forEach(([t, f], i) => { const d = i === 6 ? .7 : i > 2 ? .18 : .09; n(t, f, d, 'square', .05); n(t, f / 2, d, 'triangle', .07); n(t, f * 1.26, d, 'square', .022); }); },
+      estrella(i) { const f = [988, 1175, 1568][i || 0]; n(0, f, .1, 'square', .045); n(.07, f * 1.335, .34, 'square', .035); },
+      caida() { [[0, 392], [.2, 370], [.4, 349], [.62, 262]].forEach(([t, f], i) => { n(t, f, i === 3 ? .8 : .19, 'triangle', .1); n(t, f / 2, i === 3 ? .8 : .19, 'square', .03); }); },
       tic() { n(0, 2100, .03, 'square', .045); r(0, .03, 5000, .08); }, tac() { n(0, 1500, .035, 'square', .045); r(0, .03, 3400, .08); }, sello() { n(0, 150, .2, 'square', .1, 52); r(0, .16, 700, .32, 180); }, brillo() { [2093, 3136, 4186].forEach((f, i) => n(i * .05, f, .2, 'sine', .035)); },
       pluma() { r(0, .06, 5200, .07, 3600); r(.08, .05, 4400, .06, 6000); }, tiza() { r(0, .07, 3000, .1, 4200); r(.09, .06, 3900, .08, 2700); }, libro() { n(0, 130, .2, 'triangle', .14, 50); r(0, .14, 480, .28, 160); }, trompeta() { [[0, 523], [.1, 523], [.2, 659], [.3, 784]].forEach(([t, f]) => n(t, f, t < .3 ? .11 : .4, 'square', .04)); }
     };
@@ -195,7 +198,7 @@
     const luego = (f, ms) => relojes.push(setTimeout(f, ms / vel));
     viva = { quita };
     son && son.toca('cierre');
-    function quita() { if (!m.isConnected && fuera) return; fuera = true; viva = null; cancelAnimationFrame(raf); relojes.forEach(clearTimeout); document.body.classList.remove('pre-on', 'pre-pa'); m.remove(); }
+    function quita() { if (!m.isConnected && fuera) return; fuera = true; viva = null; cancelAnimationFrame(raf); relojes.forEach(clearTimeout); document.body.classList.remove('pre-on', 'pre-pa'); if (riv) riv.cv.getAnimations().forEach(a => a.cancel()); m.remove(); }
     m.addEventListener('pointerdown', e => { e.preventDefault(); if (listo) sale(true); else saltar = true; });
     m.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
 
@@ -216,7 +219,7 @@
 
     function monta(ir, ip) {
       bg.style.backgroundImage = fondo();
-      riv = ir;
+      riv = ir; window.presenta.ultimo = { k: o.foe + o.tk, riv };   /* lo reutiliza final.js */
       const nv = o.nv || 50 + tt[0].replace(/\D/g, '') * 5, ran = rankOf(S.xp).r;
       const placa = (c, a, b, v) => { const d = document.createElement('div'); d.className = 'pre-n ' + c; d.innerHTML = `<em></em><b></b><i><small>Nv.</small>${v}</i>`; const [x, y] = d.children; x.textContent = a; y.textContent = b; m.appendChild(d); cabe(x, x.clientWidth); cabe(y, y.clientWidth); return d; };
       nR = placa('r', `${tt[0]} · ${tt[1]}`, o.rival || tt[3], nv);
@@ -314,5 +317,5 @@
     return new Promise(ok => (function mira() { const s = pizSrc(o.foe, o.tk); if (/^data:/.test(s)) return carga(s).then(ok); if (performance.now() - t0 > 1500) return carga(s).then(ok); setTimeout(mira, 40); })());
   }
   window.presenta.quita = () => viva && viva.quita();
-  window.presenta.piezas = { RIG, GES, crea, MX, MT };
+  window.presenta.piezas = { RIG, GES, crea, MX, MT, TONO, sonido };
 })();
