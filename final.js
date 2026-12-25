@@ -84,7 +84,7 @@
       const t = n - t0, dt = Math.min(50, n - ant) / 1000; ant = n;
       if (!m.isConnected) return;
       if (t > 0) {
-        const k = Math.max(0, Math.min(tx.length, Math.round((t - 900) / 14))); if (pe._k !== k) { pe._k = k; pe.firstChild.textContent = tx.slice(0, k); pe.lastChild.textContent = tx.slice(k); }
+        const k = Math.max(0, Math.min(tx.length, Math.round((t - 800) / 8))); if (pe._k !== k) { pe._k = k; pe.firstChild.textContent = tx.slice(0, k); pe.lastChild.textContent = tx.slice(k); }
         if (xp) { const q = Math.max(0, Math.min(1, (t - 1000) / 800)); const v = '+' + nf(o.xp * (1 - (1 - q) ** 3)); if (xp.textContent !== v) xp.textContent = v; }
         if (per && t < 2600) { const q = t - 620; pz.pinta(q < 0 ? 0 : q, t < 260 ? 1 - t / 260 : 0, 0); ev.forEach((x, i) => { if (x[4] && q >= x[0] && !hechos.has(i)) { hechos.add(i); son && son.toca(x[4]); } }); }
         g.clearRect(0, 0, cw, ch);
