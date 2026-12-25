@@ -800,7 +800,7 @@ APX.e3={prof:'Paco',intro:'Arts. <b>15-17</b> y <b>166</b> TRLGSS · <b>RD 84/19
 <div class="ap-sch" data-t="Plazos de altas y bajas (RG y RETA)"><div class="ap-vs">
 <div style="--k:#58cc02"><h6>ALTA</h6><p><span class="big">≤ 60 días</span>naturales antes del inicio</p><p>Efectos: desde el <b>inicio</b> de la actividad (si se comunica que no empieza, no surte efecto)</p></div>
 <div style="--k:#ff4b4b"><h6>BAJA</h6><p><span class="big">6 días</span>naturales tras el cese</p><p>En plazo: se deja de cotizar el día del <b>cese</b>. Fuera de plazo: hasta que la TGSS lo conoce</p></div>
-<div style="--k:#ffc800"><h6>VARIACIÓN</h6><p><span class="big">3 días</span>naturales</p><p>Fuera de plazo con efecto en la cotización: se retrotrae como máximo <b>4 años</b></p></div></div></div>
+<div style="--k:#ffc800"><h6>VARIACIÓN</h6><p><span class="big">6 días</span>naturales, para los datos de quien está en alta</p><p>Fuera de plazo con efecto en la cotización: se retrotrae como máximo <b>4 años</b></p></div></div></div>
 <div class="ap-prof">Baja en <b>6 días</b>: Paco insiste en que se amplió de 3 a 6 (el libro aún pone 3; <b>prevalece el profesor</b>). Se cuentan todos los días, festivos incluidos.</div>
 <div class="ap-k"><div><b>45 días</b><span>tiene la TGSS para contestar</span></div><div><b>4 años</b><span>conservar la documentación</span></div><div><b>Dtor. Gral. TGSS</b><span>puede autorizar otros plazos</span></div></div>
 <div class="ap-vs"><div style="--k:#ce82ff"><h6>Alta de pleno derecho (166.4)</h6><p>Si el empresario incumple, el trabajador está de alta para: <b>AT/EP</b>, <b>desempleo</b>, riesgos en embarazo y lactancia y <b>asistencia sanitaria</b>. ❌ No para jubilación.</p></div><div style="--k:#1cb0f6"><h6>Alta especial (166.7)</h6><p>Durante la <b>huelga</b> o el cierre patronal se mantiene el alta.</p></div></div>
@@ -827,7 +827,7 @@ APX.e3={prof:'Paco',intro:'Arts. <b>15-17</b> y <b>166</b> TRLGSS · <b>RD 84/19
 <div class="ap-star"><b>CCC</b><span>El número de inscripción del empresario coincide con su <b>primer y principal</b> código de cuenta de cotización.</span></div>
 <div class="ap-sch" data-t="Asociación con una mutua (AT/EP)"><div class="ap-fl"><div>Documento de asociación: <b>1 año</b>, vence a fin de mes</div><i>prórroga automática</i><div>Para cambiar: avisar a la mutua <b>1 mes</b> antes del vencimiento y a la TGSS <b>10 días</b> antes</div><i></i><div>Un cese de la empresa de <b>5 días hábiles</b> interrumpe la prórroga</div></div></div>
 <div class="ap-2"><div class="ap-c"><h6>✏️ Variaciones del empresario</h6><b>3 días naturales</b>.</div><div class="ap-c"><h6>🌍 Personal en el extranjero</h6>Empresario: el <b>departamento</b> que le paga los haberes.</div></div>
-<div class="ap-mn">Los plazos del tema en una línea: <b>3</b> variación · <b>6</b> baja · <b>10</b> convenio y mutua · <b>45</b> TGSS contesta · <b>60</b> alta previa · <b>90</b> convenio con efectos desde la baja.</div>`}
+<div class="ap-mn">Los plazos del tema en una línea: <b>3</b> datos de afiliación y de la empresa · <b>6</b> baja y datos de quien está en alta · <b>10</b> convenio y mutua · <b>45</b> TGSS contesta · <b>60</b> alta previa · <b>90</b> convenio con efectos desde la baja.</div>`}
 ]};
 Object.assign(APX_FIX,{e3_47:'e3d',e3_55:'e3e'});
 /* ===== ESPECÍFICO TEMA 4 · La cotización (libro Adams 4-1 a 4-51 + clases 3 y 4 de Paco, 15 y 22-oct) ===== */

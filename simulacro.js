@@ -26,7 +26,10 @@ function simTema(k,n){const all=QQ.filter(x=>temaOf(x).k===k&&x.o.length===4),of
  const nE=Math.min(enr.length,Math.round(n/3)),nO=Math.min(ofi.length,Math.round((n-nE)/2)),out=[...enr.slice(0,nE),...ofi.slice(0,nO)];
  for(const x of own){if(out.length>=n)break;out.push(!CASES[x.m]&&Math.random()<.65&&examQ(x,QQ,Math.random()<.6?'inc':'cor')||x)}
  return k[0]==='s'?out.sort((x,y)=>all.findIndex(z=>z.id===x.id)-all.findIndex(z=>z.id===y.id)):shuffle(out).slice(0,n)}
-function simSupuesto(n){const de=k=>QQ.filter(x=>x.m===k&&x.o.length===4),c=shuffle(['s1','s2','s3'])[0],a=de(c).slice(0,Math.max(8,n-7)),b=simLeast([...de('s5'),...de('s6')]).slice(0,n-a.length);
+/* Un caso completo de 15 preguntas (s7 a s9, el menos visto) y, una de cada cuatro veces, la mezcla de los casos cortos de clase */
+function simSupuesto(n){const N=S.simN||{},de=k=>QQ.filter(x=>x.m===k&&x.o.length===4),uso=q=>q.reduce((s,x)=>s+(N[x.id]||0),0)/q.length;
+ if(Math.random()<.75)return shuffle(['s7','s8','s9'].map(de)).sort((x,y)=>uso(x)-uso(y))[0].slice(0,n);
+ const a=de(shuffle(['s1','s2','s3'])[0]).slice(0,Math.max(8,n-7)),b=simLeast([...de('s5'),...de('s6')]).slice(0,n-a.length);
  return [...a,...b.sort((x,y)=>x.m<y.m?-1:x.m>y.m?1:0)]}
 /* Se guarda el texto tal como se ve, con las opciones ya barajadas: así un examen a medias se puede seguir otro día */
 function simItem(x,p){let ord=[0,1,2,3];if(!x.fix)ord=shuffle(ord);
@@ -99,13 +102,19 @@ function simEnd(time){const g=SIM,l=g.l,G=simGrade(g),G1=simGrade(g,1),G2=simGra
  try{localStorage.setItem(SIM_U,JSON.stringify({l:g.l,q:g.q,ans:g.ans,f:Date.now()}))}catch(e){}
  const secs=g.t,rv=g.rv;simDrop();window.RV=rv;L={l:l.tk?findLevel(l.id)||l:l,list:[],log:[]};
  result(pass?'Simulacro aprobado':'Simulacro suspendido',G.ok*(pass?20:3),G.n-G.bl?Math.round(G.ok/(G.n-G.bl)*100)+'%':'0%',simClock(secs),extra,news);
- const nt=[...app.querySelectorAll('.res .note')].pop();if(nt){nt.classList.add('smres');nt.insertAdjacentHTML('afterend','<button class="b3 white smvc" onclick="simReview()">📄 Ver el examen corregido</button>')}}
+ const nt=[...app.querySelectorAll('.res .note')].pop();if(nt){nt.classList.add('smres');nt.insertAdjacentHTML('afterend',`<button class="b3 white smvc" onclick="simReview()">📄 Nota por ${l.tk?'apartados':'temas'} y corrección</button>`)}}
+/* Nota por temas (o por apartados, si el simulacro es de un solo tema), de lo más flojo a lo mejor, con lo que hay que repasar */
+function simTemas(g){const G={};g.q.forEach((z,i)=>{const s=z.s?secById(z.s):null,k=g.l.tk?z.s||'':(z.s||z.id).slice(0,2),b=G[k]||(G[k]={n:0,ok:0,bl:0,k,t:g.l.tk?(s?s.s.t:'Otras preguntas'):TT[k][0].replace('TEMA','Tema')+(k[0]==='g'?' general':k[0]==='e'?' específico':''),d:g.l.tk?'':TT[k][1],f:{}});
+  b.n++;if(g.ans[i]===z.a)b.ok++;else{if(g.ans[i]==null)b.bl++;if(s)(b.f[z.s]=b.f[z.s]||{t:s.s.t,n:0}).n++}});
+ return Object.values(G).sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n)}
+function simTabla(g){return `<p class="snth">${g.l.tk?'Tus aciertos en cada apartado':'Tus aciertos en cada tema'}, de lo más flojo a lo mejor. Toca un apartado para leer sus apuntes.</p>${simTemas(g).map(b=>{const p=Math.round(b.ok/b.n*100),f=Object.entries(b.f).sort((x,y)=>y[1].n-x[1].n);
+  return `<div class="snt ${p<50?'ko':p<75?'me':'ok'}"><div class="snt1"><b>${b.t}</b><span>${b.ok} de ${b.n}</span></div>${b.d?`<div class="snt2">${b.d}</div>`:''}<div class="sntb"><i style="width:${p}%"></i></div>${f.length?`<div class="sntf">${f.map(([k,v])=>`<button onclick="apSec('${k}')">📖 ${b.d?v.t:'Repasar'}${v.n>1?` · ${v.n} fallos`:''}</button>`).join('')}</div>`:''}</div>`}).join('')}`}
 /* El último examen corregido, pregunta a pregunta, con la explicación */
-function simReview(f){const g=simRead(SIM_U);if(!g)return;const st=i=>g.ans[i]==null?'bl':g.ans[i]===g.q[i].a?'ok':'ko',c={ko:0,bl:0,ok:0};g.q.forEach((z,i)=>c[st(i)]++);f=f||(c.ko?'ko':c.bl?'bl':'ok');
+function simReview(f){const g=simRead(SIM_U);if(!g)return;const st=i=>g.ans[i]==null?'bl':g.ans[i]===g.q[i].a?'ok':'ko',c={ko:0,bl:0,ok:0};g.q.forEach((z,i)=>c[st(i)]++);f=f||'te';
  let m=document.querySelector('.simc');if(!m){m=document.createElement('div');m.className='simc sim';document.body.appendChild(m);document.body.style.overflow='hidden'}
  const ix=g.q.map((z,i)=>i).filter(i=>st(i)===f);let cs='';
- m.innerHTML=`<div class="smh"><button class="lx" id="smx" aria-label="Cerrar">✕</button><b class="smn">Examen corregido</b><span></span></div><div class="smfl">${[['ko','Fallos'],['bl','En blanco'],['ok','Aciertos']].map(([k,t])=>`<button class="${k===f?'on':''}" data-f="${k}">${t} <b>${c[k]}</b></button>`).join('')}</div>
- <div class="smp"><div class="smk"><span>${g.l.tk?TT[g.l.tk][0]:g.l.name.toUpperCase()}</span><span>${new Date(g.f).toLocaleDateString('es-ES',{day:'numeric',month:'long'})}</span></div>${ix.map(i=>{const z=g.q[i];let h='';if(z.c&&z.c!==cs)h=`<div class="smcs">${simCaso(z.c)}</div>`;cs=z.c;
+ m.innerHTML=`<div class="smh"><button class="lx" id="smx" aria-label="Cerrar">✕</button><b class="smn">Examen corregido</b><span></span></div><div class="smfl">${[['te',g.l.tk?'Por apartados':'Por temas'],['ko','Fallos'],['bl','En blanco'],['ok','Aciertos']].map(([k,t])=>`<button class="${k===f?'on':''}" data-f="${k}">${t}${k==='te'?'':` <b>${c[k]}</b>`}</button>`).join('')}</div>
+ <div class="smp"><div class="smk"><span>${g.l.tk?TT[g.l.tk][0]:g.l.name.toUpperCase()}</span><span>${new Date(g.f).toLocaleDateString('es-ES',{day:'numeric',month:'long'})}</span></div>${f==='te'?simTabla(g):ix.map(i=>{const z=g.q[i];let h='';if(z.c&&z.c!==cs)h=`<div class="smcs">${simCaso(z.c)}</div>`;cs=z.c;
   return `${h}<div class="smq cor"><p><b>${simLab(g,i)}.</b> ${z.q}</p>${z.o.map((o,k)=>`<div class="smo ${k===z.a?'good':k===g.ans[i]?'bad':''}"><i>${k===z.a?'✔':k===g.ans[i]?'✕':'abcd'[k]}</i><span>${o}</span></div>`).join('')}<div class="sme">${z.e}${z.f?`<div class="smsr">${z.f}</div>`:''}${z.s?`<button class="apbtn" onclick="apSec('${z.s}')">📖 Repasar este apartado</button>`:''}</div></div>`}).join('')||`<p class="smno">${f==='ko'?'Ningún fallo. ¡Enhorabuena!':f==='bl'?'No dejaste ninguna en blanco.':'Ningún acierto esta vez.'}</p>`}</div>`;
  m.scrollTop=0;m.querySelector('#smx').onclick=()=>{m.remove();document.body.style.overflow=''};m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{SFX.tap();simReview(b.dataset.f)})}
 
