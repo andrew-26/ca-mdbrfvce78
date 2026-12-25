@@ -3055,7 +3055,7 @@ if(mov){addEventListener('deviceorientation',gi);addEventListener('mousemove',ra
 var $=function(i){return document.getElementById(i)},ux=-1,o={t0:Date.now(),real:0,show:0,tope:1,pinta:function(x){var p=Math.round(x);$('spb').style.transform='translateX('+(x-100).toFixed(2)+'%)';$('ldbk').style.transform='translateX('+x.toFixed(2)+'%)';if(p===ux&&!(o.fin&&!o.fv))return;ux=p;o.fv=o.fin;var a=p+' %',b=p<30?'Abriendo la biblioteca':p<60?'Sacando los apuntes':p<92?'Subrayando lo importante':o.fin&&p<100?'Listo. Toca para seguir':'Todo listo';$('ldn').textContent=a;if($('ldx').textContent!==b)$('ldx').textContent=b}};(function f(){var v=d.isConnected,E=v&&!d.classList.contains('out')?I:o.tt;if(!v&&!(E&&E.isConnected)){removeEventListener('deviceorientation',gi);removeEventListener('mousemove',ra);return}if(mov&&E){G.x+=(G.X-G.x)*.08;G.y+=(G.Y-G.y)*.08;if(E!==G.e||Math.abs(G.x-G.u)>.004||Math.abs(G.y-G.w)>.004){G.e=E;G.u=G.x;G.w=G.y;E.style.setProperty('--gx',G.x.toFixed(3));E.style.setProperty('--gy',G.y.toFixed(3))}}if(!v){requestAnimationFrame(f);return}var t=Date.now()-o.t0,r=Math.max(o.real,.4*(1-Math.exp(-t/2500)));o.show+=(Math.min(r,o.tope)-o.show)*.09;if(r-o.show<.004)o.show=r<1?o.show:1;o.pinta(o.show*100);requestAnimationFrame(f)})();
 return o})()</script>
 <div class="app" id="app"></div>
-<script src="damage-fx.js?v=3"></script>
+<script src="damage-fx.js?v=4"></script>
 <script src="apuntes.js?v=c587de94"></script>
 <script src="oficial.js?v=e65deca7"></script>
 <script src="enrevesadas.js?v=6b904e1b"></script>

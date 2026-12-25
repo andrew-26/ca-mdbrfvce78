@@ -348,8 +348,8 @@
     let lunge = null;
     if (attacker) {
       const a = attacker.getBoundingClientRect(), dx = rx + rect.width / 2 - a.left - a.width / 2, dy = ry + rect.height / 2 - a.top - a.height / 2;
-      const d = Math.hypot(dx, dy) || 1, far = clamp(a.width / zoom * 0.22, 14, 34);
-      lunge = { x: dx / d * far, y: dy / d * far * 0.6, translate: attacker.style.translate, transition: attacker.style.transition };
+      const d = Math.hypot(dx, dy) || 1, far = clamp(d / zoom * 0.3, 26, 62);
+      lunge = { x: dx / d * far, y: dy / d * far * (dy > 0 ? 0.6 : 0.1), translate: attacker.style.translate, transition: attacker.style.transition };
       attacker.style.transition = 'none';
     }
     function moveAttacker(t) {
