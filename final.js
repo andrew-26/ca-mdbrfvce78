@@ -28,6 +28,10 @@
   const COL = ['#ffd84a', '#ff5d5d', '#4bb8ff', '#6be07a', '#fff'];
   let viva = null;
   function suelta(c) { c.style.cssText = ''; c.remove(); }
+  function fondo(ar, tk) {
+    let a = ar; if (!a) { a = document.createElement('div'); a.className = 'arena arena-' + tk; a.style.cssText = 'position:absolute;visibility:hidden'; document.body.appendChild(a); }
+    const u = /url\([^)]*\)/.exec(getComputedStyle(a).backgroundImage); if (!ar) a.remove(); return u ? u[0] : 'none';
+  }
   /* Retrato del rival para su bocadillo: se recorta alrededor de los ojos */
   function cara(r, caja) {
     const P = presenta.piezas, cu = r.R.cab && r.R.cab.piv, oj = r.R.ojos && r.R.ojos.length ? r.R.ojos : cu && [[cu[0] - 4, cu[1] - 40, 8]]; if (!oj) return;
@@ -39,7 +43,7 @@
     if (viva) viva();
     const P = window.presenta && presenta.piezas, u = window.presenta && presenta.ultimo;
     if (window.SIN_PRE || !P || matchMedia('(prefers-reduced-motion:reduce)').matches) return false;
-    const bot = document.querySelector('.battle-bottom .battle-actions-2'), ar = document.querySelector('.arena'); if (!bot || !ar) return false;
+    const bot = document.querySelector('.battle-bottom .battle-actions-2'), ar = document.querySelector('.arena'); if (!o.boton && (!bot || !ar)) return false;
     const tono = P.TONO[o.tk[0]] || P.TONO.g, son = P.sonido(), win = o.win, W = innerWidth, H = innerHeight, f = FRASE[o.foe] || ['Bien peleado.', 'Repasa y vuelve.'];
     const m = document.createElement('div'); m.className = 'dsn ' + (win ? 'gana' : 'pierde'); m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', win ? 'Victoria' : 'Derrota');
     m.style.setProperty('--c1', win ? tono[0] : '26,14,24'); m.style.setProperty('--c2', win ? tono[1] : '232,112,98');
@@ -51,8 +55,8 @@
       <div class="fin-pie"><div class="fin-di"><em>${esc(o.rival)}</em><p></p></div>
       <div class="fin-da"><div><small>Aciertos</small><b>${o.ok}<u>/${o.n}</u></b></div><div><small>Mejor racha</small><b>${o.maxc}</b></div>${win ? `<div class="x"><small>Experiencia</small><b><span id="finxp">0</span><u> XP</u></b></div>` : `<div class="x"><small>PS del rival</small><b>${o.foePS}<u>/100</u></b></div>`}</div>
       ${o.malas.length ? `<button class="fin-vf">${o.malas.length === 1 ? 'Ver la que he fallado' : `Ver las ${o.malas.length} que he fallado`}</button>` : ''}
-      <div class="fin-bo">${bot.innerHTML}</div></div>`;
-    m.querySelector('.fin-bg').style.backgroundImage = (/url\([^)]*\)/.exec(getComputedStyle(ar).backgroundImage) || ['none'])[0];
+      <div class="fin-bo">${o.boton ? `<button class="btn-responder full">${o.boton}</button>` : bot.innerHTML}</div></div>`;
+    m.querySelector('.fin-bg').style.backgroundImage = fondo(ar, o.tk);
     document.body.appendChild(m); document.body.classList.add('fin-on');
     const relojes = [], luego = (g, t) => relojes.push(setTimeout(g, t)); let raf = 0;
     const quita = viva = () => { if (viva === quita) viva = null; cancelAnimationFrame(raf); relojes.forEach(clearTimeout); document.body.classList.remove('fin-on'); m.remove(); };
@@ -93,7 +97,7 @@
       raf = requestAnimationFrame(paso);
     })(t0);
     if (son) {
-      if (win) { luego(() => son.toca('gloria'), 60); for (let i = 0; i < o.st; i++) luego(() => son.toca('estrella', i), 760 + i * 230); }
+      if (win) { if (!o.mudo) luego(() => son.toca('gloria'), 60); for (let i = 0; i < o.st; i++) luego(() => son.toca('estrella', i), 760 + i * 230); }
       else luego(() => son.toca('caida'), 60);
     }
     return true;
@@ -128,6 +132,14 @@
     const r = _be.apply(this, arguments); if (!B || !B.l) return r;
     const win = B.foe <= 0 && B.me > 0, foe = B.l.foe || TT[B.l.tk][2], g = GIROS[B.l.tk];
     desenlace({ win, empate: !win && B.me > 0, tk: B.l.tk, foe, rival: B.l.rival || TT[B.l.tk][3], st: B.me >= 75 ? 3 : B.me >= 50 ? 2 : 1, xp: B.xp || 0, ok: B.ok || 0, n: Math.max(B.i, B.ok || 0), maxc: B.maxc || 0, foePS: B.foe, malas: B.malas || [], frase: win && B.l.giro && g && g.fin ? g.fin.replace(/^[^«]*«|»$/g, '') : '' });
+    return r;
+  };
+
+  /* Examen final de tema: la misma escena, y al continuar aparece el resultado con lo fallado */
+  const _fl = finishL;
+  finishL = function () {
+    const l = L && L.l, tk = l && (l.id || '').split('_')[0], b = l && l.type === 'boss' && TT[tk] && { win: L.hp <= 10, foePS: L.hp, ok: L.ok || 0, n: L.list.length, maxc: L.maxc || 0 }, x0 = S.xp, r = _fl.apply(this, arguments);
+    if (b) desenlace(Object.assign(b, { tk, foe: l.foe, rival: l.name, st: 3, xp: S.xp - x0, malas: [], mudo: true, boton: 'Ver el resultado' }));
     return r;
   };
 })();
