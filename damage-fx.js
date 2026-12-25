@@ -22,7 +22,14 @@
  *   trio       colores [claro, vivo] de las tres esquirlas: rayo, hielo y fuego por defecto.
  *   speed      velocidad (1 = normal, 0.25 = cámara lenta).
  *   zIndex     capa de las chispas dentro del contenedor (5).
- *   onPhase    (fase) => {}   'impact' | 'recoil' | 'drain' | 'end'. Para sonidos o vibración.
+ *   attackerEl quien pega: se lanza hacia el objetivo antes del impacto.
+ *   reach      tamaño del impacto (1). Conviene 1.5-2 si el objetivo es pequeño.
+ *   hold       pausa en ms con la estrella abierta, para que el golpe pese (0).
+ *   ring, rays onda y rayos de píxel alrededor del impacto (no).
+ *   label      texto que salta del objetivo, p. ej. '−15'; labelTop, una línea encima. Clase .dmgfx-label.
+ *   labelMin   px libres por arriba, para no tapar un marcador (26).
+ *   faint      true: al acabar, el objetivo cae y desaparece.
+ *   onPhase    (fase) => {}   'attack' (solo con attackerEl) | 'impact' | 'recoil' | 'drain' | 'end'. Para sonidos o vibración.
  *   onHp       (valor, porcentaje) => {}   en cada paso de la bajada. Para cambiar el color de la barra.
  *   onFrame    ({ t, phase, knockX, shakeX, shakeY, tint }) => {}   para juegos que pintan en canvas.
  *
@@ -39,6 +46,9 @@
 
   /* Tiempos en milisegundos */
   const TIME = {
+    lead: 190,
+    holdAt: 62,
+    lungeBack: 240,
     impactEnd: 120,
     recoilEnd: 450,
     shakeEnd: 380,
@@ -72,6 +82,16 @@
     if (p < 0.45) return 1;
     const q = (p - 0.45) / 0.55;
     return Math.pow(1 - q, 2) * Math.cos(q * Math.PI * 1.4);
+  }
+
+  /* Embestida de quien pega: coge impulso hacia atrás, sale disparado y vuelve. t en ms; el impacto es t = 0 */
+  function lungeAt(t) {
+    const p = t / TIME.lead + 1;
+    if (p <= 0) return 0;
+    if (p < 0.5) return -0.3 * Math.sin(p * Math.PI);
+    if (p < 1) return -0.3 + 1.3 * Math.pow((p - 0.5) / 0.5, 2);
+    const q = t / TIME.lungeBack;
+    return q >= 1 ? 0 : 1 - q * q * (3 - 2 * q);
   }
 
   /* Sacudida a saltos (sin suavizar), que se apaga en seis pasos */
@@ -119,7 +139,7 @@
   }
 
   /* ───────── Chispas y destello: un canvas a baja resolución, ampliado sin suavizar ───────── */
-  function createSparks(host, box, center, size, level, colors, trio, zIndex) {
+  function createSparks(host, box, center, size, level, colors, trio, zIndex, extra) {
     const px = clamp(Math.round(size / 40), 2, 4);
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.ceil(box.width / px));
@@ -184,7 +204,26 @@
       }
     }
 
+    /* Onda: un aro de píxeles que crece y se deshace */
+    function ring(p) {
+      const r = radius * (0.6 + 1.5 * (1 - Math.pow(1 - p, 2))), n = Math.ceil(r * 6.3), s = p < 0.45 ? 2 : 1;
+      for (let i = 0; i < n; i++) {
+        if (p > 0.4 && i % 4 > (p > 0.7 ? 0 : 1)) continue;
+        const a = i / n * Math.PI * 2;
+        dot(cx + Math.cos(a) * r, cy + Math.sin(a) * r, s, colors[p < 0.35 ? 0 : p < 0.65 ? 1 : 2] || colors[0]);
+      }
+    }
+    /* Rayos: líneas que salen disparadas hacia fuera */
+    const beams = Array.from({ length: 12 }, (_, i) => [(i + Math.random() * 0.7) / 12 * Math.PI * 2, 0.8 + Math.random() * 0.7]);
+    function rays(p) {
+      for (const [a, k] of beams) {
+        const d0 = radius * (1.05 + 1.5 * p), d1 = d0 + radius * k * (1 - p);
+        for (let d = d0; d < d1; d++) dot(cx + Math.cos(a) * d, cy + Math.sin(a) * d, d < d0 + (d1 - d0) * 0.5 ? 2 : 1, colors[d < d0 + (d1 - d0) * 0.6 ? 0 : 1] || colors[0]);
+      }
+    }
+
     return {
+      clear() { g.clearRect(0, 0, canvas.width, canvas.height); },
       draw(t) {
         g.clearRect(0, 0, canvas.width, canvas.height);
         if (t < TIME.impactEnd) {
@@ -197,6 +236,8 @@
           }
           star(radius * (p < 0.25 ? 0.55 : p < 0.66 ? 1 : 1.2), p);
         }
+        if (extra.ring && t > 50 && t < 320) ring((t - 50) / 270);
+        if (extra.rays && t > 20 && t < 210) rays((t - 20) / 190);
         if (t > 45 && t < 280) shards((t - 45) / 235);
         for (const s of sparks) {
           const p = (t - s.born) / s.life;
@@ -258,7 +299,7 @@
   const running = new Map(), byRect = { player: new Map(), enemy: new Map() };
 
   function triggerDamageEffect(config) {
-    const c = Object.assign({ side: 'enemy', intensity: 'normal', hpMax: 100, speed: 1, zIndex: 5, palette: PALETTE, trio: TRIO }, config);
+    const c = Object.assign({ side: 'enemy', intensity: 'normal', hpMax: 100, speed: 1, reach: 1, hold: 0, labelMin: 26, zIndex: 5, palette: PALETTE, trio: TRIO }, config);
     const target = c.targetEl || null;
     if (!target && !c.targetRect) throw new TypeError('triggerDamageEffect: hace falta targetEl o targetRect');
 
@@ -287,9 +328,9 @@
     }
     const w = rect.width / zoom, h = rect.height / zoom;
     const center = { x: (rx - ox) / zoom + w / 2, y: (ry - oy) / zoom + h / 2 };
-    const size = Math.min(w, h) || 48;
+    const size = (Math.min(w, h) || 48) * c.reach;
     const knockPx = clamp(size * level.knock, 3, 40);
-    const fx = reduced ? null : createSparks(host, box, center, size, level, c.palette, c.trio, c.zIndex);
+    const fx = reduced ? null : createSparks(host, box, center, size, level, c.palette, c.trio, c.zIndex, { ring: c.ring, rays: c.rays });
 
     /* Objetivo: se guarda su estilo para devolverlo intacto */
     let saved = null, baseFilter = '', baseMove = ['0px', '0px'];
@@ -299,6 +340,51 @@
       baseFilter = cs.filter && cs.filter !== 'none' ? cs.filter + ' ' : '';
       if (cs.translate && cs.translate !== 'none') { const m = cs.translate.split(' '); baseMove = [m[0], m[1] || '0px']; }
       target.style.transition = 'none';
+    }
+
+    /* Quien pega: dirección y distancia de la embestida, según dónde está el objetivo */
+    const attacker = !reduced && c.attackerEl && c.attackerEl !== target ? c.attackerEl : null;
+    const lead = attacker ? TIME.lead : 0, hold = reduced ? 0 : c.hold;
+    let lunge = null;
+    if (attacker) {
+      const a = attacker.getBoundingClientRect(), dx = rx + rect.width / 2 - a.left - a.width / 2, dy = ry + rect.height / 2 - a.top - a.height / 2;
+      const d = Math.hypot(dx, dy) || 1, far = clamp(a.width / zoom * 0.22, 14, 34);
+      lunge = { x: dx / d * far, y: dy / d * far * 0.6, translate: attacker.style.translate, transition: attacker.style.transition };
+      attacker.style.transition = 'none';
+    }
+    function moveAttacker(t) {
+      if (!attacker) return;
+      const k = lungeAt(t);
+      attacker.style.translate = k ? `${Math.round(lunge.x * k)}px ${Math.round(lunge.y * k)}px` : lunge.translate;
+    }
+
+    /* Número de daño: salta desde la cabeza del objetivo, bota y se va */
+    function popLabel() {
+      if (!c.label && !c.labelTop) return;
+      const el = document.createElement('div');
+      el.className = 'dmgfx-label ' + c.side + ' ' + c.intensity;
+      el.setAttribute('aria-hidden', 'true');
+      if (c.labelTop) { const b = document.createElement('b'); b.textContent = c.labelTop; el.appendChild(b); }
+      if (c.label) { const n = document.createElement('span'); n.textContent = c.label; el.appendChild(n); }
+      el.style.cssText = `position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;text-align:center;z-index:${c.zIndex + 1}`;
+      host.appendChild(el);
+      const W = el.offsetWidth, H = el.offsetHeight;
+      let x = center.x - W / 2, y = center.y - h * 0.5 - H * 0.92;
+      /* Sin sitio por encima de la cabeza, el número sale al lado para no taparle la cara */
+      if (y < 26 && w < box.width * 0.4) { x = center.x + w / 2 - 4; if (x + W > box.width - 6) x = center.x - w / 2 - W + 4; y = center.y - h * 0.42; }
+      x = clamp(x, 8, Math.max(8, box.width - W - 18));
+      y = clamp(y, c.labelMin, Math.max(c.labelMin, box.height - H - 30));
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      /* Al crecer no se sale por el lado que tiene pegado */
+      el.style.transformOrigin = x + W * 1.15 > box.width - 18 ? '100% 50%' : x - W * 0.15 < 8 ? '0 50%' : '50% 50%';
+      const steps = reduced
+        ? [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
+        : [{ opacity: 0, transform: 'translateY(16px) scale(.4)' }, { opacity: 1, transform: 'translateY(-16px) scale(1.3)', offset: 0.1 },
+          { transform: 'translateY(0) scale(1)', offset: 0.2 }, { transform: 'translateY(-6px) scale(1)', offset: 0.27 }, { transform: 'translateY(0) scale(1)', offset: 0.34 },
+          { opacity: 1, transform: 'translateY(0) scale(1)', offset: 0.82 }, { opacity: 0, transform: 'translateY(-14px) scale(1)' }];
+      const a = el.animate(steps, { duration: 1150 / c.speed, easing: 'ease-out', fill: 'both' });
+      a.onfinish = a.oncancel = () => el.remove();
     }
 
     /* Barra de PS */
@@ -324,11 +410,27 @@
     let raf = 0, timer = 0, t0 = null, phase = '', ended = false, resolve;
     const promise = new Promise(ok => { resolve = ok; });
 
-    function setPhase(name) { if (name !== phase) { phase = name; if (c.onPhase) c.onPhase(name); } }
+    function setPhase(name) {
+      if (name === phase) return;
+      phase = name;
+      if (name === 'impact') popLabel();
+      if (c.onPhase) c.onPhase(name);
+    }
 
-    function frame(t) {
+    /* Tiempo real a tiempo del golpe: primero la embestida (negativo) y luego el impacto, que se detiene un momento */
+    const hitTime = real => { const t = real - lead; return t < TIME.holdAt ? t : t < TIME.holdAt + hold ? TIME.holdAt : t - hold; };
+    function attackFrame(t) {
+      setPhase('attack');
+      moveAttacker(t);
+      if (fx) fx.clear();
+      if (c.onFrame) c.onFrame({ t, phase: 'attack', knockX: 0, shakeX: 0, shakeY: 0, tint: null });
+    }
+
+    function frame(t, real) {
       const s = sampleDamage(t, level, c.side, reduced);
       const knockX = Math.round(s.knock * knockPx);
+      if (hold && t === TIME.holdAt) { s.shakeX = Math.floor(real / 34) % 2 ? level.shake : -level.shake; s.shakeY = Math.floor(real / 34) % 3 - 1; }
+      moveAttacker(real - lead);
       if (s.phase !== 'drain' || drain) setPhase(s.phase);
       if (target) {
         target.style.translate = knockX ? `calc(${baseMove[0]} + ${knockX}px) ${baseMove[1]}` : saved.translate;
@@ -353,11 +455,16 @@
       clearTimeout(timer);
       if (pool.get(key) === handle) pool.delete(key);
       if (target) Object.assign(target.style, saved);
+      if (attacker) { attacker.style.translate = lunge.translate; attacker.style.transition = lunge.transition; }
       if (stage) releaseStage(stage, held, id);
       if (fx) fx.remove();
       setHp(to);
       if (bar && hasHp) { void bar.offsetWidth; bar.style.transition = barTransition; }
       if (c.onFrame) c.onFrame({ t: total, phase: 'end', knockX: 0, shakeX: 0, shakeY: 0, tint: null });
+      if (!cancelled && c.faint && target) {
+        if (reduced) target.style.visibility = 'hidden';
+        else target.animate([{ translate: '0 0', opacity: 1 }, { translate: '0 6%', opacity: 1, offset: 0.3 }, { translate: '0 55%', opacity: 0 }], { duration: 520 / c.speed, easing: 'ease-in', fill: 'forwards' });
+      }
       setPhase('end');
       resolve({ cancelled });
     }
@@ -367,20 +474,21 @@
       if (target && !target.isConnected) return end(true);
       if (t0 === null) t0 = now;
       const t = (now - t0) * c.speed;
-      if (t >= total) return end(false);
-      frame(t);
+      if (t >= total + lead + hold) return end(false);
+      const u = hitTime(t);
+      if (u < 0) attackFrame(u); else frame(u, t);
       raf = requestAnimationFrame(tick);
     }
 
     const handle = { cancel: () => end(true) };
     pool.set(key, handle);
     promise.cancel = handle.cancel;
-    frame(0);
+    if (lead) attackFrame(-lead); else frame(0, 0);
     raf = requestAnimationFrame(tick);
     /* Con la pestaña oculta no hay fotogramas: esto asegura que la promesa se cumple igual */
-    timer = setTimeout(() => end(false), total / c.speed + 1500);
+    timer = setTimeout(() => end(false), (total + lead + hold) / c.speed + 1500);
     return promise;
   }
 
-  return { triggerDamageEffect, sampleDamage, LEVELS, TIME, PALETTE, TRIO };
+  return { triggerDamageEffect, sampleDamage, lungeAt, LEVELS, TIME, PALETTE, TRIO };
 });
