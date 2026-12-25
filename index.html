@@ -3049,6 +3049,9 @@ html body .wrap>.seg:first-child button.on .tp{background:rgba(29,44,64,.22)}htm
 @media(max-height:660px){.fin-top h2 b{font-size:56px!important}.fin-st svg{width:36px;height:36px}.fin-pie{gap:9px;padding-top:8px}.fin-di{padding:14px 12px 8px}.fin-di p{font-size:15px}.fin-bo button{min-height:48px;padding:8px 10px}.fin-vf{min-height:38px}}
 @media(min-width:700px){.fin-pie{width:min(560px,100%);box-sizing:border-box;margin:0 auto}}
 body.fin-on .apv{z-index:950}body.fin-on .toast{top:45%!important;width:max-content;max-width:88vw;box-sizing:border-box}.spf .pega{position:absolute!important;max-width:none!important;max-height:none!important;pointer-events:none}
+/* Cartel del reto (reto()) */.enc.vs .enc-box{padding:20px 20px 18px;border:3px solid #17070d;border-radius:16px;background:radial-gradient(circle at 13px 13px,#f6dc94 0 3px,#6d4a12 3.5px 4.5px,transparent 5px),radial-gradient(circle at calc(100% - 13px) 13px,#f6dc94 0 3px,#6d4a12 3.5px 4.5px,transparent 5px),radial-gradient(circle at 13px calc(100% - 13px),#f6dc94 0 3px,#6d4a12 3.5px 4.5px,transparent 5px),radial-gradient(circle at calc(100% - 13px) calc(100% - 13px),#f6dc94 0 3px,#6d4a12 3.5px 4.5px,transparent 5px),repeating-linear-gradient(125deg,rgba(255,255,255,.035) 0 12px,transparent 12px 24px),radial-gradient(120% 95% at 50% 0,#a92c46,#7a1a30 52%,#4b0d1c);box-shadow:inset 0 0 0 2.5px #e0ba60,inset 0 0 0 5px rgba(23,7,13,.55),inset 0 0 0 6px rgba(224,186,96,.4),0 12px 26px rgba(0,0,0,.55);animation:rtE .34s cubic-bezier(.2,.9,.3,1.25) both}@keyframes rtE{from{opacity:0;transform:translateY(18px) scale(.94)}}.enc.vs .enc-arr,.enc.vs .enc-skip{display:none}.enc-p{transition:bottom .3s ease-out,filter .2s}.enc.vs .enc-p{bottom:31vh}
+.enc.vs .enc-tx{display:flex;flex-direction:column;align-items:center;text-align:center}.rt-n{font:400 37px/35px Jersey,Inter,sans-serif!important;color:#ffe7ab;text-shadow:0 3px 0 #2d0812;text-wrap:balance;letter-spacing:.3px}.rt-t{margin-top:3px;font-weight:600;font-size:16px;line-height:22px;color:#ffdfe3}.rt-b{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;min-height:54px;margin-top:14px;padding:6px 16px;border:2px solid #4a2c05;border-radius:13px;background:linear-gradient(180deg,#ffe9a6,#f4c655 46%,#d8982b 54%,#e9b248);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(110,62,4,.35),0 4px 0 #6d3f08,0 9px 16px rgba(0,0,0,.4);color:#3a1b04;font-weight:800;font-size:18px;text-shadow:0 1px 0 rgba(255,255,255,.45);cursor:pointer}.rt-b svg{width:25px;height:25px;fill:#6a1526;flex:none}.rt-b::after{content:"";position:absolute;top:0;bottom:0;left:0;width:44px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-60px);animation:rtB 3.2s 1s ease-in-out infinite}@keyframes rtB{0%{transform:translateX(-60px)}32%,100%{transform:translateX(320px)}}.enc.vs:active .rt-b{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 1px 0 #6d3f08}
+@media(prefers-reduced-motion:reduce){.enc.vs .enc-box,.rt-b::after{animation:none}}
 /* Respuestas de la lección: más contraste, y la letra se rellena con el color del resultado */
 .ch{background:rgba(24,42,57,.72);border-color:#47607a;box-shadow:0 4px 0 #30465a}.ch .k{background:#2e4a60;border-color:#567690;color:#e6f0f8}
 .ch.sel{background:rgba(28,176,246,.2);color:#eaf7ff}.ch.sel .k{background:#1cb0f6;border-color:#7fd6ff;color:#fff}
@@ -5849,17 +5852,20 @@ paco:{n:'Paco',t:'Profesor del Temario Específico',l:[['r','${N}, un momento an
 magistrado:{n:'El Magistrado',t:'Tribunal de oposición',l:[['r','Silencio en la sala.'],['r','${N}, aspirante. ¿Está preparado para responder ante el tribunal?'],['p','Preparado.'],['r','Eso lo decidiré yo. ¡Comienza la prueba!']]}};
 ASSET_BOSS.dani='npc_dani';ASSET_BOSS.fran='prof_fran_piz';ASSET_BOSS.paco='prof_paco_piz';ASSET_BOSS.llanos='npc_llanos';ASSET_BOSS.controlador='npc_controlador';ASSET_BOSS.magistrado='npc_magistrado';
 function lessonProgress(tk){let u=null;for(const b in BLOCKS)for(const x of BLOCKS[b].units)if(x.id===tk)u=x;if(!u||!u.levels)return{pct:0,ids:[]};const ls=u.levels.filter(l=>/_L\d+$/.test(l.id));const dn=ls.filter(isDone);return{pct:ls.length?dn.length/ls.length*100:0,ids:[].concat(...dn.map(l=>l.ids||[]))}}
-/* Texto de los diálogos: va por tiempo (unas 110 letras por segundo, 0,8 s como mucho), así no se frena aunque el móvil vaya cargado.
+/* Texto de los diálogos: letra a letra, una por fotograma (16 ms; 1,6 s como mucho). Va por tiempo, así no se frena aunque el móvil vaya cargado.
+   Sale igual con movimiento reducido: es texto que se escribe, no se mueve nada.
    Lo que falta ya ocupa su sitio, invisible, para que las palabras no salten de renglón. Devuelve {on, fin()}: fin() lo enseña entero */
-function escribe(el,t,son){const a=document.createElement('span'),b=document.createElement('span'),T=Math.min(800,t.length*9),t0=performance.now();let c=0,ult=0;b.style.visibility='hidden';b.textContent=t;el.replaceChildren(a,b);
- const w={on:true,fin(){w.on=false;el.textContent=t}};if(matchMedia('(prefers-reduced-motion:reduce)').matches){w.fin();return w}
+function escribe(el,t,son){const a=document.createElement('span'),b=document.createElement('span'),T=Math.min(1600,t.length*16),t0=performance.now();let c=0,ult=0;b.style.visibility='hidden';b.textContent=t;el.replaceChildren(a,b);
+ const w={on:true,fin(){w.on=false;el.textContent=t}};
  requestAnimationFrame(function f(){if(!w.on||!el.isConnected)return;const p=performance.now()-t0;if(p>=T)return w.fin();const n=Math.ceil(t.length*p/T);if(n>c){c=n;a.textContent=t.slice(0,c);b.textContent=t.slice(c);if(son&&p-ult>55){ult=p;son()}}requestAnimationFrame(f)});return w}
+/* Cartel del reto: quién te reta y el botón para empezar (vale tocar en cualquier sitio) */
+function reto(n){return `<span class="rt-n">${esc(n)}</span><span class="rt-t">te reta a un combate</span><button class="rt-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2.5l1 4.2 10.2 10.2 2.7-2.7L6.7 4z"/><path d="M21 2.5l-1 4.2L9.8 16.9l-2.7-2.7L17.3 4z"/><path d="M5.2 13.6l5.2 5.2-1.6 1.6-1.6-1.6-2.6 2.7-1.7-1.7 2.7-2.6L4 15.6zM18.8 13.6l-5.2 5.2 1.6 1.6 1.6-1.6 2.6 2.7 1.7-1.7-2.7-2.6 1.6-1.6z"/></svg>¡Acepto el reto!</button>`}
 function encounter(k,tk,ids,pctMark){try{MUS.stop()}catch(e){}const R=RIVALS[k],N=esc(S.name||'Andrés'),av=S.av||'chico';const lines=R.l.map(([w,t])=>[w,t.replace('${N}',N)]);if(pctMark&&(k==='fran'||k==='paco'))lines.splice(1,0,['r',`Llevas el ${pctMark} % del tema. Vamos a ver qué se te ha quedado de lo que ya has estudiado.`]);let i=-1,esc1=null;
  const m=document.createElement('div');m.className='enc';m.innerHTML=`<div class="enc-bars"></div><img class="enc-r" ${isProf(k)?`data-piz="${k+tk}"`:''} src="${isProf(k)?pizSrc(k,tk):'assets/npc_'+k+'.png'}" alt=""><img class="enc-p" src="assets/av_${av}.png" alt=""><div class="enc-box"><div class="enc-name" id="ecn"></div><div class="enc-tx" id="ect"></div><div class="enc-arr">▼</div></div>`;document.body.appendChild(m);if(isProf(k))pizPaint(k,tk,m);try{SFX.boss()}catch(e){}
  const tx=m.querySelector('#ect'),nm=m.querySelector('#ecn');
- const show=()=>{i++;if(i>=lines.length){if(i===lines.length){m.classList.add('vs');nm.textContent='';tx.innerHTML=`<b>¡${esc(R.n)}</b> te reta a un combate!`;return}m.remove();const l=findLevel(tk+'_bat');startBattle(Object.assign({},l,{id:tk+'_bat',foe:k,rival:R.n},ids&&ids.length>=4?{ids,n:Math.min(l.n||10,ids.length)}:{}));return}
+ const show=()=>{i++;if(i>=lines.length){if(i===lines.length){m.classList.add('vs');nm.textContent='';tx.innerHTML=reto(R.n);return}m.remove();const l=findLevel(tk+'_bat');startBattle(Object.assign({},l,{id:tk+'_bat',foe:k,rival:R.n},ids&&ids.length>=4?{ids,n:Math.min(l.n||10,ids.length)}:{}));return}
   const [w,t]=lines[i];m.classList.toggle('pt',w==='p');nm.textContent=w==='p'?(S.name||'Andrés'):R.n;esc1=escribe(tx,t)};
- m.onclick=()=>{if(i<0)return;if(esc1&&esc1.on)return esc1.fin();show()};setTimeout(show,300)}
+ m.onclick=()=>{if(i<0)return;if(esc1&&esc1.on)return esc1.fin();show()};setTimeout(show,600)}
 /* Pizarra de Fran y Paco: se escribe el tema del combate sobre el sprite sin rótulo */
 const PIZ_N={g0:'NORMAS',g1:'CONSTITUCIÓN',g2:'DERECHOS',g3:'TRIB. CONST.',g4:'LA CORONA',g5:'LAS CORTES',g6:'P. JUDICIAL',e1:'LA SS Y EL TRLGSS',e2:'REGÍMENES',e3:'AFILIACIÓN',e4:'COTIZACIÓN',e5:'RECAUDACIÓN',s1:'ENCUADRAMIENTO',s2:'COTIZACIÓN',s3:'RECAUDACIÓN',s4:'UNA LEY',s5:'REGÍMENES',s6:'NÓMINA',s7:'EMPRESA NUEVA',s8:'ENCUADRAMIENTO',s9:'SUCESIÓN'};
 const PIZ_P={fran:{x:40,y:58,w:86,h1:20,h2:14,top:1},paco:{x:23,y:60,w:84,h1:24,h2:15}},_piz={};
@@ -6199,16 +6205,16 @@ CHARLA.s1=CHARLA.e3;CHARLA.s2=CHARLA.e4;CHARLA.s3=CHARLA.e5;CHARLA.s4=CHARLA.g5;
 const GIROS={
  g4:{who:{f:{n:'Felipe VI',k:'rey'},l:{n:'Leonor, Princesa de Asturias',k:'leonor'}},first:'f',
   lines:[['f','Uf… Me has vencido, ${N}. Acepto mi derrota: ni la inviolabilidad del art. 56.3 me libra de esta.'],['f','Debo retirarme a reflexionar sobre mi papel como Jefe del Estado, símbolo de su unidad y permanencia.'],['f','Mientras tanto, me temo que quedo inhabilitado temporalmente para ejercer mi autoridad.'],['x','Felipe VI abandona la sala en silencio. Se oyen pasos firmes por el pasillo…'],['l','¡Un momento, ${N}! Soy Leonor, Princesa de Asturias.'],['l','Por la inhabilitación temporal del Rey, reconocida por las Cortes Generales, asumo la Regencia del Reino.'],['l','Art. 59.2: entra a ejercer inmediatamente la Regencia el Príncipe heredero, si es mayor de edad. Y yo lo soy.'],['p','¿No tienen que elegirte las Cortes?'],['l','No. Las Cortes solo nombran la Regencia, de una, tres o cinco personas, si no hay nadie a quien corresponda (59.3). Aquí me corresponde a mí.'],['l','Y la ejerzo por mandato constitucional y siempre en nombre del Rey (59.5). Si quieres que mi padre vuelva, tendrás que vencerme.']],
-  vs:'¡<b>Leonor, Princesa de Asturias</b> te reta a un combate!',foe:'leonor',rival:'Princesa Leonor',id:'g4_leonor',
+  vs:reto('Leonor, Princesa de Asturias'),foe:'leonor',rival:'Princesa Leonor',id:'g4_leonor',
   ids:[14,15,16,17,18,19,20,21,32,33,34,35,36,37,49,50,51,52,53,54,55,56,57,58,59,60],
   fin:'Leonor: «Bien jugado. Recuerda: Regencia por minoría de edad, el padre o la madre del Rey; por inhabilitación, el Príncipe heredero mayor de edad.»'},
  g3:{who:{r:{n:'La Magistrada del TC',k:'magis'},m:{n:'Magistrado recién nombrado',k:'magistrado'}},first:'r',
   lines:[['r','Me has ganado… y justo hoy se cumplen mis 9 años de mandato.'],['r','El TC se renueva por terceras partes cada 3 años. Y no puedo repetir en el período inmediato, salvo que hubiera estado 3 años o menos.'],['x','La Magistrada recoge su toga. Entra un magistrado recién nombrado…'],['m','Buenas. Vengo del cupo del Senado: sus 4 magistrados salen de candidatos de las Asambleas de las CCAA, elegidos por 3/5.'],['p','¿Y quién te nombra?'],['m','El Rey, como a todos los miembros del TC. Luego el Pleno elige Presidente en votación secreta: 3 años, reelegible una sola vez.'],['m','Pero antes, a ver si te sabes los plazos del Tribunal.']],
-  vs:'¡El <b>Magistrado recién nombrado</b> te reta a un combate!',foe:'magistrado',rival:'Magistrado nuevo',id:'g3_nuevo',
+  vs:reto('El Magistrado recién nombrado'),foe:'magistrado',rival:'Magistrado nuevo',id:'g3_nuevo',
   fin:'Magistrado: «Nada mal. Recuerda: 12 miembros, 9 años y renovación por tercios cada 3.»'},
  g5:{who:{r:{n:'Letrado Mayor',k:'letrado'},d:{n:'Defensor del Pueblo',k:'defensor'}},first:'r',
   lines:[['r','¡Esto es intolerable! Pienso quejarme ante el Defensor del Pueblo.'],['p','Adelante: es gratis, sin abogado ni procurador, y tienes 1 año desde que conoces los hechos.'],['x','Se abre la puerta del hemiciclo…'],['d','¿Alguien ha dicho queja? Soy el alto comisionado de las Cortes Generales (art. 54 CE), regulado por la LO 3/1981.'],['d','Me eligen 3/5 del Congreso y el Senado lo ratifica por 3/5 en 20 días. Mandato de 5 años, con 2 Adjuntos.'],['d','Las quejas anónimas las rechazo siempre. Y ni el estado de excepción o de sitio interrumpe mi actividad.'],['d','Veamos si conoces mi ley tan bien como yo.']],
-  vs:'¡El <b>Defensor del Pueblo</b> te reta a un combate!',foe:'defensor',rival:'Defensor del Pueblo',id:'g5_defensor',
+  vs:reto('El Defensor del Pueblo'),foe:'defensor',rival:'Defensor del Pueblo',id:'g5_defensor',
   pick:x=>/Defensor/.test(x.q+' '+x.o[x.a]),
   fin:'Defensor: «Bien. Recuerda: 3/5 de cada Cámara, 5 años, 2 Adjuntos y queja en 1 año.»'}
 };
@@ -6224,14 +6230,14 @@ function story(o){try{MUS.stop()}catch(e){}const N=esc(S.name||'Andrés');const 
  const show=()=>{i++;if(i>=lines.length){if(i===lines.length)return vs();return end()}
   const [w,t]=lines[i];if(w!=='p'&&w!=='x')setR(w);m.classList.toggle('pt',w==='p');m.classList.toggle('nar',w==='x');nm.textContent=w==='p'?(S.name||'Andrés'):w==='x'?'':o.who[w].n;esc1=escribe(tx,t,()=>{try{beep([[w==='p'?980:w==='x'?620:1240+Math.random()*120,.018]])}catch(e){}})};
  m.querySelector('.enc-skip').onclick=e=>{e.stopPropagation();if(i<lines.length)vs();else end()};
- m.onclick=()=>{if(i<0)return;if(esc1&&esc1.on)return esc1.fin();show()};setTimeout(()=>{if(i<0)show()},300)}
+ m.onclick=()=>{if(i<0)return;if(esc1&&esc1.on)return esc1.fin();show()};setTimeout(()=>{if(i<0)show()},600)}
 
 /* Antes de cada jefe o combate del tema: el rival te explica un concepto */
 (function(){const _sl=startLevel;startLevel=function(l){
  const tk=l&&(l.tk||(l.id||'').split('_')[0]);
  if(l&&!l._t&&(l.type==='boss'||l.type==='battle')&&CHARLA[tk]&&TT[tk]){
   S.charla=S.charla||{};const n=S.charla[tk]||0;S.charla[tk]=n+1;save();const sc=CHARLA[tk][n%CHARLA[tk].length];const foe=l.foe||TT[tk][2];
-  return story({who:{r:{n:TT[tk][3],k:foe}},first:'r',lines:sc,vs:`¡<b>${esc(TT[tk][3])}</b> te reta a un combate!`,done:()=>_sl(Object.assign({},l,{_t:1}))})}
+  return story({who:{r:{n:TT[tk][3],k:foe}},first:'r',lines:sc,vs:reto(TT[tk][3]),done:()=>_sl(Object.assign({},l,{_t:1}))})}
  return _sl.apply(this,arguments)}})();
 
 /* Giro tras vencer: desde el jefe del tema (lección) o desde el combate final */
