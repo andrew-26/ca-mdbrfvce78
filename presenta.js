@@ -252,6 +252,7 @@
       img2.style.transform = `translate3d(${((q - 1) * (img2.width + 60)).toFixed(1)}px,0,0)`;
       const tb = t - tiembla, sh = tb < 240 ? Math.ceil((1 - tb / 240) * 3) * 2 * (Math.floor(tb / 34) % 2 ? -1 : 1) : 0;
       es.style.transform = sh ? `translate3d(${sh}px,${-sh / 2}px,0)` : '';
+      f1.style.transform = sh ? `translate3d(${-sh}px,${sh / 2}px,0)` : '';   /* los rayos no tiemblan: enseñarían el borde */
       bg.style.transform = `translate3d(${((1 - q) * -17 + 5 - Math.min(1, t / T.fin) * 3).toFixed(2)}%,0,0)`;
       if (u >= 0 && !dado.des) { dado.des = 1; img2.classList.remove('negro'); m.classList.add('des'); son && (son.toca('descubre'), son.toca('ritmo', (T.fin - T.entra) / 1000 / vel)); }
       const clave = u < 0 ? 'e' : u < 200 ? 'l' + Math.floor(u / 34) : paso > 1500 ? 'f' : paso;
@@ -292,7 +293,7 @@
     function sale(ya) {
       if (dado.sale || fuera) return; dado.sale = 1; cancelAnimationFrame(raf); relojes.forEach(clearTimeout);
       const ms = ya ? 260 : T.sale / vel; if (son) { if (ya) son.calla(); else son.toca('sale'); }
-      es.style.transform = ''; riv.pinta(9999, 0, 0); img2.classList.remove('negro'); m.style.setProperty('--ms', ms + 'ms'); m.classList.add('des', 'fin'); document.body.classList.remove('pre-pa');
+      es.style.transform = f1.style.transform = ''; riv.pinta(9999, 0, 0); img2.classList.remove('negro'); m.style.setProperty('--ms', ms + 'ms'); m.classList.add('des', 'fin'); document.body.classList.remove('pre-pa');
       const va = (el, dst, x, y, w, h) => {
         const r = dst && dst.getBoundingClientRect(), de = el.style.transform || 'none', vis = r && r.height > 20 && getComputedStyle(dst).visibility !== 'hidden' && r.top < H;
         if (!vis) return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'both' });

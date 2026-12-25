@@ -3025,8 +3025,8 @@ html body .wrap>.seg:first-child button.on .tp{background:rgba(29,44,64,.22)}htm
 .rsx{position:relative;height:12px;margin:8px 0 7px;border-radius:9px;background:#08111b;box-shadow:0 0 0 1.5px rgba(220,183,97,.5);overflow:hidden}.rsx i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#9adfff 0 34%,#2f97f5 34%)}.rsx i.n{background:linear-gradient(180deg,#fff3c4 0 34%,#ffc93a 34%);transition:width 1.1s cubic-bezier(.3,.8,.3,1)}
 .b3.sgb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15}.b3.sgb small{font-size:11.5px;font-weight:700;letter-spacing:.03em;opacity:.9}
 /* Entrada al combate */
-/* Presentación del rival (presenta.js) */.pre{position:fixed;inset:0;z-index:5600;overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent}.pre *{pointer-events:none}.pre-es{position:absolute;inset:0;overflow:hidden;visibility:hidden}.pre.abre.esc .pre-es{visibility:visible}
-.pre-bg{position:absolute;top:-2%;bottom:-2%;left:-35%;right:-35%;background-size:cover;background-position:50% 100%;will-change:transform}.pre-velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--c1),.94) 0,rgba(var(--c1),.6) 20%,rgba(var(--c1),.1) 42%,rgba(var(--c1),.12) 58%,rgba(var(--c1),.88) 100%),radial-gradient(90% 55% at 58% 40%,rgba(255,255,255,.12),rgba(6,9,16,.5))}
+/* Presentación del rival (presenta.js) */.pre{position:fixed;inset:0;z-index:5600;overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent}.pre *{pointer-events:none}.pre-es{position:absolute;inset:0;visibility:hidden}.pre.abre.esc .pre-es{visibility:visible}
+.pre-bg{position:absolute;top:-2%;bottom:-2%;left:-35%;right:-35%;background-size:cover;background-position:50% 100%;will-change:transform}.pre-velo{position:absolute;inset:-16px;background:linear-gradient(180deg,rgba(var(--c1),.94) 0,rgba(var(--c1),.6) 20%,rgba(var(--c1),.1) 42%,rgba(var(--c1),.12) 58%,rgba(var(--c1),.88) 100%),radial-gradient(90% 55% at 58% 40%,rgba(255,255,255,.12),rgba(6,9,16,.5))}
 .pre-f{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.pre-r,.pre-p{position:absolute;image-rendering:pixelated;will-change:transform;max-width:none!important}.pre-p{left:6px;bottom:0;transition:filter .16s}.pre-p.negro{filter:brightness(0)}
 .pre-ca i{position:absolute;left:-2%;width:104%;top:calc(var(--n)*12.5%);height:12.8%;background:linear-gradient(180deg,#16212d,#0a0f15);box-shadow:inset 0 1.5px 0 #dcb761;animation:preC .27s calc(.1s + var(--n)*.012s) cubic-bezier(.3,0,.2,1) both}.pre-ca i:nth-child(even){animation-name:preD}.pre.abre .pre-ca i{animation:preE .27s calc(var(--n)*.014s) cubic-bezier(.45,0,.8,.6) both}.pre.abre .pre-ca i:nth-child(even){animation-name:preG}@keyframes preC{from{transform:translateX(-104%)}}@keyframes preD{from{transform:translateX(104%)}}@keyframes preE{to{transform:translateX(104%)}}@keyframes preG{to{transform:translateX(-104%)}}
 .pre-fl{position:absolute;inset:0;background:#fff;opacity:0;animation:preF .3s linear both}.pre.des .pre-fl{animation:preH .32s ease-out both}@keyframes preF{0%{opacity:0}18%{opacity:.36}42%{opacity:0}64%{opacity:.28}100%{opacity:0}}@keyframes preH{0%{opacity:.42}100%{opacity:0}}
@@ -3063,7 +3063,7 @@ var $=function(i){return document.getElementById(i)},ux=-1,o={t0:Date.now(),real
 return o})()</script>
 <div class="app" id="app"></div>
 <script src="damage-fx.js?v=4"></script>
-<script src="presenta.js?v=1"></script>
+<script src="presenta.js?v=2"></script>
 <script src="apuntes.js?v=c587de94"></script>
 <script src="oficial.js?v=e65deca7"></script>
 <script src="enrevesadas.js?v=6b904e1b"></script>
