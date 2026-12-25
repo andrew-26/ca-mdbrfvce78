@@ -45,16 +45,18 @@
     m.style.setProperty('--c1', win ? tono[0] : '26,14,24'); m.style.setProperty('--c2', win ? tono[1] : '232,112,98');
     const tit = win ? '¡VICTORIA!' : o.empate ? '¡POR POCO!' : 'DERROTA';
     m.innerHTML = `<div class="fin-bg"></div>${win ? '<div class="fin-ray"></div>' : ''}<div class="fin-velo"></div><canvas class="fin-cv"></canvas>
-      <div class="fin-top"><h2>${[...tit].map((c, i) => `<b style="--n:${i}">${c}</b>`).join('')}</h2>
+      <div class="fin-top"><h2>${[...tit].map((c, i) => `<b style="--n:${i}">${c === ' ' ? '&nbsp;' : c}</b>`).join('')}</h2>
       ${win ? `<div class="fin-st">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= o.st ? 'si' : ''}" style="--n:${i - 1}"><path d="${ESTR}"/></svg>`).join('')}</div>` : ''}</div>
       <div class="fin-esc"><i class="fin-pl"></i></div>
       <div class="fin-pie"><div class="fin-di"><em>${esc(o.rival)}</em><p></p></div>
       <div class="fin-da"><div><small>Aciertos</small><b>${o.ok}<u>/${o.n}</u></b></div><div><small>Mejor racha</small><b>${o.maxc}</b></div>${win ? `<div class="x"><small>Experiencia</small><b><span id="finxp">0</span><u> XP</u></b></div>` : `<div class="x"><small>PS del rival</small><b>${o.foePS}<u>/100</u></b></div>`}</div>
+      ${o.malas.length ? `<button class="fin-vf">${o.malas.length === 1 ? 'Ver la que he fallado' : `Ver las ${o.malas.length} que he fallado`}</button>` : ''}
       <div class="fin-bo">${bot.innerHTML}</div></div>`;
     m.querySelector('.fin-bg').style.backgroundImage = (/url\([^)]*\)/.exec(getComputedStyle(ar).backgroundImage) || ['none'])[0];
     document.body.appendChild(m); document.body.classList.add('fin-on');
     const relojes = [], luego = (g, t) => relojes.push(setTimeout(g, t)); let raf = 0;
     const quita = viva = () => { if (viva === quita) viva = null; cancelAnimationFrame(raf); relojes.forEach(clearTimeout); document.body.classList.remove('fin-on'); m.remove(); };
+    const vf = m.querySelector('.fin-vf'); if (vf) vf.onclick = () => fallos(m, o.malas);
     m.querySelector('.fin-bo').addEventListener('click', e => { if (e.target.closest('button')) { son && son.calla(); quita(); } });
 
     /* Texto del rival: ocupa su sitio desde el principio y se va descubriendo por tiempo */
@@ -97,6 +99,19 @@
     return true;
   };
 
+  /* Lo fallado en el combate, con la correcta, la explicación y el apartado de los apuntes */
+  function fallos(m, malas) {
+    const d = document.createElement('div'); d.className = 'fin-fa';
+    d.innerHTML = `<h3>Lo que has fallado</h3><div class="fin-li">${malas.map(({ x, mine }) => { const s = secById(secOf(x)), inc = /INCORRECTA|FALSA/.test(qTx(x)); return `<div class="rfq"><div class="rq">${qTx(x)}</div>${mine ? `<div class="rm">✕ ${inc ? 'Marcaste una cierta: ' : ''}${mine}</div>` : '<div class="rm">✕ Se acabó el tiempo</div>'}<div class="rk1">✔ ${inc ? 'La incorrecta era: ' : ''}${optT(x, x.a)}</div>${x.e ? `<div class="fin-ex">${expTx(x)}</div>` : ''}${s ? `<button class="apbtn" onclick="apSec('${s.s.id}')">📖 Leer: ${s.s.t}</button>` : ''}</div>`; }).join('')}</div><button class="btn-responder">Volver al resultado</button>`;
+    d.lastChild.onclick = () => d.remove(); m.appendChild(d);
+  }
+  const _bp = bPick;
+  bPick = function (j) {
+    const x = B && B.phase === 'q' && B.list[B.i], mine = x && j >= 0 ? optT(x, B.ord[j]) : '', r = _bp.apply(this, arguments);
+    if (x && B && B.last === false) (B.malas = B.malas || []).push({ x, mine });
+    return r;
+  };
+
   /* En el combate, cuando el rival te pega hace su gesto: el golpe del mazo o del sello cae justo con el impacto */
   window.rivalPega = function (sf, foe, tk, imp) {
     const P = window.presenta && presenta.piezas, u = window.presenta && presenta.ultimo, im = sf && sf.querySelector('img');
@@ -112,7 +127,7 @@
   bEnd = function () {
     const r = _be.apply(this, arguments); if (!B || !B.l) return r;
     const win = B.foe <= 0 && B.me > 0, foe = B.l.foe || TT[B.l.tk][2], g = GIROS[B.l.tk];
-    desenlace({ win, empate: !win && B.me > 0, tk: B.l.tk, foe, rival: B.l.rival || TT[B.l.tk][3], st: B.me >= 75 ? 3 : B.me >= 50 ? 2 : 1, xp: B.xp || 0, ok: B.ok || 0, n: Math.max(B.i, B.ok || 0), maxc: B.maxc || 0, foePS: B.foe, frase: win && B.l.giro && g && g.fin ? g.fin.replace(/^[^«]*«|»$/g, '') : '' });
+    desenlace({ win, empate: !win && B.me > 0, tk: B.l.tk, foe, rival: B.l.rival || TT[B.l.tk][3], st: B.me >= 75 ? 3 : B.me >= 50 ? 2 : 1, xp: B.xp || 0, ok: B.ok || 0, n: Math.max(B.i, B.ok || 0), maxc: B.maxc || 0, foePS: B.foe, malas: B.malas || [], frase: win && B.l.giro && g && g.fin ? g.fin.replace(/^[^«]*«|»$/g, '') : '' });
     return r;
   };
 })();
