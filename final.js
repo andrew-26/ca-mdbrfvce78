@@ -42,7 +42,7 @@
   window.desenlace = function (o) {
     if (viva) viva();
     const P = window.presenta && presenta.piezas, u = window.presenta && presenta.ultimo;
-    if (window.SIN_PRE || !P || matchMedia('(prefers-reduced-motion:reduce)').matches) return false;
+    if (window.SIN_PRE || !P || window.POCO) return false;
     const bot = document.querySelector('.battle-bottom .battle-actions-2'), ar = document.querySelector('.arena'); if (!o.boton && (!bot || !ar)) return false;
     const tono = P.TONO[o.tk[0]] || P.TONO.g, son = P.sonido(), win = o.win, W = innerWidth, H = innerHeight, f = FRASE[o.foe] || ['Bien peleado.', 'Repasa y vuelve.'];
     const m = document.createElement('div'); m.className = 'dsn ' + (win ? 'gana' : 'pierde'); m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', win ? 'Victoria' : 'Derrota');

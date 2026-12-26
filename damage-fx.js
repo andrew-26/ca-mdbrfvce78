@@ -308,7 +308,7 @@
     if (pool.has(key)) pool.get(key).cancel();
 
     const level = LEVELS[c.intensity] || LEVELS.normal;
-    const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = typeof POCO === 'boolean' ? POCO : typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const stage = c.stageEl || (target && (target.closest('[data-dmg-stage]') || target.parentElement)) || null;
     const host = stage || document.body;
     const id = {};

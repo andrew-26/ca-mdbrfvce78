@@ -172,7 +172,7 @@
       estrella(i) { const f = [988, 1175, 1568][i || 0]; n(0, f, .1, 'square', .045); n(.07, f * 1.335, .34, 'square', .035); },
       caida() { [[0, 392], [.2, 370], [.4, 349], [.62, 262]].forEach(([t, f], i) => { n(t, f, i === 3 ? .8 : .19, 'triangle', .1); n(t, f / 2, i === 3 ? .8 : .19, 'square', .03); }); },
       tic() { n(0, 2100, .03, 'square', .045); r(0, .03, 5000, .08); }, tac() { n(0, 1500, .035, 'square', .045); r(0, .03, 3400, .08); }, sello() { n(0, 150, .2, 'square', .1, 52); r(0, .16, 700, .32, 180); }, brillo() { [2093, 3136, 4186].forEach((f, i) => n(i * .05, f, .2, 'sine', .035)); },
-      pluma() { r(0, .06, 5200, .07, 3600); r(.08, .05, 4400, .06, 6000); }, tiza() { r(0, .07, 3000, .1, 4200); r(.09, .06, 3900, .08, 2700); }, libro() { n(0, 130, .2, 'triangle', .14, 50); r(0, .14, 480, .28, 160); }, trompeta() { [[0, 523], [.1, 523], [.2, 659], [.3, 784]].forEach(([t, f]) => n(t, f, t < .3 ? .11 : .4, 'square', .04)); }
+      pluma() { r(0, .06, 5200, .07, 3600); r(.08, .05, 4400, .06, 4500); }, tiza() { r(0, .07, 3000, .1, 4200); r(.09, .06, 3900, .08, 2700); }, libro() { n(0, 130, .2, 'triangle', .14, 50); r(0, .14, 480, .28, 160); }, trompeta() { [[0, 523], [.1, 523], [.2, 659], [.3, 784]].forEach(([t, f]) => n(t, f, t < .3 ? .11 : .4, 'square', .04)); }
     };
     return { toca(k, x) { try { F[k] && F[k](x); } catch (e) { } }, calla() { try { out.gain.setTargetAtTime(.0001, ac.currentTime, .05); } catch (e) { } } };
   }
@@ -186,8 +186,16 @@
   function carga(u) { return new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = u; }); }
   function cabe(el, max) { let f = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > max && f > 13) { f -= 1; el.style.setProperty('font-size', f + 'px', 'important'); } }
 
+  /* Se pide todo mientras el rival habla, y así la presentación nunca llega tarde */
+  function pide(foe, tk) {
+    const prof = isProf(foe), u = prof ? 0 : sprSrc(foe);
+    if (u) carga(u); else pizLista({ foe, tk });
+    carga(espalda()); if (document.fonts && document.fonts.load) document.fonts.load('39px Jersey').catch(() => 0);
+  }
+  function espalda() { const d = document.createElement('div'); d.innerHTML = img('heroBack', 11); const i = d.querySelector('img'); return i ? i.getAttribute('src') : 'assets/back_1.png'; }
+
   window.presenta = function (o, montar) {
-    if (window.SIN_PRE || matchMedia('(prefers-reduced-motion:reduce)').matches || viva) return montar();
+    if (window.SIN_PRE || window.POCO || viva) return montar();
     const n = veces[o.clave] = (veces[o.clave] || 0) + 1, vel = n > 1 ? 1.5 : 1;   /* la revancha va más rápida */
     const tt = TT[o.tk], tono = TONO[o.tk[0]] || TONO.g, W = innerWidth, H = innerHeight, son = sonido();
     const m = document.createElement('div'); m.className = 'pre'; m.style.setProperty('--c1', tono[0]); m.style.setProperty('--c2', tono[1]);
@@ -204,7 +212,7 @@
 
     const foto = o.prof ? pizLista(o) : carga(sprSrc(o.foe));
     const clave = o.prof ? ASSET_BOSS[o.foe] : (ASSET_BOSS[o.foe] || 'npc_' + o.foe), letra = document.fonts && document.fonts.load ? document.fonts.load('39px Jersey').catch(() => 0) : 0;
-    const espera = Promise.race([Promise.all([foto.then(i => i && crea(clave, i)), carga(espalda()), letra]), new Promise(k => setTimeout(() => k([null, null]), 2200))]);
+    const espera = Promise.race([Promise.all([foto.then(i => i && crea(clave, i)), carga(espalda()), letra]), new Promise(k => setTimeout(() => k([null, null]), 4500))]);
     let nR, nP, vs, riv, img2, f2, k1 = 1, lx = 0, ly = 0, dado = {};
     luego(() => espera.then(([ir, ip]) => {
       if (fuera) return;
@@ -214,7 +222,6 @@
       try { monta(ir, ip); } catch (e) { quita(); throw e; }   /* si algo falla, se juega igual */
     }), T.cierra);
 
-    function espalda() { const d = document.createElement('div'); d.innerHTML = img('heroBack', 11); const i = d.querySelector('img'); return i ? i.getAttribute('src') : 'assets/back_1.png'; }
     function fondo() { const a = document.createElement('div'); a.className = 'arena arena-' + o.tk; a.style.cssText = 'position:absolute;visibility:hidden'; document.body.appendChild(a); const u = getComputedStyle(a).backgroundImage; a.remove(); const k = /url\([^)]*\)/.exec(u); return k ? k[0] : 'none'; }
 
     function monta(ir, ip) {
@@ -317,5 +324,6 @@
     return new Promise(ok => (function mira() { const s = pizSrc(o.foe, o.tk); if (/^data:/.test(s)) return carga(s).then(ok); if (performance.now() - t0 > 1500) return carga(s).then(ok); setTimeout(mira, 40); })());
   }
   window.presenta.quita = () => viva && viva.quita();
+  window.presenta.pide = (foe, tk) => { try { if (!window.SIN_PRE && !window.POCO) pide(foe, tk); } catch (e) { } };
   window.presenta.piezas = { RIG, GES, crea, MX, MT, TONO, sonido };
 })();
